@@ -147,3 +147,11 @@ test("lessons: study order follows lessons, stages group them, quiz fits a lesso
   core.finishQuiz(s, us[0], q.map((x) => ({ lemma: x.lemma, ok: true })));
   assert.equal(core.lessonFocus(s, deck).quizDue, null);
 });
+
+test("backup reminder: after first reviews, then weekly", () => {
+  const s = core.emptyState(); const now = new Date("2026-12-20T00:00:00Z");
+  assert.equal(core.backupDue(s, now), false);
+  s.reviews = 3; assert.equal(core.backupDue(s, now), true);
+  s.lastBackup = "2026-12-15T00:00:00Z"; assert.equal(core.backupDue(s, now), false);
+  s.lastBackup = "2026-12-12T00:00:00Z"; assert.equal(core.backupDue(s, now), true);
+});

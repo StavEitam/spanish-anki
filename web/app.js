@@ -265,6 +265,7 @@ function settings() {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" }));
     a.download = `palabras-backup-${core.today()}.json`; a.click();
+    state.lastBackup = new Date().toISOString(); save();
   };
   $("#import").onchange = async (e) => {
     const file = e.target.files[0]; if (!file) return;
@@ -275,6 +276,21 @@ function settings() {
 }
 
 function home() { state.level ? dashboard() : startPlacement(); }
+
+// ---------------------------------------------------------------- storage safety
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent);
+const installed = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+
+function storageBanner() {
+  const parts = [];
+  if (isIOS && !installed()) parts.push(`ספארי מוחק נתונים של אתר שלא נכנסו אליו 7 ימים. כדי שההתקדמות לא תימחק: כפתור השיתוף ← <b>"הוסף למסך הבית"</b>, ולפתוח משם.`);
+  if (core.backupDue(state)) parts.push(state.lastBackup
+    ? `עבר שבוע מהגיבוי האחרון. ההתקדמות שמורה רק בטלפון הזה.`
+    : `ההתקדמות שמורה רק בטלפון הזה. כדאי לשמור גיבוי (קובץ) למקרה שהנתונים יימחקו.`);
+  if (!parts.length) return "";
+  return `<div class="banner">${parts.join("<br><br>")}
+    ${core.backupDue(state) ? `<div class="actions"><button class="btn" id="backupnow">לגיבוי</button></div>` : ""}</div>`;
+}
 
 // ---------------------------------------------------------------- dashboard
 function dashboard() {
@@ -301,12 +317,13 @@ function dashboard() {
         <p>המילים שאתה יודע מכסות כ-<b>${p.coverage.toFixed(0)}%</b> מהמילים בשיחה יומיומית (לפי כתוביות סרטים).</p></div>
       <div class="tiles">${tile(p.learned, "נלמדו")}${tile(p.learning, "בתהליך")}${tile(p.known + p.assumed, "ידועות מראש")}</div>
     </div>
-    ${quizBanner}${lessonCard}
+    ${storageBanner()}${quizBanner}${lessonCard}
     <div class="actions">
       <button class="btn primary" id="study">${due ? `ללמוד עכשיו · ${due} לחזרה` : "ללמוד מילים חדשות"}</button>
       <button class="btn" id="quizzes">שיעורים ומבחנים</button>
     </div>`);
   $("#study").onclick = study;
+  $("#backupnow")?.addEventListener("click", settings);
   $("#lessonquiz")?.addEventListener("click", () => startQuiz(focus.quizDue));
   $("#quizzes").onclick = unitList;
 }
@@ -406,6 +423,7 @@ async function boot() {
   document.getElementById("nav-settings").onclick = settings;
   home();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.storage?.persist?.().catch(() => {});  // ask the browser not to evict our data
 }
 
 boot().catch((e) => h(`<div class="card"><h2>שגיאה בטעינה</h2><p class="muted">${esc(e.message)}</p></div>`));

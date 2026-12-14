@@ -159,6 +159,16 @@ export function applyAdvice(state, advice) {
 }
 
 // ---------------------------------------------------------------- state
+// Progress lives only in this browser. Remind to back up once a week of use, and
+// warn when Safari may wipe storage (a site not on the Home Screen loses its data
+// after 7 days without a visit).
+export const BACKUP_DAYS = 7;
+export function backupDue(state, now = new Date()) {
+  if (!state.reviews) return false;
+  if (!state.lastBackup) return true;
+  return (now - new Date(state.lastBackup)) / 86400000 >= BACKUP_DAYS;
+}
+
 export function emptyState() {
   return {
     v: 1, level: null, placement: null, known: {}, introduced: [], cards: {},
