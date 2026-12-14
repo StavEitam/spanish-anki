@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from vocab.cache import validate  # noqa: E402
 
 KEEP_MIN_SCORE = 3
-COPY = ("pos", "he", "he_note", "en", "example_id", "avoid_sentences", "sentence_he", "locked")
+COPY = ("pos", "he", "he_note", "en", "example_id", "avoid_sentences", "sentence_he", "locked", "theme")
 
 
 def main(path: str) -> None:

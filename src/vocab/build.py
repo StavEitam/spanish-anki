@@ -143,8 +143,11 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
     deck_names_set = {l.lemma for l in in_deck}
     # small related lessons (frequency-first stages of 50, themed lessons of ~8)
     from .lessons import Topics, build_lessons
-    lessons = build_lessons([(l.lemma, l.rank) for l in lem.lemmas if l.lemma in entries],
-                            Topics.load(P.data / "topics.yaml"))
+    topics = Topics.load(P.data / "topics.yaml")
+    for lemma, e in entries.items():        # a batch may give a word its theme directly
+        if e.theme in topics.title:
+            topics.theme_of.setdefault(lemma, e.theme)
+    lessons = build_lessons([(l.lemma, l.rank) for l in lem.lemmas if l.lemma in entries], topics)
     lesson_of = {w: (k, L) for k, L in enumerate(lessons) for w in L.words}
     def _due(lemma: str, rank: int) -> int:
         """New-card order in Anki: lesson by lesson, then by rank."""

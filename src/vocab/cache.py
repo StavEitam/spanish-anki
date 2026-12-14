@@ -15,6 +15,7 @@ data/cache/entries.json:
       "example_id": 123,                   # optional: force this Tatoeba example
       "avoid_sentences": [456],            # optional: never use these sentences
       "sentence_he": {"789": "..."},       # Hebrew for sentences lacking one
+      "theme": "time",                     # optional: lesson theme id from data/topics.yaml
       "locked": false                      # true: you edited it in Anki, keep in sync
     }
   }
@@ -45,6 +46,7 @@ class Entry:
     avoid_sentences: list[int] = field(default_factory=list)
     sentence_he: dict[int, str] = field(default_factory=dict)
     locked: bool = False
+    theme: str = ""
 
 
 class CacheError(ValueError):
@@ -90,6 +92,6 @@ def load(path: Path) -> dict[str, Entry]:
             mnemonics_en=list(e.get("mnemonics_en", [])), example_id=e.get("example_id"),
             avoid_sentences=list(e.get("avoid_sentences", [])),
             sentence_he={int(k): v for k, v in e.get("sentence_he", {}).items()},
-            locked=bool(e.get("locked", False)),
+            locked=bool(e.get("locked", False)), theme=e.get("theme", ""),
         )
     return out

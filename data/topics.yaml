@@ -72,6 +72,34 @@ themes:
             mejor, mal, grande, pequeño, nuevo, viejo, cosa, parte, punto, caso, tipo, forma,
             manera]
 
+  - id: body
+    he: "גוף ובריאות"
+    words: []
+  - id: food
+    he: "אוכל ושתייה"
+    words: []
+  - id: home
+    he: "בבית"
+    words: []
+  - id: nature
+    he: "טבע ומזג אוויר"
+    words: []
+  - id: travel
+    he: "בעיר ובדרכים"
+    words: []
+  - id: feelings
+    he: "רגשות ויחסים"
+    words: []
+  - id: work
+    he: "עבודה, כסף ולימודים"
+    words: []
+  - id: fun
+    he: "פנאי ותקשורת"
+    words: []
+  - id: crime
+    he: "חוק, סכנה ופשע"
+    words: []
+
 # Pairs learners mix up: never in the same lesson.
 separate:
   - [ser, estar]
