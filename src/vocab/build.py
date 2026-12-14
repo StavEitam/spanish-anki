@@ -141,6 +141,15 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
     notes: list[NoteSpec] = []
     web_words: list[dict] = []
     deck_names_set = {l.lemma for l in in_deck}
+    # small related lessons (frequency-first stages of 50, themed lessons of ~8)
+    from .lessons import Topics, build_lessons
+    lessons = build_lessons([(l.lemma, l.rank) for l in lem.lemmas if l.lemma in entries],
+                            Topics.load(P.data / "topics.yaml"))
+    lesson_of = {w: (k, L) for k, L in enumerate(lessons) for w in L.words}
+    def _due(lemma: str, rank: int) -> int:
+        """New-card order in Anki: lesson by lesson, then by rank."""
+        k, L = lesson_of.get(lemma, (len(lessons), None))
+        return k * 1000 + (L.words.index(lemma) * 10 if L else rank % 1000)
     for l in lem.lemmas:
         e = entries.get(l.lemma)
         if not e:
@@ -150,6 +159,11 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
         sticky[l.lemma] = ch
         band = (l.rank - 1) // 100 * 100 + 1
         tags = [f"freq::{band:05d}-{band + 99:05d}", f"pos::{e.pos}"]
+        if l.lemma in lesson_of:
+            L = lesson_of[l.lemma][1]
+            tags.append(f"lesson::{L.id}")
+            if L.theme != "mixed":
+                tags.append(f"theme::{L.theme}")
         forms = forms_of.get(l.lemma, {l.lemma})
 
         ex_html = ex_tr = ""
@@ -163,7 +177,8 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
         en = english_gloss(lex, l.lemma, e.pos, e.en)
         web = {"lemma": l.lemma, "rank": l.rank, "pos": e.pos, "he": e.he, "note": e.he_note,
                "en": en, "mnemonics_en": e.mnemonics_en,
-               "mnemonics": e.mnemonics, "example": None, "clozes": []}
+               "mnemonics": e.mnemonics, "example": None, "clozes": [],
+               "lesson": lesson_of[l.lemma][1].id if l.lemma in lesson_of else None}
         if ch["example"]:
             s_ = idx.sentences[ch["example"]]
             tr, trsrc = _translation(s_, e)
@@ -178,7 +193,7 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
                  "", str(l.rank), " · ".join(src),  # Audio empty -> Anki TTS fallback
                  html.escape(en) if cfg.show_english else "",
                  " · ".join(html.escape(m) for m in e.mnemonics_en) if cfg.show_english else ""],
-                tags, due=l.rank * 10))
+                tags, due=_due(l.lemma, l.rank)))
 
         hint = _PAREN.sub("", re.split(r"[,;]", e.he)[0]).strip()
         for k, sid in enumerate(ch["clozes"]):
@@ -193,7 +208,7 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
                     "cloze", guid_cloze(l.lemma, sid),
                     [text, _tr_html(tr, trsrc), l.lemma, html.escape(e.he), str(l.rank),
                      f"Tatoeba #{sid}"],
-                    tags, due=l.rank * 10 + 1 + k))
+                    tags, due=_due(l.lemma, l.rank) + 1 + k))
 
     # ---- write ---------------------------------------------------------------
     manifest = Manifest(P.state / "manifest.json")
@@ -210,7 +225,8 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
 
     from .webexport import export as web_export
     web_export(P.root / "web" / "data", web_words, lem.lemmas,
-               {w for w, _ in freq}, deck_hash)
+               {w for w, _ in freq}, deck_hash,
+               [{"id": L.id, "stage": L.stage, "title": L.title, "words": L.words} for L in lessons])
 
     P.build.mkdir(parents=True, exist_ok=True)
     (P.build / "worklist.json").write_text(json.dumps(worklist, ensure_ascii=False, indent=1) + "\n")

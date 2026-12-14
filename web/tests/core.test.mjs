@@ -69,7 +69,7 @@ test("known words are skipped and many 'known' answers suggest a jump", () => {
 test("many failures suggest fewer new words", () => {
   const s = core.emptyState(); s.level = 1;
   for (let i = 1; i <= 8; i++) core.recordFirstExposure(s, `l${i}`, i <= 5 ? "again" : "good");
-  assert.deepEqual(core.adaptationAdvice(s, deck), { type: "slow", to: 6 });
+  assert.deepEqual(core.adaptationAdvice(s, deck), { type: "slow", to: 5 });
 });
 
 test("fsrs schedules a Good answer into the future", () => {
@@ -95,7 +95,7 @@ const bigDeck = { coverage: [], words: Array.from({ length: 60 }, (_, i) => ({ l
 
 test("units split by 50 ranks and quizzes are well-formed", () => {
   const us = core.units(bigDeck);
-  assert.equal(us.length, 2); assert.equal(us[0].words.length, 50); assert.equal(us[1].from, 51);
+  assert.equal(us.length, 2); assert.equal(us[0].words.length, 50); assert.equal(us[1].title, "מילים 51–100");
   const q = core.buildQuiz(us[0], bigDeck, 12, rng);
   assert.equal(q.length, 12);
   assert.deepEqual(new Set(q.map((x) => x.kind)), new Set(["es2he", "he2es", "cloze", "type"]));
@@ -122,5 +122,28 @@ test("finishing a quiz: missed words come due, high score offers test-out", () =
   assert.equal(r.score, 0.95); assert.ok(r.canTestOut);
   core.testOut(s, r.fresh, r.missed);
   assert.ok(s.known.w2 && !s.known.w1);
-  assert.equal(s.quizzes[0].best, 0.95);
+  assert.equal(s.quizzes.u0.best, 0.95);
+});
+
+test("lessons: study order follows lessons, stages group them, quiz fits a lesson", () => {
+  const deck = { ...bigDeck, lessons: [
+    { id: "s01l01", stage: 1, title: "זמן", words: ["w3", "w1", "w5", "w7", "w9"] },
+    { id: "s01l02", stage: 1, title: "בית", words: ["w2", "w4", "w6", "w8", "w10"] },
+    { id: "s02l01", stage: 2, title: "אנשים", words: ["w11", "w12"] }] };
+  const us = core.units(deck);
+  assert.equal(us[0].title, "זמן");
+  assert.equal(us.at(-1).id, "rest");                       // words not in any lesson still appear
+  assert.equal(us.at(-1).words.length, 60 - 12);
+  const st = core.stages(deck);
+  assert.equal(st[0].lessons.length, 2); assert.equal(st[0].words.length, 10);
+  const s = core.emptyState(); s.level = 1;
+  assert.equal(core.nextNewWord(s, deck).lemma, "w3");      // lesson order, not rank order
+  s.introduced = ["w3", "w1", "w5", "w7", "w9"];
+  assert.equal(core.nextNewWord(s, deck).lemma, "w2");
+  const f = core.lessonFocus(s, deck);
+  assert.equal(f.current.id, "s01l02"); assert.equal(f.quizDue.id, "s01l01");
+  const q = core.buildQuiz(us[0], deck, undefined, rng);
+  assert.equal(q.length, 5);
+  core.finishQuiz(s, us[0], q.map((x) => ({ lemma: x.lemma, ok: true })));
+  assert.equal(core.lessonFocus(s, deck).quizDue, null);
 });

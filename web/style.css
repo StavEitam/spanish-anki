@@ -74,3 +74,9 @@ p { line-height: 1.55; }
 .banner.ok { background: color-mix(in srgb, var(--good) 18%, var(--card)); }
 .banner.bad { background: color-mix(in srgb, var(--again) 15%, var(--card)); }
 .type-in { font: inherit; font-size: 22px; padding: 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--fg); text-align: center; }
+
+details { border-top: 1px solid var(--line, #e5e5e5); padding: 10px 0; }
+details > summary { cursor: pointer; list-style: none; padding: 4px 0; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "◂ "; color: #888; }
+details[open] > summary::before { content: "▾ "; }

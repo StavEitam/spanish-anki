@@ -1,0 +1,102 @@
+# Themes for grouping words into small lessons (src/vocab/lessons.py).
+#
+# Lessons stay frequency-first: the word list is cut into stages of 100 by rank,
+# and only inside a stage are words grouped by theme into lessons of ~8.
+# Themes are *situations* (things that come up together in one conversation),
+# mixing nouns, verbs and small words - not sets of near-synonyms. Research on
+# vocabulary learning (Tinkham 1993, Waring 1997, Erten & Tekin 2008) found that
+# learning tight semantic sets together (colours, opposites, synonyms) causes
+# mix-ups, while loose thematic groups do not. Easily confused pairs listed under
+# `separate` are never put in the same lesson.
+#
+# A lemma belongs to the first theme that lists it. Words with no theme are
+# grouped into mixed lessons. New batches should add their words here.
+
+themes:
+  - id: connect
+    he: "מחברים משפט"
+    words: [de, que, y, o, en, a, al, del, con, sin, pero, porque, como, si, ni, pues,
+            entonces, así, también, para, por, contra, sobre, entre, hacia]
+  - id: point
+    he: "הזה, ההוא, כאן ושם"
+    words: [el, la, un, lo, este, ese, eso, esto, aquí, ahí, allí, tal, mismo, otro]
+  - id: people
+    he: "אני, אתה והם"
+    words: [ser, yo, tú, tu, mi, mí, me, te, ti, se, le, él, ella, ellos, nosotros, nos, usted,
+            ustedes, vosotros, su, nuestro, mío, propio, conmigo, contigo]
+  - id: replies
+    he: "תגובות קצרות"
+    words: [sí, no, hola, adiós, gracias, favor, vale, claro, bueno, bien, verdad, acuerdo,
+            supuesto, oh, ah, eh, quizá, realmente, seguro, cierto, genial]
+  - id: questions
+    he: "שואלים"
+    words: [qué, quién, quien, cómo, dónde, donde, cuánto, cuál, cuando, pregunta, preguntar,
+            pedir, razón, problema]
+  - id: family
+    he: "משפחה ואנשים"
+    words: [padre, madre, mamá, papá, hijo, hija, hermano, tío, familia, hombre, mujer, chico,
+            chica, niño, señor, señora, gente, persona, amigo, jefe, policía, nombre, cariño,
+            amor]
+  - id: time
+    he: "זמן"
+    words: [vez, día, tiempo, año, noche, hora, momento, mañana, hoy, tarde, semana, mes,
+            minuto, ahora, ya, antes, después, luego, siempre, nunca, pronto, todavía, aún,
+            mientras, durante, desde, hasta, pasado, último, primero, rápido]
+  - id: places
+    he: "מקום ותנועה"
+    words: [ir, venir, estar, llegar, salir, entrar, volver, regresar, quedar, seguir, casa,
+            lugar, mundo, ciudad, puerta, camino, lado, dentro, abrir, mover, llevar, traer,
+            enviar]
+  - id: mind
+    he: "מדברים וחושבים"
+    words: [decir, hablar, pensar, creer, saber, conocer, entender, recordar, olvidar, contar,
+            escuchar, oír, ver, mirar, palabra, idea, historia, leer, escribir, llamar,
+            significar, suponer, parecer]
+  - id: wants
+    he: "רוצים, צריכים, מנסים"
+    words: [querer, poder, deber, necesitar, gustar, esperar, intentar, tratar, buscar,
+            encontrar, conseguir, ayudar, ayuda, importar, importante, preocupar]
+  - id: doing
+    he: "עושים: יום־יום"
+    words: [hacer, tener, haber, dar, poner, tomar, usar, sacar, dejar, comer, dormir,
+            trabajar, trabajo, jugar, tocar, comprar, pagar, dinero, cuenta, cambiar, empezar,
+            acabar, terminar, funcionar, mantener, mano, ojo, cabeza, listo]
+  - id: life
+    he: "חיים, מוות ורגשות"
+    words: [sentir, feliz, vida, vivir, morir, muerte, muerto, matar, suerte, dios, mierda,
+            maldito, arma, perder, ganar, serio, pasar, suceder]
+  - id: amounts
+    he: "כמה ואיזה"
+    words: [todo, nada, algo, alguien, nadie, alguno, ninguno, cualquiera, mucho, poco, más,
+            menos, muy, tan, tanto, demasiado, casi, cada, solo, único, uno, dos, tres, junto,
+            mejor, mal, grande, pequeño, nuevo, viejo, cosa, parte, punto, caso, tipo, forma,
+            manera]
+
+# Pairs learners mix up: never in the same lesson.
+separate:
+  - [ser, estar]
+  - [saber, conocer]
+  - [por, para]
+  - [mi, mí]
+  - [tu, tú]
+  - [el, él]
+  - [si, sí]
+  - [dónde, donde]
+  - [quién, quien]
+  - [llevar, traer]
+  - [pedir, preguntar]
+  - [oír, escuchar]
+  - [ver, mirar]
+  - [tan, tanto]
+  - [bueno, bien]
+  - [este, ese]
+  - [esto, eso]
+  - [ahí, allí]
+  - [aún, todavía]
+  - [me, te]
+  - [mal, mejor]
+  - [antes, después]
+  - [volver, regresar]
+  - [acabar, terminar]
+  - [nada, nadie]
+  - [algo, alguien]

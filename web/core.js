@@ -112,9 +112,17 @@ export function nextItem(state, deck, now = new Date()) {
   return { kind: "new", id: `${w.lemma}|r`, word: w };
 }
 
+// New words come lesson by lesson (small themed groups, see units()), so the
+// words you meet on one day belong together.
 export function nextNewWord(state, deck) {
   const seen = new Set(state.introduced);
-  return deck.words.find((w) => w.rank >= state.level && !seen.has(w.lemma) && !state.known[w.lemma]) || null;
+  return studyOrder(deck).find((w) => w.rank >= state.level && !seen.has(w.lemma) && !state.known[w.lemma]) || null;
+}
+
+const _order = new WeakMap();
+export function studyOrder(deck) {
+  if (!_order.has(deck)) _order.set(deck, units(deck).flatMap((u) => u.words));
+  return _order.get(deck);
 }
 
 // ---------------------------------------------------------------- adaptation
@@ -155,7 +163,7 @@ export function emptyState() {
   return {
     v: 1, level: null, placement: null, known: {}, introduced: [], cards: {},
     newLog: { date: "", count: 0 }, firstExposures: [], advice: null,
-    settings: { newPerDay: 10, retention: 0.9, showEnglish: true }, reviews: 0,
+    settings: { newPerDay: 8, retention: 0.9, showEnglish: true }, reviews: 0,
   };
 }
 
@@ -196,29 +204,68 @@ export function progress(state, deck, placement) {
            vocabulary: size, coverage: share / 1e4, cefr };
 }
 
-// ---------------------------------------------------------------- units & quizzes
+// ---------------------------------------------------------------- lessons & quizzes
+// deck.lessons (built by src/vocab/lessons.py): frequency stages of 100 words,
+// each cut into themed lessons of ~8. Older decks without lessons fall back to
+// plain units of 50 ranks.
 export const UNIT_SIZE = 50;
 
 export function units(deck) {
+  const byLemma = new Map(deck.words.map((w) => [w.lemma, w]));
+  if (deck.lessons?.length) {
+    const out = deck.lessons.map((L, index) => ({ id: L.id, index, stage: L.stage, title: L.title,
+      words: L.words.map((l) => byLemma.get(l)).filter(Boolean) })).filter((u) => u.words.length);
+    const inLessons = new Set(out.flatMap((u) => u.words.map((w) => w.lemma)));
+    const rest = deck.words.filter((w) => !inLessons.has(w.lemma)).sort((a, b) => a.rank - b.rank);
+    if (rest.length) out.push({ id: "rest", index: out.length, stage: (out.at(-1)?.stage ?? 0) + 1,
+                                title: "מילים נוספות", words: rest });
+    return out;
+  }
   const out = [];
   for (const w of [...deck.words].sort((a, b) => a.rank - b.rank)) {
     const i = Math.floor((w.rank - 1) / UNIT_SIZE);
-    (out[i] ||= { index: i, from: i * UNIT_SIZE + 1, to: (i + 1) * UNIT_SIZE, words: [] }).words.push(w);
+    (out[i] ||= { id: `u${i}`, index: i, stage: i + 1, title: `מילים ${i * UNIT_SIZE + 1}–${(i + 1) * UNIT_SIZE}`,
+                  words: [] }).words.push(w);
   }
   return out.filter(Boolean);
 }
 
+// Stages group lessons; each stage has its own summary quiz over all its words.
+export function stages(deck) {
+  const out = new Map();
+  for (const u of units(deck)) {
+    if (!out.has(u.stage)) out.set(u.stage, { id: `stage${u.stage}`, stage: u.stage, title: `שלב ${u.stage}`,
+                                              lessons: [], words: [] });
+    const st = out.get(u.stage);
+    st.lessons.push(u); st.words.push(...u.words);
+  }
+  return [...out.values()];
+}
+
 export function unitStatus(unit, state) {
   const introduced = unit.words.filter((w) => state.introduced.includes(w.lemma) || state.known[w.lemma]).length;
-  const best = state.quizzes?.[unit.index]?.best ?? null;
-  return { introduced, total: unit.words.length, best };
+  const best = state.quizzes?.[unit.id]?.best ?? null;
+  return { introduced, total: unit.words.length, best, done: introduced === unit.words.length };
+}
+
+// The lesson new words are coming from, and the first finished lesson whose
+// quiz has not been taken yet (the dashboard suggests it).
+export function lessonFocus(state, deck) {
+  const next = nextNewWord(state, deck);
+  const us = units(deck);
+  const current = next ? us.find((u) => u.words.includes(next)) : null;
+  const quizDue = us.find((u) => {
+    const st = unitStatus(u, state);
+    return st.done && st.best == null && u.words.some((w) => state.introduced.includes(w.lemma));
+  }) || null;
+  return { current, currentStatus: current && unitStatus(current, state), quizDue };
 }
 
 const first = (he) => he.split(/[,;]/)[0].replace(/\s*\([^)]*\)/g, "").trim();
 export const normalize = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
 // Mixed quiz: ES→HE and HE→ES multiple choice, cloze multiple choice, typed answers.
-export function buildQuiz(unit, deck, n = 12, rng = Math.random) {
+export function buildQuiz(unit, deck, n = Math.min(12, unit.words.length), rng = Math.random) {
   const pool = deck.words;
   const words = shuffle([...unit.words], rng).slice(0, n);
   const kinds = ["es2he", "he2es", "cloze", "type"];
@@ -257,8 +304,8 @@ export function check(q, given) {
 export function finishQuiz(state, unit, results, now = new Date()) {
   const score = results.filter((r) => r.ok).length / Math.max(1, results.length);
   state.quizzes ||= {};
-  const prev = state.quizzes[unit.index];
-  state.quizzes[unit.index] = { best: Math.max(prev?.best ?? 0, score), last: score, at: now.toISOString(),
+  const prev = state.quizzes[unit.id];
+  state.quizzes[unit.id] = { best: Math.max(prev?.best ?? 0, score), last: score, at: now.toISOString(),
                                 attempts: (prev?.attempts ?? 0) + 1 };
   const missed = results.filter((r) => !r.ok).map((r) => r.lemma);
   for (const lemma of missed) {

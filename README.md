@@ -33,6 +33,7 @@ them again.
 | **Real sentences** from Tatoeba, chosen for simplicity | Score = rarest word in the sentence, so examples only use words more common than the target. Sentences with a direct Hebrew translation win. Choices are *sticky*: a rebuild never swaps a sentence you are already reviewing |
 | **"If newer" import + content-time stamps** | Your Anki edits survive monthly rebuilds ([details](docs/import-settings.md)) |
 | **Adaptive placement in the web app** | Yes/No test (Meara-style) with pseudo-words to catch guessing, run as a binary search over frequency bands in ≤4 rounds. Afterwards the app watches first exposures: mostly "already know it" suggests jumping ahead, mostly "again" suggests fewer new words a day |
+| **Small themed lessons, frequency-first** | Words are cut into stages of 100 by rank, then into lessons of ~8 that share a situation (`data/topics.yaml`: time, family, places and movement…), mixing parts of speech. Tight semantic sets (synonyms, opposites) learned together cause interference (Tinkham 1993; Waring 1997; Erten & Tekin 2008), so easily confused pairs such as *ser/estar* and *por/para* are never in the same lesson. New words arrive lesson by lesson (default 8 a day, about one lesson), each lesson has its own quiz, and each stage has a summary quiz. In Anki, notes carry `lesson::` and `theme::` tags and new cards come in lesson order |
 | **Progressive cards** | A new word starts as recognition (ES→HE). Production (HE→ES) and cloze cards unlock once recognition graduates |
 
 ## Architecture

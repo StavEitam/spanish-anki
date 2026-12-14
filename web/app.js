@@ -283,6 +283,16 @@ function dashboard() {
   const now = new Date();
   const due = Object.values(state.cards).filter((c) => new Date(c.due) <= now).length;
   const tile = (n, label) => `<div class="tile"><b>${n}</b><span>${label}</span></div>`;
+  const focus = core.lessonFocus(state, deck);
+  const cur = focus.current, cs = focus.currentStatus;
+  const lessonCard = cur ? `<div class="card" style="text-align:start">
+      <div class="kind">השיעור הנוכחי · שלב ${cur.stage}</div>
+      <h2 style="margin:4px 0">${esc(cur.title)}</h2>
+      <div class="progress"><div style="width:${cs.introduced / cs.total * 100}%"></div></div>
+      <small class="muted">${cs.introduced}/${cs.total} מילים · <span dir="ltr">${cur.words.map((w) => esc(w.lemma)).join(", ")}</span></small>
+    </div>` : "";
+  const quizBanner = focus.quizDue ? `<div class="banner">סיימת את השיעור "${esc(focus.quizDue.title)}". מבחן קצר יקבע את המילים בזיכרון.
+      <div class="actions"><button class="btn primary" id="lessonquiz">למבחן (${Math.min(12, focus.quizDue.words.length)} שאלות)</button></div></div>` : "";
   h(`<div class="card">
       <div class="kind">איפה אתה עומד</div>
       <div class="big">${p.vocabulary.toLocaleString("he")} <small>מילים בערך</small></div>
@@ -291,25 +301,33 @@ function dashboard() {
         <p>המילים שאתה יודע מכסות כ-<b>${p.coverage.toFixed(0)}%</b> מהמילים בשיחה יומיומית (לפי כתוביות סרטים).</p></div>
       <div class="tiles">${tile(p.learned, "נלמדו")}${tile(p.learning, "בתהליך")}${tile(p.known + p.assumed, "ידועות מראש")}</div>
     </div>
+    ${quizBanner}${lessonCard}
     <div class="actions">
       <button class="btn primary" id="study">${due ? `ללמוד עכשיו · ${due} לחזרה` : "ללמוד מילים חדשות"}</button>
-      <button class="btn" id="quizzes">מבחנים לפי יחידות</button>
+      <button class="btn" id="quizzes">שיעורים ומבחנים</button>
     </div>`);
   $("#study").onclick = study;
+  $("#lessonquiz")?.addEventListener("click", () => startQuiz(focus.quizDue));
   $("#quizzes").onclick = unitList;
 }
 
 function unitList() {
-  const us = core.units(deck);
-  h(`<div class="card" style="text-align:start"><h2>יחידות</h2>
-      <p class="muted">כל יחידה היא 50 מילים לפי תדירות. מבחן מערבב תרגום, השלמת משפט והקלדה. אם תצליח ב-90% ומעלה ביחידה שעוד לא למדת, אפשר לסמן אותה כידועה ולדלג.</p>
-      ${us.map((u) => { const st = core.unitStatus(u, state);
-        return `<div class="row"><div><b>יחידה ${u.index + 1}</b> <span class="muted">· מילים ${u.from}–${u.to}</span>
-          <div class="progress" style="margin-top:6px;width:140px"><div style="width:${st.introduced / st.total * 100}%"></div></div>
-          <small class="muted">${st.introduced}/${st.total} נלמדו${st.best != null ? ` · שיא במבחן ${Math.round(st.best * 100)}%` : ""}</small></div>
-          <button class="btn" data-u="${u.index}" style="padding:10px 16px">מבחן</button></div>`; }).join("")}
+  const sts = core.stages(deck);
+  const all = [...sts, ...sts.flatMap((s) => s.lessons)];
+  const row = (u, label) => { const st = core.unitStatus(u, state);
+    return `<div class="row"><div><b>${label}</b>
+      <div class="progress" style="margin-top:6px;width:140px"><div style="width:${st.introduced / st.total * 100}%"></div></div>
+      <small class="muted">${st.introduced}/${st.total} נלמדו${st.best != null ? ` · שיא במבחן ${Math.round(st.best * 100)}%` : ""}</small></div>
+      <button class="btn" data-u="${u.id}" style="padding:10px 16px">מבחן</button></div>`; };
+  h(`<div class="card" style="text-align:start"><h2>שיעורים</h2>
+      <p class="muted">המילים מסודרות לפי שכיחות בשלבים של 100, ובתוך כל שלב בשיעורים קטנים של כ-8 מילים שקשורות זו לזו. מילים שקל להתבלבל ביניהן (ser/estar, por/para…) לא באות באותו שיעור. במבחן יש תרגום לשני הכיוונים, השלמת משפט והקלדה. אם תקבל 90% ומעלה על שיעור שעוד לא למדת, אפשר לסמן את המילים כידועות ולדלג.</p>
+      ${sts.map((s) => `<details ${s.lessons.some((u) => !core.unitStatus(u, state).done) && s === sts.find((x) => x.lessons.some((u) => !core.unitStatus(u, state).done)) ? "open" : ""}>
+        <summary><b>${s.title}</b> <span class="muted">· ${s.lessons.length} שיעורים · ${s.words.length} מילים</span></summary>
+        ${s.lessons.map((u) => row(u, esc(u.title))).join("")}
+        ${row(s, `מבחן מסכם – ${s.title}`)}
+      </details>`).join("")}
     </div><div class="actions"><button class="btn ghost" id="back">חזרה</button></div>`);
-  $app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => startQuiz(us.find((u) => u.index === Number(b.dataset.u))));
+  $app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => startQuiz(all.find((u) => u.id === b.dataset.u)));
   $("#back").onclick = dashboard;
 }
 
@@ -333,7 +351,7 @@ function quizQuestion() {
     : `<form class="actions" id="typed"><input id="ans" class="type-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתוב כאן…">
        <button class="btn primary">בדיקה</button></form>`;
   h(`<div class="progress"><div style="width:${quiz.i / quiz.qs.length * 100}%"></div></div>
-    <div class="card"><div class="kind">יחידה ${quiz.unit.index + 1} · שאלה ${quiz.i + 1}/${quiz.qs.length} · ${KIND_LABEL[q.kind]}</div>${prompt}</div>${answers}`);
+    <div class="card"><div class="kind">${esc(quiz.unit.title)} · שאלה ${quiz.i + 1}/${quiz.qs.length} · ${KIND_LABEL[q.kind]}</div>${prompt}</div>${answers}`);
   $app.querySelectorAll(".opt").forEach((b) => b.onclick = () => quizAnswer(q.options[b.dataset.k], b));
   const f = $("#typed");
   if (f) { $("#ans").focus(); f.onsubmit = (e) => { e.preventDefault(); quizAnswer($("#ans").value); }; }
@@ -363,10 +381,10 @@ function quizEnd() {
   const pct = Math.round(r.score * 100);
   const missed = [...new Set(r.missed)].map((l) => deck.words.find((w) => w.lemma === l))
     .map((w) => `<div class="row"><b dir="ltr">${esc(w.lemma)}</b><span>${esc(w.he)}</span></div>`).join("");
-  h(`<div class="card center"><div class="kind">יחידה ${quiz.unit.index + 1}</div>
-      <div class="big">${pct}%</div><p>${pct >= 90 ? "מצוין!" : pct >= 70 ? "יפה, עוד קצת חזרה." : "שווה לחזור על היחידה הזאת."}</p>
+  h(`<div class="card center"><div class="kind">${esc(quiz.unit.title)}</div>
+      <div class="big">${pct}%</div><p>${pct >= 90 ? "מצוין!" : pct >= 70 ? "יפה, עוד קצת חזרה." : "שווה לחזור על השיעור הזה."}</p>
       ${missed ? `<div style="text-align:start"><h2>לחזרה</h2>${missed}<p class="muted">מילים שכבר לומדים קופצות עכשיו לראש התור.</p></div>` : ""}</div>
-    ${r.canTestOut ? `<div class="banner">עברת את היחידה בלי ללמוד אותה. לסמן את ${r.fresh.length - r.missed.filter((m) => r.fresh.includes(m)).length} המילים שידעת כ"ידועות" ולדלג עליהן?
+    ${r.canTestOut ? `<div class="banner">עברת את המבחן בלי ללמוד את המילים. לסמן את ${r.fresh.length - r.missed.filter((m) => r.fresh.includes(m)).length} המילים שידעת כ"ידועות" ולדלג עליהן?
       <div class="actions"><button class="btn primary" id="testout">כן, לדלג</button></div></div>` : ""}
     <div class="actions"><button class="btn" id="again">מבחן נוסף</button><button class="btn ghost" id="home">לדף הבית</button></div>`);
   $("#testout")?.addEventListener("click", () => { core.testOut(state, r.fresh, r.missed); save(); dashboard(); });

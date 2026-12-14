@@ -27,12 +27,14 @@ def _cloze_parts(text: str) -> tuple[str, str]:
     return _CLOZE.sub("＿＿＿", text), answers[0] if answers else ""
 
 
-def export(out_dir: Path, words: list[dict], lemmas, known_real: set[str], deck_hash: str) -> None:
+def export(out_dir: Path, words: list[dict], lemmas, known_real: set[str], deck_hash: str,
+           lessons: list[dict] | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     for w in words:
         for c in w.get("clozes", []):
             c["text"], c["answer"] = _cloze_parts(c.pop("raw"))
-    deck = {"version": deck_hash, "coverage": [w["rank"] for w in words], "words": words}
+    deck = {"version": deck_hash, "coverage": [w["rank"] for w in words], "words": words,
+            "lessons": lessons or []}
     (out_dir / "deck.json").write_text(json.dumps(deck, ensure_ascii=False, separators=(",", ":")),
                                        encoding="utf-8")
     total = sum(l.count for l in lemmas) or 1
