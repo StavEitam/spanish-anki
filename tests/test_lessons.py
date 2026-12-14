@@ -25,8 +25,12 @@ def test_lessons_cover_every_word_once_and_stay_frequency_first():
 
 def test_lessons_are_small_and_never_hold_a_confusable_pair():
     words, topics = _real()
-    for L in build_lessons(words, topics):
-        assert 3 <= len(L.words) <= MAX_SIZE + 2, (L.id, L.words)
+    lessons = build_lessons(words, topics)
+    stage_size = {}
+    for L in lessons:
+        stage_size[L.stage] = stage_size.get(L.stage, 0) + len(L.words)
+    for L in lessons:  # a stage still being filled may hold fewer than 3 words
+        assert min(3, stage_size[L.stage]) <= len(L.words) <= MAX_SIZE + 2, (L.id, L.words)
         for a, b in topics.separate:
             assert not (a in L.words and b in L.words), (L.id, a, b)
 
