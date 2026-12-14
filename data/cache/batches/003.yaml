@@ -1,0 +1,705 @@
+# Batch 003: lemma ranks 101-150, written by Claude. Same bar as 001/002.
+
+año:
+  pos: noun
+  he: "שנה"
+  he_note: "tengo 30 años = אני בן 30 · feliz año nuevo = שנה טובה · שימו לב ל-ñ: ano בלי ñ זו מילה גסה"
+  en: "year"
+  example_id: 931297
+  candidates:
+    - [4, "אֳנִיָּה – שנה שלמה בהפלגה על אוניה"]
+    - [2, "אַנְיָה", "לא מילה"]
+    - [2, "עָנִי – שנה של עוני", "שלילי וחלש"]
+    - [1, "אָנָא", "רחוק"]
+    - [1, "אוֹנְיוֹ", "לא מילה"]
+  candidates_en:
+    - [5, "AÑO → ANNual, ANNiversary: about the YEAR"]
+
+señor:
+  pos: noun
+  he: "אדון, מר"
+  he_note: "señora = גברת · señorita = עלמה · ¡sí, señor! = כן, אדוני!"
+  en: "sir, mister"
+  candidates:
+    - [4, "סֶנְיוֹר – האדון הבכיר בחברה"]
+    - [2, "סְנוּנִית", "רחוק"]
+    - [2, "סִנּוֹר", "רחוק"]
+    - [1, "סָנֵגוֹר", "רחוק"]
+    - [1, "שִׁנּוּר", "אין קשר"]
+  candidates_en:
+    - [5, "SEÑOR ≈ SENIOR, SIR"]
+
+oh:
+  pos: intj
+  he: "הו!, אוי!"
+  he_note: "קריאת הפתעה, כאב או התפעלות"
+  candidates:
+    - [5, "אוֹהּ – בדיוק כמו בעברית"]
+    - [2, "אוֹי", "קרוב, אבל כבר בתוך הראשון"]
+    - [1, "אוֹר", "אין קשר"]
+    - [1, "אוֹהֵב", "אין קשר"]
+    - [1, "עוֹף", "אין קשר"]
+
+favor:
+  pos: noun
+  he: "טובה"
+  he_note: "por favor = בבקשה · hazme un favor = תעשה לי טובה · a favor de = בעד"
+  en: "favor"
+  example_id: 6686426
+  candidates:
+    - [2, "פָבוֹרִיט", "אנגלית בעברית, לא טובה"]
+    - [1, "פַּבָּר", "לא מילה"]
+    - [1, "פָבוֹר", "לא מילה"]
+    - [1, "פַּבְרִיקָה", "אין קשר"]
+    - [1, "פִיבָּר", "אין קשר"]
+  candidates_en:
+    - [5, "FAVOR = FAVOR (por favor = 'for the favor' = please)"]
+
+poner:
+  pos: verb
+  he: "לשים, להניח"
+  he_note: "pongo = אני שם · ponerse = ללבוש / להיעשות (ponerse triste = להתעצב)"
+  en: "to put, to place"
+  example_id: 1266815
+  avoid_sentences: [1430869]
+  candidates:
+    - [3, "פּוֹנִי – שמים את הילד על הפוני"]
+    - [3, "פּוֹנֶה – פונה ושם את זה בצד"]
+    - [2, "פּוֹנְצ'וֹ", "רחוק"]
+    - [1, "פּוֹנְדֵּק", "אין קשר"]
+    - [1, "פִּנָּה", "רחוק"]
+  candidates_en:
+    - [4, "POsition, dePOsit, POstpone: PONER = to PUT"]
+
+mí:
+  pos: pron
+  he: "אני, אותי (אחרי מילת יחס)"
+  he_note: "para mí = בשבילי · a mí me gusta = אני אוהב · עם ניקוד! mi בלי ניקוד = שלי"
+  en: "me (after a preposition)"
+  candidates:
+    - [4, "מִי? – אני! para mí = בשבילי"]
+    - [2, "מִיץ – בשבילי", "מאולץ"]
+    - [2, "מִילָה – בשבילי", "חלש"]
+    - [1, "מֵי", "רחוק"]
+    - [1, "מִים", "אין קשר"]
+  candidates_en:
+    - [4, "MÍ ≈ ME"]
+
+salir:
+  pos: verb
+  he: "לצאת"
+  he_note: "salgo = אני יוצא · la salida = היציאה · salir con = לצאת עם (רומנטית)"
+  en: "to go out, to leave"
+  candidates:
+    - [3, "סַל – יוצא מהבית עם סל קניות"]
+    - [2, "סָלִיל – יוצא עם סליל", "חלש"]
+    - [2, "סָלוֹן – יוצא מהסלון", "חלש"]
+    - [1, "סְלִיחָה", "אין קשר"]
+    - [1, "סַלָּט", "אין קשר"]
+  candidates_en:
+    - [4, "SALIDA = EXIT sign; to SALLY forth = to go out"]
+
+tomar:
+  pos: verb
+  he: "לקחת; לשתות; לאכול"
+  he_note: "tomar un café = לשתות קפה · toma = קח · tomar el autobús = לנסוע באוטובוס"
+  en: "to take; to drink"
+  candidates:
+    - [3, "תָּמָר – לוקחים תמר מהקערה"]
+    - [2, "טוֹמָטוֹ – לוקחים עגבנייה", "לא עברית"]
+    - [2, "תוֹמֵךְ", "רחוק"]
+    - [1, "טוֹמְבּוֹלָה", "רחוק"]
+    - [1, "תֹּמֶר", "שם"]
+  candidates_en:
+    - [2, "TOMorrow I'll TAKE a drink"]
+
+esperar:
+  pos: verb
+  he: "לחכות; לקוות; לצפות"
+  he_note: "espérame = חכה לי · espero que sí = אני מקווה שכן · la esperanza = התקווה"
+  en: "to wait; to hope"
+  candidates:
+    - [4, "אֶסְפְּרֶסּוֹ – מחכה לאספרסו ומקווה שיהיה טוב"]
+    - [2, "סְפָרַד – מחכה לסע לספרד", "מאולץ"]
+    - [2, "סְפָרָה", "רחוק"]
+    - [1, "אַסְפֶּרְגּוּס", "רחוק"]
+    - [1, "אֶסְפָּר", "לא מילה"]
+  candidates_en:
+    - [4, "deSPERate = with no HOPE left (esperanza = hope)"]
+
+gustar:
+  pos: verb
+  he: "למצוא חן, לאהוב (דבר)"
+  he_note: "me gusta = אני אוהב (מוצא חן בעיניי) · me gustan = אני אוהב (רבים) · mucho gusto = נעים מאוד"
+  en: "to please; to like"
+  candidates:
+    - [5, "בְּגוּסְטוֹ – כשמשהו מוצא חן, עושים אותו בגוסטו"]
+    - [2, "אוֹגוּסְט", "חודש, לא קשור"]
+    - [2, "גוּסְטָבוֹ", "שם"]
+    - [1, "גּוּשׁ", "רחוק"]
+    - [1, "גַּסְטְרוֹ", "אנגלית"]
+  candidates_en:
+    - [5, "GUSTo: with pleasure (and dis-GUST = not liking)"]
+
+también:
+  pos: adv
+  he: "גם"
+  he_note: "yo también = גם אני · בשלילה: tampoco = גם לא"
+  en: "also, too"
+  candidates:
+    - [3, "טַמְבּוּרִין – 'גם אני רוצה לנגן!'"]
+    - [2, "תַּם – גם זה תם", "חלש"]
+    - [1, "טַמְבּוּר", "רחוק"]
+    - [1, "תַּמְבִּיר", "לא מילה"]
+    - [1, "טֶמְפּוֹ", "אין קשר"]
+  candidates_en:
+    - [2, "TAMBIÉN: 'TAMBourine BIEN too!'"]
+
+ti:
+  pos: pron
+  he: "אתה, אותך (אחרי מילת יחס)"
+  he_note: "para ti = בשבילך · a ti = לך · contigo = איתך"
+  en: "you (after a preposition)"
+  candidates:
+    - [3, "אַ־תְּ – ti הוא 'אַתְּ' אחרי מילת יחס"]
+    - [2, "תֵּה בשבילך", "עדיף באנגלית"]
+    - [1, "טִיל", "אין קשר"]
+    - [1, "תִּיק", "אין קשר"]
+    - [1, "טִי", "לא מילה"]
+  candidates_en:
+    - [4, "TEA for TI = tea for YOU (para ti)"]
+
+noche:
+  pos: noun
+  he: "לילה; ערב"
+  he_note: "buenas noches = לילה טוב · esta noche = הערב / הלילה · por la noche = בלילה"
+  en: "night"
+  example_id: 456921
+  candidates:
+    - [4, "נוֹחַ – בלילה נחים"]
+    - [3, "נוֹצָה – כרית נוצות ללילה"]
+    - [2, "נֹחַ – ישן בתיבה", "שם"]
+    - [1, "נָאצִ'וֹס", "אין קשר"]
+    - [1, "נוֹשֶׂה", "אין קשר"]
+  candidates_en:
+    - [5, "NOCturnal: active at NIGHT"]
+
+mismo:
+  pos: adj
+  he: "אותו, אותו דבר; עצמו"
+  he_note: "lo mismo = אותו דבר · yo mismo = אני בעצמי · ahora mismo = ממש עכשיו"
+  en: "same; self"
+  candidates:
+    - [4, "מִסְמָךְ – אותו מסמך בדיוק, העתק"]
+    - [2, "מִסְמָר – אותו מסמר", "חלש"]
+    - [2, "מִזְמוֹר", "רחוק"]
+    - [1, "מִיסִים", "רחוק"]
+    - [1, "מִשְׁמָר", "רחוק"]
+  candidates_en:
+    - [2, "MISMO ≈ 'same-o'"]
+
+dios:
+  pos: noun
+  he: "אלוהים, אל"
+  he_note: "¡Dios mío! = אלוהים אדירים! · adiós = שלום (במקור: לאלוהים)"
+  en: "god"
+  candidates:
+    - [4, "אַדְיוֹס – 'לך עם האל': a Dios"]
+    - [1, "דְּיוֹ", "רחוק"]
+    - [1, "דּוֹס", "מעליב"]
+    - [1, "דְּיוּס", "לא מילה"]
+    - [1, "דִּיוּר", "רחוק"]
+  candidates_en:
+    - [4, "DIOS → DIvine, DEIty"]
+
+vida:
+  pos: noun
+  he: "חיים"
+  he_note: "la vida (נקבה) · mi vida = חיים שלי (כינוי חיבה) · ¡así es la vida! = אלה החיים"
+  en: "life"
+  candidates:
+    - [3, "וִידּוּי – וידוי על כל החיים"]
+    - [2, "וִידֵאוֹ – סרטון של החיים", "חלש"]
+    - [2, "בִּידּוּר", "רחוק"]
+    - [1, "וִידָה", "לא מילה"]
+    - [1, "בִּידוּד", "רחוק"]
+  candidates_en:
+    - [5, "VIDA → VITAl, VITAmin, VIVA: life"]
+
+sobre:
+  pos: prep
+  he: "על (גבי); על (נושא)"
+  he_note: "sobre la mesa = על השולחן · hablar sobre = לדבר על · el sobre = מעטפה"
+  en: "on, over; about"
+  example_id: 919356
+  candidates:
+    - [3, "סְבָרָה – יש לי סברה על זה"]
+    - [2, "צַבָּר – יושב על הצבר", "עוקץ"]
+    - [2, "סוֹבֵב", "רחוק"]
+    - [1, "שׁוֹבֶר", "רחוק"]
+    - [1, "סוֹבְּרָה", "לא מילה"]
+  candidates_en:
+    - [3, "SOBRE ≈ SUPER/OVER: on top of"]
+
+amigo:
+  pos: noun
+  he: "חבר, ידיד"
+  he_note: "amiga = חברה · mi mejor amigo = החבר הכי טוב שלי · novio = חבר (בן זוג)"
+  en: "friend"
+  candidates:
+    - [5, "אָמִיגוֹ – כבר בסלנג העברי: 'מה קורה, אמיגו?'"]
+    - [2, "אָמִיד – חבר עשיר", "רחוק"]
+    - [1, "אַמְגוּשׁ", "אין קשר"]
+    - [1, "אָמִיץ", "רחוק"]
+    - [1, "עַמִּיגוֹ", "לא מילה"]
+  candidates_en:
+    - [5, "AMIGO: AMIcable, AMIable (Latin amicus)"]
+
+sin:
+  pos: prep
+  he: "בלי, ללא"
+  he_note: "café sin azúcar = קפה בלי סוכר · sin embargo = אולם, עם זאת"
+  en: "without"
+  example_id: 4998715
+  avoid_sentences: [11633618]
+  candidates:
+    - [3, "סִין – נסע לסין בלי מזוודה"]
+    - [2, "סִנְדֶּל – בלי נעליים", "חלש"]
+    - [1, "שִׁין", "רחוק"]
+    - [1, "סִינָר", "אין קשר"]
+    - [1, "צִין", "אין קשר"]
+  candidates_en:
+    - [4, "SIN ≈ SANS (French: without)"]
+
+alguien:
+  pos: pron
+  he: "מישהו"
+  he_note: "¿hay alguien? = יש פה מישהו? · nadie = אף אחד · algo = משהו"
+  en: "someone, anyone"
+  candidates:
+    - [2, "אַלְגִּ'ין", "לא מילה"]
+    - [1, "עַל גִּין", "לא מילה"]
+    - [1, "אַלְגּוֹן", "לא מילה"]
+    - [1, "אַלְקִין", "לא מילה"]
+    - [1, "אֶלְגִ'י", "לא מילה"]
+  candidates_en:
+    - [3, "ALGO = something → ALGUIEN = someone"]
+
+poco:
+  pos: det
+  he: "קצת, מעט"
+  he_note: "un poco = קצת · poco a poco = לאט לאט · pocos = מעטים"
+  en: "little, few"
+  candidates:
+    - [3, "פּוֹקֵימוֹן – יצור קטן, קצת"]
+    - [2, "פּוּקָה", "לא מילה"]
+    - [1, "פּוֹקֵר", "רחוק"]
+    - [1, "פָּקָק", "רחוק"]
+    - [1, "פִּיקָה", "רחוק"]
+  candidates_en:
+    - [3, "POCKet-size: just a little"]
+
+llegar:
+  pos: verb
+  he: "להגיע"
+  he_note: "llego tarde = אני מאחר · ¿cuándo llegas? = מתי אתה מגיע? · la llegada = ההגעה"
+  en: "to arrive"
+  candidates:
+    - [4, "יָגֵעַ – הגיע יגע מהדרך"]
+    - [3, "יְגִיעָה – אחרי הרבה יגיעה, הגיע"]
+    - [2, "יֶגֶר", "לא מילה"]
+    - [1, "לֶגוֹ", "רחוק"]
+    - [1, "יָגָר", "לא מילה"]
+
+ahí:
+  pos: adv
+  he: "שם (קרוב לשומע)"
+  he_note: "aquí = כאן · ahí = שם (לידך) · allí = שם (רחוק) · ahí está = הנה הוא"
+  en: "there"
+  candidates:
+    - [5, "אַחִי – 'אחי, שם!' מצביע לידך"]
+    - [2, "אָח", "כבר בראשון"]
+    - [1, "אַיִּ", "לא מילה"]
+    - [1, "אָהִיל", "רחוק"]
+    - [1, "אַיִן", "אין קשר"]
+
+padre:
+  pos: noun
+  he: "אב; כומר"
+  he_note: "padres = הורים · mi padre = אבא שלי · papá = אבא (בדיבור)"
+  en: "father"
+  candidates:
+    - [2, "פַּדְרֶה – כומר", "לא עברית"]
+    - [1, "פַּרְדֵּס", "רחוק"]
+    - [1, "פָּדָר", "רחוק"]
+    - [1, "פֶּדֶר", "אין קשר"]
+    - [1, "פַּדְרִיק", "לא מילה"]
+  candidates_en:
+    - [5, "PADRE → PATERnal, PATRIarch, PApa"]
+
+grande:
+  pos: adj
+  he: "גדול; גדל (מבוגר)"
+  he_note: "לפני שם עצם ביחיד: gran (un gran día = יום גדול/נהדר)"
+  en: "big, large; great"
+  candidates:
+    - [4, "גְּרַנְדְּיוֹזִי – תוכנית ענקית"]
+    - [2, "גְּרָנִיט", "רחוק"]
+    - [1, "גַּרְדֵּן", "לא מילה"]
+    - [1, "גְּרָנָד", "לא מילה"]
+    - [1, "גַּרְדּוֹם", "רחוק"]
+  candidates_en:
+    - [5, "GRANDE ≈ GRAND"]
+
+seguir:
+  pos: verb
+  he: "להמשיך; לעקוב אחרי"
+  he_note: "sigo = אני ממשיך · sigue = תמשיך · seguir + -ando: sigo trabajando = אני עדיין עובד"
+  en: "to follow; to continue"
+  example_id: 1042395
+  candidates:
+    - [4, "שֶׁגּוּר – הגור הולך אחרייך וממשיך"]
+    - [2, "סָגוּר – ממשיכים סגור", "חלש"]
+    - [1, "סִיגָר", "רחוק"]
+    - [1, "שֶׁגֶר", "רחוק"]
+    - [1, "סְגִיר", "לא מילה"]
+  candidates_en:
+    - [4, "SEQUel, conSEQUence: what FOLLOWS"]
+
+oír:
+  pos: verb
+  he: "לשמוע"
+  he_note: "oigo = אני שומע · ¡oye! = תשמע! / היי · escuchar = להקשיב"
+  en: "to hear"
+  candidates:
+    - [3, "אוֹיֵר – שומעים מטוס באוויר"]
+    - [2, "אוֹי – שמעת אוי?", "חלש"]
+    - [1, "אוֹר", "רחוק"]
+    - [1, "אוֹיֵב", "רחוק"]
+    - [1, "עִוֵּר", "שלילי"]
+  candidates_en:
+    - [3, "¡OYE! = 'hey, listen' – OYEZ, OYEZ (old town crier: HEAR!)"]
+
+siempre:
+  pos: adv
+  he: "תמיד"
+  he_note: "como siempre = כמו תמיד · para siempre = לנצח"
+  en: "always"
+  candidates:
+    - [2, "סֶמְפֶּר", "לא מילה"]
+    - [1, "סִמְפּוֹנְיָה", "רחוק"]
+    - [1, "סַמְפְּרִי", "לא מילה"]
+    - [1, "סִימָן", "רחוק"]
+    - [1, "סִפֵּר", "רחוק"]
+  candidates_en:
+    - [4, "SEMPER fi(delis) = ALWAYS faithful"]
+
+hasta:
+  pos: prep
+  he: "עד; אפילו"
+  he_note: "hasta mañana = עד מחר (להתראות) · hasta luego = להתראות · hasta que = עד ש־"
+  en: "until, up to"
+  candidates:
+    - [5, "אַסְטָה לָה וִיסְטָה, בייבי – עד הפעם הבאה"]
+    - [2, "הֲסָתָה", "שלילי, לא קשור"]
+    - [1, "חַסְתָּה", "לא מילה"]
+    - [1, "אַסְטְמָה", "רחוק"]
+    - [1, "הַסְתָּרָה", "רחוק"]
+  candidates_en:
+    - [5, "HASTA la vista = UNTIL we see each other"]
+
+conocer:
+  pos: verb
+  he: "להכיר; לפגוש (לראשונה)"
+  he_note: "conozco = אני מכיר · encantado de conocerte = נעים להכיר · לדעת עובדה = saber"
+  en: "to know (a person, place); to meet"
+  candidates:
+    - [2, "קוֹנוֹסֶר", "לא עברית"]
+    - [1, "כֹּהֵן", "רחוק"]
+    - [1, "קוֹנוּס", "רחוק"]
+    - [1, "כְּנֶסֶת", "רחוק"]
+    - [1, "קוֹנֶצֶ'רְט", "לא מילה"]
+  candidates_en:
+    - [5, "CONNOISSEUR: someone who KNOWS a thing well (re-COGNize)"]
+
+matar:
+  pos: verb
+  he: "להרוג"
+  he_note: "me mata = זה הורג אותי · matar el tiempo = להעביר את הזמן"
+  en: "to kill"
+  example_id: 8680710
+  candidates:
+    - [4, "מָתָה – matar: לגרום שמישהו יהיה מֵת"]
+    - [2, "מָטָר – מטר של כדורים", "אלים מדי"]
+    - [2, "מַטָּרָה – יורה במטרה", "חלש"]
+    - [1, "מָטוֹס", "רחוק"]
+    - [1, "מִטָּה", "רחוק"]
+  candidates_en:
+    - [5, "MATAdor: the bull-KILLER"]
+
+antes:
+  pos: adv
+  he: "לפני; קודם"
+  he_note: "antes de comer = לפני האוכל · cuanto antes = כמה שיותר מהר · después = אחרי"
+  en: "before"
+  candidates:
+    - [2, "אַנְטֶנָּה – לפני שמגיע השידור", "חלש"]
+    - [1, "אַנְטִי", "מבלבל: נגד"]
+    - [1, "אַנְטִיקָה", "רחוק"]
+    - [1, "אֶנְטֶס", "לא מילה"]
+    - [1, "עַנְתָּה", "לא מילה"]
+  candidates_en:
+    - [5, "ANTE-, ANTErior, ANTEroom: BEFORE"]
+
+quedar:
+  pos: verb
+  he: "להישאר; להיפגש (לקבוע); להתאים"
+  he_note: "quedarse = להישאר · quedamos a las 8 = נפגשים ב-8 · te queda bien = זה מתאים לך"
+  en: "to stay, to remain"
+  candidates:
+    - [2, "קְדֵרָה – נשאר ליד הקדרה", "מאולץ"]
+    - [1, "קֶדֶם", "רחוק"]
+    - [1, "קוֹדֵר", "רחוק"]
+    - [1, "כִּידוֹר", "רחוק"]
+    - [1, "קֶדֶר", "לא מילה"]
+  candidates_en:
+    - [2, "QUEDAR: 'stay QUiet, stay put'"]
+
+ni:
+  pos: conj
+  he: "וגם לא; אפילו לא"
+  he_note: "ni... ni = לא... ולא · ni idea = אין לי מושג · ni siquiera = אפילו לא"
+  en: "nor, not even"
+  candidates:
+    - [2, "נִי – 'נִי, וגם לא'", "לא מילה"]
+    - [1, "נִין", "רחוק"]
+    - [1, "נִיב", "רחוק"]
+    - [1, "נִיל", "רחוק"]
+    - [1, "נִיחוֹחַ", "אין קשר"]
+  candidates_en:
+    - [4, "NI ≈ NEIther / NOR"]
+
+uno:
+  pos: num
+  he: "אחד"
+  he_note: "לפני שם זכר: un (un libro) · una = אחת · uno (לבד) = אחד / 'אדם' סתמי"
+  en: "one"
+  example_id: 4503513
+  candidates:
+    - [3, "אוּנוֹ – משחק הקלפים שבו נשאר קלף אחד"]
+    - [2, "אוֹנוֹ", "לא מילה"]
+    - [1, "אוֹנִי", "רחוק"]
+    - [1, "עוּנוֹ", "לא מילה"]
+    - [1, "אָנוּ", "רבים, מבלבל"]
+  candidates_en:
+    - [5, "UNO card game, UNIt, UNIque: ONE"]
+
+seguro:
+  pos: adj
+  he: "בטוח; ביטוח"
+  he_note: "estoy seguro = אני בטוח · seguro que sí = בטוח שכן · el seguro = הביטוח"
+  en: "sure; safe"
+  example_id: 1256330
+  candidates:
+    - [4, "סָגוּר – הדלת סגורה, אז בטוח"]
+    - [2, "סְגוּרָה", "כפילות"]
+    - [1, "סִיגָר", "רחוק"]
+    - [1, "שֶׁגֶר", "רחוק"]
+    - [1, "סֶגֶר", "רחוק"]
+  candidates_en:
+    - [5, "SEGURO ≈ SECURE"]
+
+trabajo:
+  pos: noun
+  he: "עבודה"
+  he_note: "trabajar = לעבוד · tengo mucho trabajo = יש לי הרבה עבודה"
+  en: "work, job"
+  candidates:
+    - [3, "טִרְחָה – עבודה זו טרחה"]
+    - [2, "טְרָבָּחוֹ", "לא מילה"]
+    - [1, "תַּרְבּוּת", "רחוק"]
+    - [1, "טְרַקְטוֹר", "רחוק"]
+    - [1, "טֶרֶף", "רחוק"]
+  candidates_en:
+    - [3, "TRAvail (hard work)"]
+
+ellos:
+  pos: pron
+  he: "הם"
+  he_note: "ellas = הן · ellos son = הם · LL נשמעת כמו י: 'אֵיוֹס'"
+  en: "they, them"
+  candidates:
+    - [5, "אֵלּוּ – אלו הם"]
+    - [3, "אֵלָּה (ella) + s = הם"]
+    - [1, "אֵיּוֹס", "לא מילה"]
+    - [1, "אֵילוֹן", "שם"]
+    - [1, "עֵילוֹם", "לא מילה"]
+
+acuerdo:
+  pos: noun
+  he: "הסכם; הסכמה"
+  he_note: "de acuerdo = מסכים / בסדר · estar de acuerdo = להסכים"
+  en: "agreement"
+  example_id: 1330943
+  candidates:
+    - [4, "אַקּוֹרְד – כולם מנגנים באותו אקורד: מסכימים"]
+    - [2, "אָקוֹרְדְּיוֹן", "קצת ארוך"]
+    - [1, "עַכְבָּר", "רחוק"]
+    - [1, "אַקוֹרִד", "לא מילה"]
+    - [1, "אֶקְדָּח", "אין קשר"]
+  candidates_en:
+    - [5, "ACCORD: in agreement"]
+
+vivir:
+  pos: verb
+  he: "לחיות; לגור"
+  he_note: "vivo en Tel Aviv = אני גר בתל אביב · ¡viva! = יחי!"
+  en: "to live"
+  candidates:
+    - [2, "וִיוִיאָן", "שם"]
+    - [1, "בִּיבֵר", "רחוק"]
+    - [1, "וִיבְּרַטוֹר", "רחוק"]
+    - [1, "וִוִי", "לא מילה"]
+    - [1, "בִּבִּיר", "לא מילה"]
+  candidates_en:
+    - [5, "VIVid, reVIVe, VIVA: to LIVE"]
+
+nosotros:
+  pos: pron
+  he: "אנחנו"
+  he_note: "nosotras = אנחנו (נקבה) · nos + otros = 'אנחנו האחרים'"
+  en: "we, us"
+  candidates:
+    - [3, "נוֹסְעִים – אנחנו נוסעים יחד"]
+    - [2, "נוֹסוֹטְרוֹס", "לא מילה"]
+    - [1, "נוֹסָח", "רחוק"]
+    - [1, "נִסּוּי", "רחוק"]
+    - [1, "נוֹטְרִים", "רחוק"]
+  candidates_en:
+    - [3, "NOS + OTROS: 'us others' = WE"]
+
+gente:
+  pos: noun
+  he: "אנשים"
+  he_note: "la gente (יחיד בספרדית!) · la gente dice = אנשים אומרים · mucha gente = הרבה אנשים"
+  en: "people"
+  example_id: 1754177
+  avoid_sentences: [11349083]
+  candidates:
+    - [3, "גֵּנֶטִיקָה – הגנים של כל האנשים"]
+    - [2, "גֶּ'נְטֶלְמֶן", "אנגלית"]
+    - [1, "גַּנָּן", "רחוק"]
+    - [1, "גֶּנְטָה", "לא מילה"]
+    - [1, "חֶנְטֶה", "לא מילה"]
+  candidates_en:
+    - [4, "GENTs, GENTry, GENeration: PEOPLE"]
+
+hijo:
+  pos: noun
+  he: "בן"
+  he_note: "hija = בת · hijos = ילדים (בנים ובנות) · ה-h שקטה, j נשמעת כמו ח: 'אִיחוֹ'"
+  en: "son"
+  candidates:
+    - [3, "אִיחוּד – הבן חזר, איחוד משפחות"]
+    - [2, "אִיחוּר", "רחוק"]
+    - [1, "יְחִידוֹ", "רחוק"]
+    - [1, "אִיחֵל", "רחוק"]
+    - [1, "חִיחוּ", "לא מילה"]
+
+ayudar:
+  pos: verb
+  he: "לעזור"
+  he_note: "¿me ayudas? = תעזור לי? · ¡ayuda! = הצילו! · la ayuda = העזרה"
+  en: "to help"
+  candidates:
+    - [2, "אַיֵּה – איפה העזרה?", "חלש"]
+    - [1, "יְהוּדָה", "רחוק"]
+    - [1, "יוֹדֵעַ", "רחוק"]
+    - [1, "אַיּוּד", "לא מילה"]
+    - [1, "עִיּוּד", "לא מילה"]
+  candidates_en:
+    - [4, "AYUDA ≈ AID"]
+
+mujer:
+  pos: noun
+  he: "אישה; רעיה"
+  he_note: "mi mujer = אשתי · las mujeres = הנשים · j נשמעת כמו ח: 'מוּחֶר'"
+  en: "woman; wife"
+  candidates:
+    - [3, "מוּכֶּרֶת – האישה המוכרת בשוק"]
+    - [2, "מוּחָר", "רחוק"]
+    - [1, "מָחָר", "רחוק"]
+    - [1, "מוּחָזָק", "רחוק"]
+    - [1, "מוֹחֵק", "רחוק"]
+  candidates_en:
+    - [2, "MUJER: 'MOTHER-ish' – woman"]
+
+nadie:
+  pos: pron
+  he: "אף אחד"
+  he_note: "no viene nadie = אף אחד לא בא · nada = כלום · alguien = מישהו"
+  en: "nobody, no one"
+  candidates:
+    - [3, "נָדִיר – אף אחד לא בא, זה נדיר"]
+    - [2, "נָדָא", "לא מילה"]
+    - [1, "נָדִיב", "רחוק"]
+    - [1, "נָדִין", "שם"]
+    - [1, "נֵדֶר", "רחוק"]
+  candidates_en:
+    - [3, "NADA = nothing → NADIE = nobody"]
+
+después:
+  pos: adv
+  he: "אחר כך; אחרי"
+  he_note: "después de comer = אחרי האוכל · hasta después = נתראה אחר כך · antes = לפני"
+  en: "after, afterwards"
+  candidates:
+    - [2, "דֶּסְפָּסִיטוֹ", "לא מילה"]
+    - [1, "דֶּסֶק", "רחוק"]
+    - [1, "דֶּשֶׁא", "רחוק"]
+    - [1, "דֵּסְפּוֹט", "רחוק"]
+    - [1, "דֶּסְפּוּ", "לא מילה"]
+  candidates_en:
+    - [2, "deSPUÉS ~ POST: after"]
+
+tal:
+  pos: adj
+  he: "כזה, כגון זה"
+  he_note: "¿qué tal? = מה נשמע? · tal vez = אולי · con tal de que = בתנאי ש־"
+  en: "such"
+  candidates:
+    - [2, "טַל – טל כזה", "אין קשר למשמעות"]
+    - [1, "תֵּל", "רחוק"]
+    - [1, "טַלִּית", "רחוק"]
+    - [1, "תָּלוּי", "רחוק"]
+    - [1, "טָלָה", "רחוק"]
+  candidates_en:
+    - [2, "TAL: 'such a TALe'"]
+
+buscar:
+  pos: verb
+  he: "לחפש"
+  he_note: "busco trabajo = אני מחפש עבודה · ¿qué buscas? = מה אתה מחפש? · c→qu: busqué = חיפשתי"
+  en: "to look for, to search"
+  candidates:
+    - [3, "בַּסֶּקֶר – מחפשים תשובות בסקר"]
+    - [2, "בּוּשָׁה – מחפש איפה להתחבא", "חלש"]
+    - [1, "בָּסִיס", "רחוק"]
+    - [1, "בְּסַקְרָנוּת", "ארוך"]
+    - [1, "בּוּסְטָן", "רחוק"]
+  candidates_en:
+    - [2, "BUS-CAR: searching for a bus or a car"]
+
+entender:
+  pos: verb
+  he: "להבין"
+  he_note: "entiendo = אני מבין · no entiendo = אני לא מבין · ¿me entiendes? = אתה מבין אותי?"
+  en: "to understand"
+  candidates:
+    - [2, "טֶנְדֶר – מבין בטנדרים", "חלש"]
+    - [1, "אֵין תֵּנְדֵּר", "לא מילה"]
+    - [1, "אַנְטֶנָּה", "רחוק"]
+    - [1, "תַּנְדּוּר", "רחוק"]
+    - [1, "אֶנְטֶר", "רחוק"]
+  candidates_en:
+    - [3, "inTEND / atTEND: your mind reaches it = understand"]
