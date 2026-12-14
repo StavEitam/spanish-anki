@@ -1,0 +1,27 @@
+# One-off: after the history rewrite that removed a private email from the first
+# commit, move each release tag to the rewritten commit with the same tree and
+# subject. Runs once when this file is pushed; safe to delete afterwards.
+name: Re-point release tags
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/retag.yml]
+permissions: { contents: write }
+jobs:
+  retag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          git fetch --tags -f
+          for t in $(git tag -l 'deck-*'); do
+            old=$(git rev-parse "$t^{commit}")
+            if git merge-base --is-ancestor "$old" origin/main; then echo "$t ok"; continue; fi
+            key="$(git show -s --format='%T %s' "$old")"
+            new=$(git log origin/main --format='%H %T %s' | awk -v k="$key" '{h=$1; $1=""; sub(/^ /,""); if ($0==k) {print h; exit}}')
+            if [ -z "$new" ]; then echo "::warning::no match for $t"; continue; fi
+            git tag -f "$t" "$new"
+            git push -f origin "refs/tags/$t"
+            echo "$t: $old -> $new"
+          done
