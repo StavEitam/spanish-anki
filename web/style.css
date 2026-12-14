@@ -65,3 +65,12 @@ p { line-height: 1.55; }
 .en-gloss { direction: ltr; font-size: 17px; font-style: italic; color: var(--muted); }
 .mnemonics.en { direction: ltr; text-align: left; }
 .flag { font-size: 11px; font-weight: 700; color: var(--accent); }
+.big { font-size: 44px; font-weight: 700; } .big small { font-size: 16px; font-weight: 400; color: var(--muted); }
+.cefr { font-size: 16px; } .cover p { margin: 8px 0 0; font-size: 15px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tile { background: var(--bg); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; }
+.tile b { font-size: 24px; } .tile span { font-size: 13px; color: var(--muted); }
+.btn.right { background: var(--good); color: #fff; } .btn.wrong { background: var(--again); color: #fff; }
+.banner.ok { background: color-mix(in srgb, var(--good) 18%, var(--card)); }
+.banner.bad { background: color-mix(in srgb, var(--again) 15%, var(--card)); }
+.type-in { font: inherit; font-size: 22px; padding: 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--fg); text-align: center; }

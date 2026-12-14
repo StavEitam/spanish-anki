@@ -35,8 +35,12 @@ def export(out_dir: Path, words: list[dict], lemmas, known_real: set[str], deck_
     deck = {"version": deck_hash, "coverage": [w["rank"] for w in words], "words": words}
     (out_dir / "deck.json").write_text(json.dumps(deck, ensure_ascii=False, separators=(",", ":")),
                                        encoding="utf-8")
+    total = sum(l.count for l in lemmas) or 1
     placement = {
         "lemmas": [l.lemma for l in lemmas[:6000]],
+        # share of all running words in the subtitle corpus, per million, by rank:
+        # lets the app say "you know the words behind X% of everyday speech"
+        "share": [round(l.count / total * 1e6) for l in lemmas[:6000]],
         "pseudo": [p for p in PSEUDO if p not in known_real],
     }
     (out_dir / "placement.json").write_text(json.dumps(placement, ensure_ascii=False,

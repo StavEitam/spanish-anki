@@ -77,3 +77,50 @@ test("fsrs schedules a Good answer into the future", () => {
   const r = f.next(core.newCard(now), now, core.Rating.Good);
   assert.ok(r.card.due > now);
 });
+
+const placement = { lemmas: deck.words.map((w) => w.lemma), share: deck.words.map(() => 10000) };
+
+test("progress counts learned, known and coverage", () => {
+  const s = core.emptyState(); s.level = 4;            // ranks 1-3 assumed known
+  s.introduced = ["l4", "l5"]; s.cards["l4|r"] = { state: core.State.Review }; s.known.l9 = true;
+  const p = core.progress(s, deck, placement);
+  assert.equal(p.learned, 1); assert.equal(p.learning, 1); assert.equal(p.known, 1);
+  assert.equal(p.vocabulary, 5);                       // 3 assumed + l4 + l9
+  assert.equal(p.coverage, 5);                         // 5 x 1% each
+  assert.equal(p.cefr, "Pre-A1");
+});
+
+const bigDeck = { coverage: [], words: Array.from({ length: 60 }, (_, i) => ({ lemma: `w${i + 1}`, rank: i + 1,
+  pos: i % 2 ? "noun" : "verb", he: `מילה${i + 1}`, clozes: [{ id: i, text: "x ＿＿＿ y", answer: `f${i + 1}`, tr: "t" }] })) };
+
+test("units split by 50 ranks and quizzes are well-formed", () => {
+  const us = core.units(bigDeck);
+  assert.equal(us.length, 2); assert.equal(us[0].words.length, 50); assert.equal(us[1].from, 51);
+  const q = core.buildQuiz(us[0], bigDeck, 12, rng);
+  assert.equal(q.length, 12);
+  assert.deepEqual(new Set(q.map((x) => x.kind)), new Set(["es2he", "he2es", "cloze", "type"]));
+  for (const x of q.filter((x) => x.options)) {
+    assert.equal(x.options.length, 4); assert.ok(x.options.includes(x.answer));
+    assert.equal(new Set(x.options).size, 4);
+  }
+});
+
+test("typed answers forgive missing accents", () => {
+  const q = { kind: "type", answer: "aquí" };
+  assert.equal(core.check(q, "aquí"), "exact");
+  assert.equal(core.check(q, "aqui"), "accent");
+  assert.equal(core.check(q, "aca"), "wrong");
+});
+
+test("finishing a quiz: missed words come due, high score offers test-out", () => {
+  const us = core.units(bigDeck); const s = core.emptyState(); s.level = 1;
+  s.introduced = ["w1"]; s.cards["w1|r"] = { due: "2030-01-01T00:00:00Z", state: core.State.Review };
+  const now = new Date("2026-01-01T00:00:00Z");
+  const res = [{ lemma: "w1", ok: false }, ...Array.from({ length: 19 }, (_, i) => ({ lemma: `w${i + 2}`, ok: true }))];
+  const r = core.finishQuiz(s, us[0], res, now);
+  assert.equal(s.cards["w1|r"].due, now.toISOString());
+  assert.equal(r.score, 0.95); assert.ok(r.canTestOut);
+  core.testOut(s, r.fresh, r.missed);
+  assert.ok(s.known.w2 && !s.known.w1);
+  assert.equal(s.quizzes[0].best, 0.95);
+});

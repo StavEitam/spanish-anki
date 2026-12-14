@@ -107,8 +107,8 @@ function finishPlacement(level) {
       <p>${level <= 1 ? "נתחיל מהמילים הנפוצות ביותר." : `נראה שאתה מכיר את ${level} המילים הנפוצות. נתחיל מכאן.`}</p>
       <p class="muted">האפליקציה ממשיכה ללמוד אותך: אם מילים חדשות קלות לך, היא תציע לקפוץ קדימה.</p></div>
     ${warn}${beyond}
-    <div class="actions"><button class="btn primary" id="go">להתחיל ללמוד</button></div>`);
-  $("#go").onclick = study;
+    <div class="actions"><button class="btn primary" id="go">להמשיך</button></div>`);
+  $("#go").onclick = dashboard;
 }
 
 // ---------------------------------------------------------------- study
@@ -227,7 +227,8 @@ function showAdvice(a) {
 function doneForToday() {
   h(`<div class="card center"><h1>סיימת להיום 🎉</h1>
       <p>אין עוד חזרות כרגע, וסיימת את המכסה של ${state.settings.newPerDay} מילים חדשות.</p></div>
-    <div class="actions"><button class="btn ghost" id="more">עוד 5 מילים חדשות</button></div>`);
+    <div class="actions"><button class="btn ghost" id="more">עוד 5 מילים חדשות</button><button class="btn" id="dash">לדף הבית</button></div>`);
+  $("#dash").onclick = dashboard;
   $("#more").onclick = () => { state.newLog.count -= 5; save(); study(); };
 }
 
@@ -273,7 +274,105 @@ function settings() {
   $("#back").onclick = home;
 }
 
-function home() { state.level ? study() : startPlacement(); }
+function home() { state.level ? dashboard() : startPlacement(); }
+
+// ---------------------------------------------------------------- dashboard
+function dashboard() {
+  renderStats();
+  const p = core.progress(state, deck, placementData);
+  const now = new Date();
+  const due = Object.values(state.cards).filter((c) => new Date(c.due) <= now).length;
+  const tile = (n, label) => `<div class="tile"><b>${n}</b><span>${label}</span></div>`;
+  h(`<div class="card">
+      <div class="kind">איפה אתה עומד</div>
+      <div class="big">${p.vocabulary.toLocaleString("he")} <small>מילים בערך</small></div>
+      <div class="cefr">רמה משוערת: <b>${p.cefr}</b></div>
+      <div class="cover"><div class="progress"><div style="width:${p.coverage}%"></div></div>
+        <p>המילים שאתה יודע מכסות כ-<b>${p.coverage.toFixed(0)}%</b> מהמילים בשיחה יומיומית (לפי כתוביות סרטים).</p></div>
+      <div class="tiles">${tile(p.learned, "נלמדו")}${tile(p.learning, "בתהליך")}${tile(p.known + p.assumed, "ידועות מראש")}</div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="study">${due ? `ללמוד עכשיו · ${due} לחזרה` : "ללמוד מילים חדשות"}</button>
+      <button class="btn" id="quizzes">מבחנים לפי יחידות</button>
+    </div>`);
+  $("#study").onclick = study;
+  $("#quizzes").onclick = unitList;
+}
+
+function unitList() {
+  const us = core.units(deck);
+  h(`<div class="card" style="text-align:start"><h2>יחידות</h2>
+      <p class="muted">כל יחידה היא 50 מילים לפי תדירות. מבחן מערבב תרגום, השלמת משפט והקלדה. אם תצליח ב-90% ומעלה ביחידה שעוד לא למדת, אפשר לסמן אותה כידועה ולדלג.</p>
+      ${us.map((u) => { const st = core.unitStatus(u, state);
+        return `<div class="row"><div><b>יחידה ${u.index + 1}</b> <span class="muted">· מילים ${u.from}–${u.to}</span>
+          <div class="progress" style="margin-top:6px;width:140px"><div style="width:${st.introduced / st.total * 100}%"></div></div>
+          <small class="muted">${st.introduced}/${st.total} נלמדו${st.best != null ? ` · שיא במבחן ${Math.round(st.best * 100)}%` : ""}</small></div>
+          <button class="btn" data-u="${u.index}" style="padding:10px 16px">מבחן</button></div>`; }).join("")}
+    </div><div class="actions"><button class="btn ghost" id="back">חזרה</button></div>`);
+  $app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => startQuiz(us.find((u) => u.index === Number(b.dataset.u))));
+  $("#back").onclick = dashboard;
+}
+
+// ---------------------------------------------------------------- quiz
+let quiz;
+
+function startQuiz(unit) {
+  quiz = { unit, qs: core.buildQuiz(unit, deck), i: 0, results: [] };
+  quizQuestion();
+}
+
+const KIND_LABEL = { es2he: "מה התרגום?", he2es: "איך אומרים בספרדית?", cloze: "השלם את המשפט", type: "הקלד בספרדית" };
+
+function quizQuestion() {
+  const q = quiz.qs[quiz.i];
+  const prompt = q.kind === "cloze"
+    ? `<div class="es-sentence">${esc(q.prompt)}</div><div class="tr">${esc(q.hint)}</div>`
+    : q.kind === "es2he" ? `<div class="es">${esc(q.prompt)}</div>` : `<div class="he">${esc(q.prompt)}</div>`;
+  const answers = q.options
+    ? `<div class="actions">${q.options.map((o, k) => `<button class="btn opt" data-k="${k}" ${q.kind === "es2he" ? "" : 'dir="ltr"'}>${esc(o)}</button>`).join("")}</div>`
+    : `<form class="actions" id="typed"><input id="ans" class="type-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתוב כאן…">
+       <button class="btn primary">בדיקה</button></form>`;
+  h(`<div class="progress"><div style="width:${quiz.i / quiz.qs.length * 100}%"></div></div>
+    <div class="card"><div class="kind">יחידה ${quiz.unit.index + 1} · שאלה ${quiz.i + 1}/${quiz.qs.length} · ${KIND_LABEL[q.kind]}</div>${prompt}</div>${answers}`);
+  $app.querySelectorAll(".opt").forEach((b) => b.onclick = () => quizAnswer(q.options[b.dataset.k], b));
+  const f = $("#typed");
+  if (f) { $("#ans").focus(); f.onsubmit = (e) => { e.preventDefault(); quizAnswer($("#ans").value); }; }
+}
+
+function quizAnswer(given, btn) {
+  const q = quiz.qs[quiz.i];
+  const verdict = core.check(q, given);
+  const ok = verdict !== "wrong";
+  quiz.results.push({ lemma: q.lemma, ok, given });
+  $app.querySelectorAll(".opt").forEach((b) => {
+    b.disabled = true;
+    if (q.options[b.dataset.k] === q.answer) b.classList.add("right");
+  });
+  if (btn && !ok) btn.classList.add("wrong");
+  const msg = verdict === "exact" ? "נכון! ✓" : verdict === "accent" ? `נכון, רק שים לב לניקוד: <b dir="ltr">${esc(q.answer)}</b>`
+    : `התשובה: <b dir="ltr">${esc(q.answer)}</b>`;
+  $app.insertAdjacentHTML("beforeend", `<div class="banner ${ok ? "ok" : "bad"}">${msg}</div>
+    <div class="actions"><button class="btn primary" id="nextq">${quiz.i + 1 < quiz.qs.length ? "הבא" : "לתוצאות"}</button></div>`);
+  $("#typed")?.querySelectorAll("input,button").forEach((x) => x.disabled = true);
+  $("#nextq").onclick = () => { quiz.i++; quiz.i < quiz.qs.length ? quizQuestion() : quizEnd(); };
+}
+
+function quizEnd() {
+  const r = core.finishQuiz(state, quiz.unit, quiz.results);
+  save();
+  const pct = Math.round(r.score * 100);
+  const missed = [...new Set(r.missed)].map((l) => deck.words.find((w) => w.lemma === l))
+    .map((w) => `<div class="row"><b dir="ltr">${esc(w.lemma)}</b><span>${esc(w.he)}</span></div>`).join("");
+  h(`<div class="card center"><div class="kind">יחידה ${quiz.unit.index + 1}</div>
+      <div class="big">${pct}%</div><p>${pct >= 90 ? "מצוין!" : pct >= 70 ? "יפה, עוד קצת חזרה." : "שווה לחזור על היחידה הזאת."}</p>
+      ${missed ? `<div style="text-align:start"><h2>לחזרה</h2>${missed}<p class="muted">מילים שכבר לומדים קופצות עכשיו לראש התור.</p></div>` : ""}</div>
+    ${r.canTestOut ? `<div class="banner">עברת את היחידה בלי ללמוד אותה. לסמן את ${r.fresh.length - r.missed.filter((m) => r.fresh.includes(m)).length} המילים שידעת כ"ידועות" ולדלג עליהן?
+      <div class="actions"><button class="btn primary" id="testout">כן, לדלג</button></div></div>` : ""}
+    <div class="actions"><button class="btn" id="again">מבחן נוסף</button><button class="btn ghost" id="home">לדף הבית</button></div>`);
+  $("#testout")?.addEventListener("click", () => { core.testOut(state, r.fresh, r.missed); save(); dashboard(); });
+  $("#again").onclick = () => startQuiz(quiz.unit);
+  $("#home").onclick = dashboard;
+}
 
 // ---------------------------------------------------------------- boot
 function $(sel) { return $app.querySelector(sel); }

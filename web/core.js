@@ -165,3 +165,111 @@ function shuffle(a, rng) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+
+// ---------------------------------------------------------------- progress
+// Where the learner stands: words learned / in progress / known, an estimated
+// vocabulary size, the share of everyday speech those words cover, and a rough
+// CEFR band (vocabulary-size heuristics, not an official test).
+export const CEFR = [[300, "Pre-A1"], [600, "A1"], [1200, "A2"], [2500, "B1"], [4500, "B2"], [Infinity, "C1+"]];
+
+export function progress(state, deck, placement) {
+  const byLemma = new Map(deck.words.map((w) => [w.lemma, w]));
+  const rankOf = new Map(placement.lemmas.map((l, i) => [l, i + 1]));
+  const learned = [], learning = [];
+  for (const lemma of state.introduced) {
+    const c = state.cards[`${lemma}|r`];
+    (c && c.state === State.Review ? learned : learning).push(lemma);
+  }
+  const known = Object.keys(state.known);
+  const assumed = Math.max(0, (state.level || 1) - 1);  // below the placement level
+  const knownRanks = new Set();
+  for (let r = 1; r <= assumed; r++) knownRanks.add(r);
+  for (const l of [...learned, ...known]) {
+    const r = byLemma.get(l)?.rank ?? rankOf.get(l);
+    if (r) knownRanks.add(r);
+  }
+  let share = 0;
+  for (const r of knownRanks) share += placement.share?.[r - 1] || 0;
+  const size = knownRanks.size;
+  const cefr = CEFR.find(([n]) => size < n)[1];
+  return { learned: learned.length, learning: learning.length, known: known.length, assumed,
+           vocabulary: size, coverage: share / 1e4, cefr };
+}
+
+// ---------------------------------------------------------------- units & quizzes
+export const UNIT_SIZE = 50;
+
+export function units(deck) {
+  const out = [];
+  for (const w of [...deck.words].sort((a, b) => a.rank - b.rank)) {
+    const i = Math.floor((w.rank - 1) / UNIT_SIZE);
+    (out[i] ||= { index: i, from: i * UNIT_SIZE + 1, to: (i + 1) * UNIT_SIZE, words: [] }).words.push(w);
+  }
+  return out.filter(Boolean);
+}
+
+export function unitStatus(unit, state) {
+  const introduced = unit.words.filter((w) => state.introduced.includes(w.lemma) || state.known[w.lemma]).length;
+  const best = state.quizzes?.[unit.index]?.best ?? null;
+  return { introduced, total: unit.words.length, best };
+}
+
+const first = (he) => he.split(/[,;]/)[0].replace(/\s*\([^)]*\)/g, "").trim();
+export const normalize = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+// Mixed quiz: ES→HE and HE→ES multiple choice, cloze multiple choice, typed answers.
+export function buildQuiz(unit, deck, n = 12, rng = Math.random) {
+  const pool = deck.words;
+  const words = shuffle([...unit.words], rng).slice(0, n);
+  const kinds = ["es2he", "he2es", "cloze", "type"];
+  return words.map((w, i) => {
+    let kind = kinds[i % kinds.length];
+    if (kind === "cloze" && !w.clozes.length) kind = "es2he";
+    const others = shuffle(pool.filter((o) => o.lemma !== w.lemma && first(o.he) !== first(w.he)), rng);
+    const samePos = others.filter((o) => o.pos === w.pos);
+    const distract = [...samePos, ...others].filter((o, k, a) => a.indexOf(o) === k).slice(0, 3);
+    if (kind === "es2he") return { kind, lemma: w.lemma, prompt: w.lemma, answer: first(w.he),
+      options: shuffle([first(w.he), ...distract.map((o) => first(o.he))], rng) };
+    if (kind === "he2es") return { kind, lemma: w.lemma, prompt: w.he, answer: w.lemma,
+      options: shuffle([w.lemma, ...distract.map((o) => o.lemma)], rng) };
+    if (kind === "cloze") {
+      const c = w.clozes[Math.floor(rng() * w.clozes.length)];
+      const forms = distract.map((o) => o.clozes[0]?.answer || o.lemma);
+      return { kind, lemma: w.lemma, prompt: c.text, hint: c.tr, answer: c.answer,
+        options: shuffle([c.answer, ...forms.filter((f) => normalize(f) !== normalize(c.answer))].slice(0, 4), rng) };
+    }
+    return { kind: "type", lemma: w.lemma, prompt: w.he, answer: w.lemma };
+  });
+}
+
+// "exact" | "accent" (right word, missing/wrong accent: counts as correct) | "wrong"
+export function check(q, given) {
+  if (given === q.answer) return "exact";
+  if (q.kind === "type" || q.kind === "he2es") {
+    if (given.trim().toLowerCase() === q.answer.toLowerCase()) return "exact";
+    if (normalize(given) === normalize(q.answer)) return "accent";
+  }
+  return "wrong";
+}
+
+// Record a finished quiz. Missed words that you are already studying come due
+// now; a high score on a unit you have not studied yet offers to "test out".
+export function finishQuiz(state, unit, results, now = new Date()) {
+  const score = results.filter((r) => r.ok).length / Math.max(1, results.length);
+  state.quizzes ||= {};
+  const prev = state.quizzes[unit.index];
+  state.quizzes[unit.index] = { best: Math.max(prev?.best ?? 0, score), last: score, at: now.toISOString(),
+                                attempts: (prev?.attempts ?? 0) + 1 };
+  const missed = results.filter((r) => !r.ok).map((r) => r.lemma);
+  for (const lemma of missed) {
+    for (const id of Object.keys(state.cards)) {
+      if (id.startsWith(`${lemma}|`)) state.cards[id] = { ...state.cards[id], due: now.toISOString() };
+    }
+  }
+  const fresh = unit.words.filter((w) => !state.introduced.includes(w.lemma) && !state.known[w.lemma]);
+  return { score, missed, canTestOut: score >= 0.9 && fresh.length > 0, fresh: fresh.map((w) => w.lemma) };
+}
+
+export function testOut(state, lemmas, missed) {
+  for (const l of lemmas) if (!missed.includes(l)) state.known[l] = true;
+}
