@@ -17,14 +17,15 @@ from pathlib import Path
 
 WORD_RE = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+")
 UNKNOWN_RANK = 10**6
-# Example sentences should be safe to show anyone.
-BLOCKLIST = {"puta", "puto", "putas", "mierda", "joder", "jodido", "jodida", "coño", "cabrón",
-             "cabrones", "carajo", "pendejo", "pendeja", "polla", "verga", "culo", "follar",
-             "gilipollas", "maricón", "marica", "chingar", "chingada", "hostia", "zorra",
-             "sexo", "drogas", "matar", "mató", "suicidio", "violar", "nazi", "nazis"}
-
-
-BLOCK_LEMMAS = {"matar", "violar", "drogar", "suicidar", "asesinar", "follar"}
+# Sentence content policy: everyday swearing is fine (it's how people talk),
+# but nothing extreme. STRONG words block a sentence; MILD ones are allowed, at
+# most one such sentence per word (example + clozes together).
+STRONG = {"puta", "puto", "putas", "putos", "polla", "verga", "follar", "follamos", "chingar",
+          "chingada", "zorra", "maricón", "marica", "maricones"}
+MILD = {"mierda", "joder", "jodido", "jodida", "jódete", "carajo", "culo", "coño", "cabrón",
+        "cabrones", "hostia", "pendejo", "pendeja", "gilipollas", "idiota", "imbécil", "maldito",
+        "maldita", "diablos", "demonios"}
+BLOCK_LEMMAS = {"violar", "suicidar", "follar"}
 
 
 @dataclass
@@ -85,7 +86,7 @@ class SentenceIndex:
         for i, text in spa.items():
             toks = [t.lower() for t in WORD_RE.findall(text)]
             if (min_words <= len(toks) <= max_words and not any(ch.isdigit() for ch in text)
-                    and not BLOCKLIST.intersection(toks)):
+                    and not STRONG.intersection(toks)):
                 sents[i] = Sentence(i, text, toks)
         spa_heb = _read_links(d / "spa-heb_links.tsv.bz2")
         spa_eng = _read_links(d / "spa-eng_links.tsv.bz2")
@@ -165,13 +166,21 @@ class SentenceIndex:
         clozes = [c for c in sticky.get("clozes", []) if c in valid][:n_clozes]
         ranked = sorted((self.sentences[i] for i in valid), key=lambda s: self._key(s, lemma_rank))
         used = {example, *clozes}
+        mild = sum(1 for i in used if i in self.sentences and MILD.intersection(self.sentences[i].tokens))
         for s in ranked:
-            if example is None and s.id not in used:
+            if s.id in used:
+                continue
+            is_mild = bool(MILD.intersection(s.tokens))
+            if is_mild and mild >= 1:
+                continue
+            if example is None:
                 example = s.id
-                used.add(s.id)
-            elif len(clozes) < n_clozes and s.id not in used:
+            elif len(clozes) < n_clozes:
                 clozes.append(s.id)
-                used.add(s.id)
+            else:
+                continue
+            used.add(s.id)
+            mild += is_mild
             if example is not None and len(clozes) >= n_clozes:
                 break
         return {"example": example, "clozes": clozes}
