@@ -159,6 +159,8 @@ class SentenceIndex:
         """Return {"example": id|None, "clozes": [ids]} honoring previous choices."""
         valid = set(self.by_lemma.get(lemma, [])) - set(avoid)
         if forced_example in self.sentences:
+            if forced_example not in self.by_lemma.get(lemma, []):
+                print(f"warning: example {forced_example} for {lemma!r} does not contain the word")
             valid.add(forced_example)
             sticky = {**(sticky or {}), "example": forced_example}
         sticky = sticky or {}
