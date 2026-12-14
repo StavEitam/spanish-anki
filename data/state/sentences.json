@@ -13,6 +13,13 @@
 ],
 "example": 455872
 },
+"abandonar": {
+"clozes": [
+1264827,
+1306054
+],
+"example": 493660
+},
 "abogado": {
 "clozes": [
 886819,
@@ -27,6 +34,13 @@
 ],
 "example": 1289826
 },
+"abuela": {
+"clozes": [
+2153235,
+1193252
+],
+"example": 1270427
+},
 "acabar": {
 "clozes": [
 1667036,
@@ -40,6 +54,13 @@
 726946
 ],
 "example": 613934
+},
+"acción": {
+"clozes": [
+1387746,
+1628223
+],
+"example": 1282044
 },
 "aceptar": {
 "clozes": [
@@ -202,6 +223,13 @@
 ],
 "example": 4429220
 },
+"alma": {
+"clozes": [
+9788087,
+9790582
+],
+"example": 1773688
+},
 "alrededor": {
 "clozes": [
 2192559,
@@ -215,6 +243,13 @@
 789614
 ],
 "example": 536511
+},
+"amable": {
+"clozes": [
+2132229,
+346379
+],
+"example": 750466
 },
 "amar": {
 "clozes": [
@@ -243,6 +278,20 @@
 5497496
 ],
 "example": 1320237
+},
+"andar": {
+"clozes": [
+639535,
+343517
+],
+"example": 456540
+},
+"animal": {
+"clozes": [
+13300229,
+464497
+],
+"example": 9452959
 },
 "anoche": {
 "clozes": [
@@ -362,6 +411,13 @@
 1606380
 ],
 "example": 1152436
+},
+"atrapar": {
+"clozes": [
+336396,
+1520830
+],
+"example": 1502001
 },
 "atrás": {
 "clozes": [
@@ -559,6 +615,13 @@
 ],
 "example": 1285430
 },
+"bromear": {
+"clozes": [
+541882,
+574139
+],
+"example": 849754
+},
 "bueno": {
 "clozes": [
 483383,
@@ -685,6 +748,13 @@
 ],
 "example": 2351048
 },
+"cansado": {
+"clozes": [
+855228,
+1089075
+],
+"example": 506766
+},
 "cantar": {
 "clozes": [
 543569,
@@ -712,6 +782,10 @@
 5100258
 ],
 "example": 4999169
+},
+"carajo": {
+"clozes": [],
+"example": 1388373
 },
 "cargo": {
 "clozes": [
@@ -874,6 +948,13 @@
 ],
 "example": 462671
 },
+"club": {
+"clozes": [
+1319635,
+3959754
+],
+"example": 867507
+},
 "coche": {
 "clozes": [
 11149032,
@@ -930,12 +1011,33 @@
 ],
 "example": 2250177
 },
+"completamente": {
+"clozes": [
+1190910,
+1279486
+],
+"example": 735706
+},
+"completo": {
+"clozes": [
+1651299,
+10194501
+],
+"example": 1535610
+},
 "comprar": {
 "clozes": [
 656282,
 1546601
 ],
 "example": 8734200
+},
+"comprender": {
+"clozes": [
+2265794,
+1289511
+],
+"example": 2341989
 },
 "con": {
 "clozes": [
@@ -978,6 +1080,20 @@
 6683712
 ],
 "example": 490955
+},
+"consejo": {
+"clozes": [
+1042395,
+2197920
+],
+"example": 3067
+},
+"contacto": {
+"clozes": [
+1302969,
+2182751
+],
+"example": 1466845
 },
 "contar": {
 "clozes": [
@@ -1056,6 +1172,13 @@
 ],
 "example": 2850
 },
+"crear": {
+"clozes": [
+3995530,
+508763
+],
+"example": 1238859
+},
 "crecer": {
 "clozes": [
 358474,
@@ -1069,6 +1192,13 @@
 8309989
 ],
 "example": 2679746
+},
+"crimen": {
+"clozes": [
+360053,
+2344173
+],
+"example": 1444363
 },
 "cual": {
 "clozes": [
@@ -1140,12 +1270,23 @@
 ],
 "example": 1016849
 },
+"culo": {
+"clozes": [],
+"example": 564548
+},
 "culpa": {
 "clozes": [
 2140189,
 613934
 ],
 "example": 1284270
+},
+"cumpleaños": {
+"clozes": [
+545926,
+584427
+],
+"example": 3098750
 },
 "cuál": {
 "clozes": [
@@ -1174,6 +1315,13 @@
 518204
 ],
 "example": 509637
+},
+"cárcel": {
+"clozes": [
+460907,
+578222
+],
+"example": 502815
 },
 "cómo": {
 "clozes": [
@@ -1329,6 +1477,13 @@
 ],
 "example": 2115536
 },
+"destruir": {
+"clozes": [
+3604614,
+1535988
+],
+"example": 1387769
+},
 "detective": {
 "clozes": [
 1742350,
@@ -1349,6 +1504,13 @@
 342332
 ],
 "example": 1001478
+},
+"devolver": {
+"clozes": [
+456682,
+631470
+],
+"example": 7931209
 },
 "diablo": {
 "clozes": [
@@ -1434,12 +1596,26 @@
 ],
 "example": 531719
 },
+"doler": {
+"clozes": [
+456486,
+456098
+],
+"example": 345728
+},
 "dolor": {
 "clozes": [
 1827559,
 1335861
 ],
 "example": 571970
+},
+"don": {
+"clozes": [
+3677002,
+966550
+],
+"example": 1731693
 },
 "donde": {
 "clozes": [
@@ -1468,6 +1644,13 @@
 13902439
 ],
 "example": 12019521
+},
+"duda": {
+"clozes": [
+346372,
+750149
+],
+"example": 744864
 },
 "dulce": {
 "clozes": [
@@ -1608,6 +1791,20 @@
 855416
 ],
 "example": 989539
+},
+"enemigo": {
+"clozes": [
+346440,
+477147
+],
+"example": 9976847
+},
+"engañar": {
+"clozes": [
+1200913,
+534737
+],
+"example": 1001079
 },
 "enseñar": {
 "clozes": [
@@ -2036,6 +2233,13 @@
 ],
 "example": 5048128
 },
+"hambre": {
+"clozes": [
+5017115,
+354977
+],
+"example": 825041
+},
 "hasta": {
 "clozes": [
 2112279,
@@ -2190,6 +2394,13 @@
 ],
 "example": 338878
 },
+"imposible": {
+"clozes": [
+1674327,
+340014
+],
+"example": 2246811
+},
 "incluso": {
 "clozes": [
 1097335,
@@ -2217,6 +2428,20 @@
 638131
 ],
 "example": 639514
+},
+"interesante": {
+"clozes": [
+569590,
+1686768
+],
+"example": 2628
+},
+"investigación": {
+"clozes": [
+5052868,
+1513879
+],
+"example": 886188
 },
 "ir": {
 "clozes": [
@@ -2526,6 +2751,13 @@
 ],
 "example": 851029
 },
+"mandar": {
+"clozes": [
+460907,
+855659
+],
+"example": 2403672
+},
 "manera": {
 "clozes": [
 1192149,
@@ -2553,6 +2785,13 @@
 3013285
 ],
 "example": 2700397
+},
+"marchar": {
+"clozes": [
+668427,
+4433934
+],
+"example": 338590
 },
 "marido": {
 "clozes": [
@@ -2876,6 +3115,13 @@
 ],
 "example": 652985
 },
+"nave": {
+"clozes": [
+7011931,
+7015210
+],
+"example": 1306054
+},
 "necesario": {
 "clozes": [
 3182225,
@@ -3051,6 +3297,13 @@
 ],
 "example": 567767
 },
+"odiar": {
+"clozes": [
+9382435,
+1745783
+],
+"example": 1745782
+},
 "odio": {
 "clozes": [
 8828755,
@@ -3135,6 +3388,13 @@
 ],
 "example": 1939411
 },
+"paciente": {
+"clozes": [
+850027,
+876901
+],
+"example": 1233242
+},
 "padre": {
 "clozes": [
 11349083,
@@ -3204,6 +3464,13 @@
 1876084
 ],
 "example": 2013758
+},
+"partido": {
+"clozes": [
+712042,
+789606
+],
+"example": 746463
 },
 "pasado": {
 "clozes": [
@@ -3464,6 +3731,13 @@
 ],
 "example": 1002548
 },
+"preocupado": {
+"clozes": [
+3562771,
+5566466
+],
+"example": 1571042
+},
 "preocupar": {
 "clozes": [
 512424,
@@ -3505,6 +3779,20 @@
 329789
 ],
 "example": 359744
+},
+"principio": {
+"clozes": [
+497633,
+4483917
+],
+"example": 4483916
+},
+"prisa": {
+"clozes": [
+668326,
+861295
+],
+"example": 330982
 },
 "probablemente": {
 "clozes": [
@@ -3727,6 +4015,13 @@
 ],
 "example": 856711
 },
+"recoger": {
+"clozes": [
+1338703,
+6683713
+],
+"example": 867425
+},
 "recordar": {
 "clozes": [
 7844742,
@@ -3797,6 +4092,13 @@
 ],
 "example": 2543
 },
+"reír": {
+"clozes": [
+5352240,
+745277
+],
+"example": 336835
+},
 "robar": {
 "clozes": [
 981511,
@@ -3839,6 +4141,13 @@
 ],
 "example": 4579013
 },
+"sala": {
+"clozes": [
+1201295,
+1608840
+],
+"example": 1937285
+},
 "salir": {
 "clozes": [
 1999983,
@@ -3846,12 +4155,26 @@
 ],
 "example": 760016
 },
+"saltar": {
+"clozes": [
+694469,
+924202
+],
+"example": 344050
+},
 "salvar": {
 "clozes": [
 4770188,
 11860327
 ],
 "example": 1060000
+},
+"salvo": {
+"clozes": [
+4769415,
+9706843
+],
+"example": 5769249
 },
 "sangre": {
 "clozes": [
@@ -4014,6 +4337,13 @@
 ],
 "example": 652393
 },
+"siete": {
+"clozes": [
+12154674,
+535036
+],
+"example": 693511
+},
 "significar": {
 "clozes": [
 1239157,
@@ -4083,6 +4413,13 @@
 1266815
 ],
 "example": 919356
+},
+"sol": {
+"clozes": [
+2569950,
+4998715
+],
+"example": 473594
 },
 "soldado": {
 "clozes": [
@@ -4259,6 +4596,13 @@
 ],
 "example": 711074
 },
+"terrible": {
+"clozes": [
+345621,
+759926
+],
+"example": 859967
+},
 "ti": {
 "clozes": [
 3872140,
@@ -4336,6 +4680,13 @@
 ],
 "example": 590879
 },
+"totalmente": {
+"clozes": [
+3210423,
+1875997
+],
+"example": 1744864
+},
 "trabajar": {
 "clozes": [
 1443945,
@@ -4371,6 +4722,13 @@
 ],
 "example": 1010179
 },
+"trasero": {
+"clozes": [
+10511054,
+1993174
+],
+"example": 1418814
+},
 "tratar": {
 "clozes": [
 10163027,
@@ -4391,6 +4749,13 @@
 4757187
 ],
 "example": 10669946
+},
+"tren": {
+"clozes": [
+1053832,
+862435
+],
+"example": 329884
 },
 "tres": {
 "clozes": [
@@ -4433,6 +4798,13 @@
 13563290
 ],
 "example": 1342967
+},
+"universidad": {
+"clozes": [
+944041,
+951007
+],
+"example": 854666
 },
 "uno": {
 "clozes": [
