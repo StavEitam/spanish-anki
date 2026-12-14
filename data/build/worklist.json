@@ -1,3055 +1,7 @@
 [
  {
-  "lemma": "caliente",
-  "rank": 775,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": null,
-  "glosses_en": {
-   "adj": [
-    "hot, warm (emitting heat or warmth)",
-    "hot (close to finding or guessing something)",
-    "horny (sexually aroused)"
-   ]
-  },
-  "forms": [
-   "caliente",
-   "calientes"
-  ],
-  "sentences": [
-   {
-    "id": 615955,
-    "es": "Era una noche muy, muy caliente.",
-    "he": "זה היה לילה חם מאוד מאוד.",
-    "he_source": "tatoeba",
-    "en": "It was a very, very hot night."
-   },
-   {
-    "id": 710230,
-    "es": "No hay nada como un buen baño caliente.",
-    "he": "אין שום דבר שדומה לאמבטיה חמה טובה.",
-    "he_source": "tatoeba",
-    "en": "There's nothing like a good hot bath."
-   },
-   {
-    "id": 2352727,
-    "es": "Está demasiado caliente.",
-    "he": "חם מדי.",
-    "he_source": "tatoeba-via-en",
-    "en": "It's too hot."
-   },
-   {
-    "id": 2532490,
-    "es": "Está muy caliente.",
-    "he": "חם מאוד.",
-    "he_source": "tatoeba-via-en",
-    "en": "It's very hot."
-   }
-  ]
- },
- {
-  "lemma": "ocupar",
-  "rank": 776,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to occupy (to take or use space)",
-    "to occupy (to fill or hold a position)",
-    "to occupy, to take up (time or space)",
-    "to occupy, to reside in",
-    "to employ (to hire to work for a job)",
-    "to use"
-   ]
-  },
-  "forms": [
-   "ocuparé",
-   "ocupo",
-   "ocupa",
-   "ocuparme",
-   "ocupar",
-   "ocúpate",
-   "ocuparse",
-   "ocupe"
-  ],
-  "sentences": [
-   {
-    "id": 875189,
-    "es": "Yo me ocuparé.",
-    "he": "אני אדאג לזה.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'll see to it."
-   },
-   {
-    "id": 3813399,
-    "es": "Debes ocuparte del niño.",
-    "he": "עליך לדאוג לילד.",
-    "he_source": "tatoeba-via-en",
-    "en": "You must look after the child."
-   },
-   {
-    "id": 4810720,
-    "es": "Yo me ocuparé de ello.",
-    "he": "אני אדאג לזה.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'll handle it."
-   },
-   {
-    "id": 7273242,
-    "es": "Nosotros nos ocuparemos del resto.",
-    "he": "אנחנו נדאג לשאר.",
-    "he_source": "tatoeba-via-en",
-    "en": "We'll take care of the rest."
-   }
-  ]
- },
- {
-  "lemma": "delante",
-  "rank": 777,
-  "in_deck": true,
-  "pos_guess": "adv",
-  "gender": null,
-  "glosses_en": {
-   "adv": [
-    "in front of, before (spatially)",
-    "forward, forwards (with hacia preceding it)",
-    "ahead (with por preceding it)"
-   ],
-   "prep": [
-    "in front of (used with possessive pronouns)"
-   ]
-  },
-  "forms": [
-   "delante"
-  ],
-  "sentences": [
-   {
-    "id": 4553809,
-    "es": "Tenemos un jardín delante de nuestra casa.",
-    "he": "יש לנו גינה לפני ביתנו.",
-    "he_source": "tatoeba",
-    "en": "We have a garden in front of our house."
-   },
-   {
-    "id": 674832,
-    "es": "Camina delante de mí.",
-    "he": "לך לפניי.",
-    "he_source": "tatoeba-via-en",
-    "en": "Walk ahead of me."
-   },
-   {
-    "id": 860364,
-    "es": "No me gusta actuar delante de otros.",
-    "he": "אני לא אוהב להופיע לפני אחרים.",
-    "he_source": "tatoeba-via-en",
-    "en": "I do not like to perform in front of others."
-   },
-   {
-    "id": 630923,
-    "es": "De repente, tres perros aparecieron delante de nosotros.",
-    "he": "ולפתע הופיעו שלושה כלבים לפנינו.",
-    "he_source": "tatoeba-via-en",
-    "en": "All of a sudden, three dogs appeared in front of us."
-   }
-  ]
- },
- {
-  "lemma": "simple",
-  "rank": 778,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": "m",
-  "glosses_en": {
-   "adj": [
-    "simple (uncomplicated)",
-    "mere, ordinary",
-    "simple, single (not divided into parts)",
-    "simple-minded, stupid",
-    "insipid, flavorless",
-    "simple"
-   ],
-   "noun": [
-    "simpleton, fool",
-    "simple"
-   ]
-  },
-  "forms": [
-   "simple",
-   "simples"
-  ],
-  "sentences": [
-   {
-    "id": 2162782,
-    "es": "Empecemos con algo simple.",
-    "he": "בואו נתחיל במשהו פשוט.",
-    "he_source": "tatoeba-via-en",
-    "en": "Let's start with something simple."
-   },
-   {
-    "id": 13903594,
-    "es": "Ser simple es bueno.",
-    "he": "להיות פשוט זה טוב.",
-    "he_source": "tatoeba-via-en",
-    "en": "To be simple is good."
-   },
-   {
-    "id": 1508841,
-    "es": "Es tan simple como eso.",
-    "he": "זה כל כך פשוט.",
-    "he_source": "tatoeba-via-en",
-    "en": "It's as simple as that."
-   },
-   {
-    "id": 3115446,
-    "es": "Esta pregunta es muy simple.",
-    "he": "השאלה הזאת פשוטה מאוד.",
-    "he_source": "tatoeba-via-en",
-    "en": "This question is very simple."
-   }
-  ]
- },
- {
-  "lemma": "oler",
-  "rank": 779,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to smell (perceive by scent)",
-    "to pry into, investigate (make inquiries where one is not welcome)",
-    "to smell out, uncover (find out by prying)",
-    "to smell (emit an odour)",
-    "to suspect, have a hunch",
-    "to inhale"
-   ]
-  },
-  "forms": [
-   "huele",
-   "oler",
-   "hueles",
-   "huelo",
-   "huelen",
-   "olía",
-   "olerlo",
-   "oliendo"
-  ],
-  "sentences": [
-   {
-    "id": 1686893,
-    "es": "Ellos huelen mal.",
-    "he": "הם מסריחים.",
-    "he_source": "tatoeba",
-    "en": "They smell bad."
-   },
-   {
-    "id": 5778166,
-    "es": "Sus flores huelen delicioso.",
-    "he": "הפרחים שלהם נדפו ריח מתוק.",
-    "he_source": "tatoeba",
-    "en": null
-   },
-   {
-    "id": 338564,
-    "es": "¿No huele a algo extraño?",
-    "he": "אתה לא מריח משהו מוזר?",
-    "he_source": "tatoeba",
-    "en": "It smells weird, doesn't it?"
-   },
-   {
-    "id": 5778165,
-    "es": "Sus flores huelen a dulce.",
-    "he": "הפרחים שלהם נדפו ריח מתוק.",
-    "he_source": "tatoeba",
-    "en": null
-   }
-  ]
- },
- {
-  "lemma": "rico",
-  "rank": 780,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": null,
-  "glosses_en": {
-   "adj": [
-    "rich (having a lot of money and possessions)",
-    "luxurious",
-    "tasty, yummy",
-    "hot, sexy"
-   ]
-  },
-  "forms": [
-   "rico",
-   "ricos",
-   "ricas"
-  ],
-  "sentences": [
-   {
-    "id": 9963596,
-    "es": "Tengo un tío rico.",
-    "he": "יש לי דוד עשיר.",
-    "he_source": "tatoeba",
-    "en": "I have a rich uncle."
-   },
-   {
-    "id": 346372,
-    "es": "Él es rico sin duda, pero no confío en él.",
-    "he": "אין ספק שהוא עשיר, אבל אני לא בוטח בו.",
-    "he_source": "tatoeba",
-    "en": "He is without a doubt rich, but I don't trust him."
-   },
-   {
-    "id": 723206,
-    "es": "Desearía ser rico.",
-    "he": "הלוואי והייתי עשיר.",
-    "he_source": "tatoeba-via-en",
-    "en": "I wish I were rich."
-   },
-   {
-    "id": 743578,
-    "es": "¿Queréis haceros ricos?",
-    "he": "אתם רוצים להתעשר?",
-    "he_source": "tatoeba-via-en",
-    "en": "Do you want to get rich?"
-   }
-  ]
- },
- {
-  "lemma": "color",
-  "rank": 781,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "color / colour, hue",
-    "complexion",
-    "rouge (cosmetics)",
-    "pretext, motive, reason",
-    "character; special quality",
-    "side, party, faction"
-   ]
-  },
-  "forms": [
-   "color",
-   "colores"
-  ],
-  "sentences": [
-   {
-    "id": 669671,
-    "es": "El estilo me gusta, pero ¿lo tienes en otro color?",
-    "he": "הסגנון מוצא חן בעיניי, אבל יש לכם אותו בצבע אחר?",
-    "he_source": "tatoeba",
-    "en": "The style is nice, but do you have it in a different color?"
-   },
-   {
-    "id": 584102,
-    "es": "Para gustos hay colores.",
-    "he": "על טעם ועל ריח אין להתווכח.",
-    "he_source": "tatoeba-via-en",
-    "en": "There's no accounting for taste."
-   },
-   {
-    "id": 1004263,
-    "es": "¿Te gusta este color?",
-    "he": "הצבע הזה מוצא חן בעיניך?",
-    "he_source": "tatoeba-via-en",
-    "en": "Do you like this color?"
-   },
-   {
-    "id": 1682599,
-    "es": "Reconoce colores y formas.",
-    "he": "הוא מזהה צבעים וצורות.",
-    "he_source": "tatoeba-via-en",
-    "en": "He identifies colors and shapes."
-   }
-  ]
- },
- {
-  "lemma": "bar",
-  "rank": 782,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "bar, coffee shop, café, pub (an establishment where refreshments and alcohol drinks are served)",
-    "bar (unit of pressure)"
-   ]
-  },
-  "forms": [
-   "bar",
-   "bares"
-  ],
-  "sentences": [
-   {
-    "id": 4410368,
-    "es": "Encuéntrame en el bar del hotel.",
-    "he": "בואו למצוא אותי במסבאה של המלון.",
-    "he_source": "tatoeba-via-en",
-    "en": "Meet me at the hotel bar."
-   },
-   {
-    "id": 4784069,
-    "es": "¿Había alguien más en el bar?",
-    "he": "האם היה מישהו במסבאה?",
-    "he_source": "tatoeba-via-en",
-    "en": "Was there anybody else in the bar?"
-   },
-   {
-    "id": 8323953,
-    "es": "Voy al bar.",
-    "he": null,
-    "he_source": null,
-    "en": "I'm going to the bar."
-   },
-   {
-    "id": 3393394,
-    "es": "El bar está cerrado.",
-    "he": null,
-    "he_source": null,
-    "en": "The bar is closed."
-   }
-  ]
- },
- {
-  "lemma": "rato",
-  "rank": 783,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "a while, bit (a short period of time)",
-    "time",
-    "male rat"
-   ]
-  },
-  "forms": [
-   "rato",
-   "ratito"
-  ],
-  "sentences": [
-   {
-    "id": 2378817,
-    "es": "Si se lo descubre pasará un mal rato.",
-    "he": "יהיה לו קשה אם הוא יחשף.",
-    "he_source": "tatoeba",
-    "en": null
-   },
-   {
-    "id": 4413098,
-    "es": "Esperé un rato.",
-    "he": "חיכיתי קצת.",
-    "he_source": "tatoeba-via-en",
-    "en": "I waited a while."
-   },
-   {
-    "id": 5684978,
-    "es": "Hazlo al ratito.",
-    "he": "תעשה את זה אחר כך.",
-    "he_source": "tatoeba-via-en",
-    "en": "Do it later."
-   },
-   {
-    "id": 934946,
-    "es": "Cantas todo el rato.",
-    "he": "אתה שר תמיד.",
-    "he_source": "tatoeba-via-en",
-    "en": "You always sing."
-   }
-  ]
- },
- {
-  "lemma": "teniente",
-  "rank": 784,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "lieutenant",
-    "deputy",
-    "having, holding"
-   ]
-  },
-  "forms": [
-   "teniente"
-  ],
-  "sentences": [
-   {
-    "id": 5006806,
-    "es": "Teniente, mi paciencia es más corta que mi espada.",
-    "he": null,
-    "he_source": null,
-    "en": "Lieutenant, my patience is shorter than my sword."
-   }
-  ]
- },
- {
-  "lemma": "libertad",
-  "rank": 785,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "liberty, freedom",
-    "latitude, leeway"
-   ]
-  },
-  "forms": [
-   "libertad",
-   "libertades"
-  ],
-  "sentences": [
-   {
-    "id": 9159839,
-    "es": "¿Qué es la libertad?",
-    "he": "מהו חופש?",
-    "he_source": "tatoeba",
-    "en": "What is freedom?"
-   },
-   {
-    "id": 2615,
-    "es": "¿Querías hablarme de libertad?",
-    "he": "רצית לספר לי על החירות?",
-    "he_source": "tatoeba-via-en",
-    "en": "You wanted to tell me about freedom?"
-   },
-   {
-    "id": 1353870,
-    "es": "Murieron por la libertad.",
-    "he": "הם מתו למען החירות.",
-    "he_source": "tatoeba-via-en",
-    "en": "They died for the cause of liberty."
-   },
-   {
-    "id": 1287844,
-    "es": "Están luchando para la libertad.",
-    "he": "הם נאבקים לחירות.",
-    "he_source": "tatoeba-via-en",
-    "en": "They are struggling for freedom."
-   }
-  ]
- },
- {
-  "lemma": "intento",
-  "rank": 786,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "attempt"
-   ]
-  },
-  "forms": [
-   "intento",
-   "intentos"
-  ],
-  "sentences": [
-   {
-    "id": 10473071,
-    "es": "Hubo un intento.",
-    "he": "היה נסיון.",
-    "he_source": "tatoeba",
-    "en": "There was an attempt."
-   },
-   {
-    "id": 2015456,
-    "es": "¿Te gustaría hacer un intento?",
-    "he": "האם אתה רוצה לנסות את זה?",
-    "he_source": "tatoeba-via-en",
-    "en": "Would you like to give it a try?"
-   },
-   {
-    "id": 14032191,
-    "es": "Cuanto más intento olvidar mi ex, más pienso en él.",
-    "he": "ככל שאני מנסה יותר לשכוח את גרושי, כך אני נזכרת בו יותר.",
-    "he_source": "tatoeba-via-en",
-    "en": "The more I try to forget about my ex, the more I think about him."
-   },
-   {
-    "id": 4752619,
-    "es": "Buen intento, siéntate.",
-    "he": null,
-    "he_source": null,
-    "en": "Nice try, sit down."
-   }
-  ]
- },
- {
-  "lemma": "iglesia",
-  "rank": 787,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "church"
-   ]
-  },
-  "forms": [
-   "iglesia",
-   "iglesias"
-  ],
-  "sentences": [
-   {
-    "id": 1386658,
-    "es": "Mis padres han abandonado la Iglesia.",
-    "he": "הוריי עזבו את הכנסייה.",
-    "he_source": "tatoeba",
-    "en": "My parents left the church."
-   },
-   {
-    "id": 1824807,
-    "es": "¿Cuántos años tiene esta iglesia?",
-    "he": "מה גיל הכנסייה הזאת?",
-    "he_source": "tatoeba-via-en",
-    "en": "How old is this church?"
-   },
-   {
-    "id": 2114006,
-    "es": "Aquí solía haber una iglesia.",
-    "he": "בעבר היתה כאן כנסיה.",
-    "he_source": "tatoeba-via-en",
-    "en": "There used to be a church here."
-   },
-   {
-    "id": 5441596,
-    "es": "¿Cuándo fuisteis a la iglesia?",
-    "he": "מתי הלכת לכנסייה?",
-    "he_source": "tatoeba-via-en",
-    "en": "When did you go to church?"
-   }
-  ]
- },
- {
-  "lemma": "basura",
-  "rank": 788,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "trash, waste, garbage, rubbish, nonsense",
-    "something trashy or undesirable"
-   ]
-  },
-  "forms": [
-   "basura"
-  ],
-  "sentences": [
-   {
-    "id": 3212785,
-    "es": "Eso es basura.",
-    "he": "זה זבל.",
-    "he_source": "tatoeba-via-en",
-    "en": "This is garbage."
-   },
-   {
-    "id": 7654401,
-    "es": "Saca la basura.",
-    "he": "תוציא את האשפה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Take the rubbish out."
-   },
-   {
-    "id": 1426317,
-    "es": "No tires basura aquí.",
-    "he": "אל תעשה כאן ערימת אשפה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Don't dump garbage here."
-   },
-   {
-    "id": 4183289,
-    "es": "Lleva afuera la basura.",
-    "he": "תוציא את האשפה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Take the garbage out."
-   }
-  ]
- },
- {
-  "lemma": "pista",
-  "rank": 789,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "track, course, trail",
-    "track (song)",
-    "runway",
-    "lane",
-    "court (field on which tennis, basketball, handball, badminton, etc is played)",
-    "clue, fingerprint"
-   ]
-  },
-  "forms": [
-   "pista",
-   "pistas"
-  ],
-  "sentences": [
-   {
-    "id": 1248563,
-    "es": "Dame una pista.",
-    "he": "תן לי רמז.",
-    "he_source": "tatoeba-via-en",
-    "en": "Give me a hint."
-   },
-   {
-    "id": 1526233,
-    "es": "¡Aquí hay una nueva pista para ti!",
-    "he": "הנה טיפ חדש עבורך!",
-    "he_source": "tatoeba-via-en",
-    "en": "Here's a new tip for you!"
-   },
-   {
-    "id": 6586313,
-    "es": "He dejado pistas.",
-    "he": null,
-    "he_source": null,
-    "en": "I've left clues."
-   },
-   {
-    "id": 1050120,
-    "es": "Gracias por la pista.",
-    "he": null,
-    "he_source": null,
-    "en": "Thank you for the lead."
-   }
-  ]
- },
- {
-  "lemma": "honor",
-  "rank": 790,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "honor"
-   ]
-  },
-  "forms": [
-   "honor",
-   "honores"
-  ],
-  "sentences": [
-   {
-    "id": 2195181,
-    "es": "No quiero honores de ningún tipo.",
-    "he": "אני לא מחפש כבוד מכל סוג שהוא.",
-    "he_source": "tatoeba",
-    "en": null
-   },
-   {
-    "id": 890956,
-    "es": "Ella fue dama de honor en la boda.",
-    "he": "היא היתה שושבינה בחתונה.",
-    "he_source": "tatoeba",
-    "en": "She was a bridesmaid at the wedding."
-   },
-   {
-    "id": 4554421,
-    "es": "Fue un honor.",
-    "he": "זה היה כבוד.",
-    "he_source": "tatoeba-via-en",
-    "en": "It was an honor."
-   },
-   {
-    "id": 4554423,
-    "es": "Era un honor.",
-    "he": "זה היה כבוד.",
-    "he_source": "tatoeba-via-en",
-    "en": "It was an honor."
-   }
-  ]
- },
- {
-  "lemma": "viajar",
-  "rank": 791,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to travel, journey"
-   ]
-  },
-  "forms": [
-   "viajar",
-   "viajes",
-   "viajando",
-   "viaja",
-   "viajado",
-   "viajan",
-   "viajo",
-   "viajó"
-  ],
-  "sentences": [
-   {
-    "id": 1053832,
-    "es": "Me gusta viajar en tren.",
-    "he": "אני נהנה לנסוע ברכבת.",
-    "he_source": "tatoeba",
-    "en": "I like to travel by train."
-   },
-   {
-    "id": 1745937,
-    "es": "Viajo casi todos los días.",
-    "he": "אני נוסע כמעט כל יום.",
-    "he_source": "tatoeba",
-    "en": "I travel almost every day."
-   },
-   {
-    "id": 1828760,
-    "es": "Me gustaría viajar a la luna.",
-    "he": "הייתי רוצה להגיע לירח.",
-    "he_source": "tatoeba",
-    "en": null
-   },
-   {
-    "id": 180701,
-    "es": "Me gusta viajar.",
-    "he": "אני אוהב לטייל.",
-    "he_source": "tatoeba-via-en",
-    "en": "I like traveling."
-   }
-  ]
- },
- {
-  "lemma": "agradable",
-  "rank": 792,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": null,
-  "glosses_en": {
-   "adj": [
-    "agreeable, pleasant"
-   ]
-  },
-  "forms": [
-   "agradable",
-   "agradables"
-  ],
-  "sentences": [
-   {
-    "id": 1492047,
-    "es": "¡Qué agradable día!",
-    "he": "איזה יום יפה.",
-    "he_source": "tatoeba-via-en",
-    "en": "What a lovely day!"
-   },
-   {
-    "id": 3165721,
-    "es": "Fue muy agradable.",
-    "he": "זה היה נעים למדי.",
-    "he_source": "tatoeba-via-en",
-    "en": "It was quite pleasant."
-   },
-   {
-    "id": 3280843,
-    "es": "¡Qué agradable sorpresa!",
-    "he": "איזו הפתעה משמחת!",
-    "he_source": "tatoeba-via-en",
-    "en": "What a pleasant surprise!"
-   },
-   {
-    "id": 6602994,
-    "es": "Ella es agradable.",
-    "he": "היא חברותית.",
-    "he_source": "tatoeba-via-en",
-    "en": "She is easygoing."
-   }
-  ]
- },
- {
-  "lemma": "tuya",
-  "rank": 793,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "(Thuja) thuja",
-    "tuya"
-   ]
-  },
-  "forms": [
-   "tuya"
-  ],
-  "sentences": [
-   {
-    "id": 562697,
-    "es": "Su idea es mejor que la tuya.",
-    "he": "הרעיון שלו טוב יותר משלך.",
-    "he_source": "tatoeba",
-    "en": "His idea is superior to yours."
-   },
-   {
-    "id": 2750756,
-    "es": "Mi sangre no es más roja que la tuya.",
-    "he": "הדם שלי לא אדום יותר משלך.",
-    "he_source": "tatoeba",
-    "en": "My blood is no redder than yours."
-   },
-   {
-    "id": 6599026,
-    "es": "¿Es ésa tuya?",
-    "he": "זה שלך?",
-    "he_source": "tatoeba-via-en",
-    "en": "Is that yours?"
-   },
-   {
-    "id": 718665,
-    "es": "La culpa es tuya.",
-    "he": "אתה אשם.",
-    "he_source": "tatoeba-via-en",
-    "en": "You are to blame."
-   }
-  ]
- },
- {
-  "lemma": "opción",
-  "rank": 794,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "option"
-   ]
-  },
-  "forms": [
-   "opción",
-   "opciones"
-  ],
-  "sentences": [
-   {
-    "id": 13469267,
-    "es": "La paz nunca fue una opción.",
-    "he": "שלום מעולם לא היה פתרון.",
-    "he_source": "tatoeba",
-    "en": "Peace was never an option."
-   },
-   {
-    "id": 1459756,
-    "es": "No hay opción.",
-    "he": "אין ברירה.",
-    "he_source": "tatoeba-via-en",
-    "en": "There is no choice."
-   },
-   {
-    "id": 1551161,
-    "es": "Es una opción.",
-    "he": "זאת אפשרות.",
-    "he_source": "tatoeba-via-en",
-    "en": "It is an option."
-   },
-   {
-    "id": 1555798,
-    "es": "No tuve opción.",
-    "he": "לא היתה לי ברירה.",
-    "he_source": "tatoeba-via-en",
-    "en": "I had no choice."
-   }
-  ]
- },
- {
-  "lemma": "misión",
-  "rank": 795,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "mission, quest",
-    "mission, task, assignment",
-    "mission",
-    "mission (a building used as a base for missionary work)",
-    "tour of duty"
-   ]
-  },
-  "forms": [
-   "misión",
-   "misiones"
-  ],
-  "sentences": [
-   {
-    "id": 2440540,
-    "es": "Él cumplió con su misión.",
-    "he": "הוא השלים את המשימה שלו.",
-    "he_source": "tatoeba-via-en",
-    "en": "He accomplished his mission."
-   },
-   {
-    "id": 3392223,
-    "es": "Esta va a ser una misión muy peligrosa.",
-    "he": "תהיה זאת שליחות מסוכנת מאד.",
-    "he_source": "tatoeba-via-en",
-    "en": "This will be a very dangerous mission."
-   },
-   {
-    "id": 958621,
-    "es": "La misión de los soldados era destruir el puente.",
-    "he": "משימתם של החיילים הייתה להרוס את הגשר.",
-    "he_source": "tatoeba-via-en",
-    "en": "The soldiers' mission was to destroy the bridge."
-   },
-   {
-    "id": 4329293,
-    "es": "Esta es mi misión.",
-    "he": null,
-    "he_source": null,
-    "en": "This is my mission."
-   }
-  ]
- },
- {
-  "lemma": "anda",
-  "rank": 796,
-  "in_deck": true,
-  "pos_guess": "intj",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "a bier or small platform, when carried by people (usually 4 or more individuals) to move a corpse or religious image"
-   ],
-   "intj": [
-    "interjection to express surprise, wow, wait",
-    "come on"
-   ]
-  },
-  "forms": [
-   "anda"
-  ],
-  "sentences": [
-   {
-    "id": 1226263,
-    "es": "¿Qué anda mal?",
-    "he": "מה לא בסדר?",
-    "he_source": "tatoeba-via-en",
-    "en": "What's wrong?"
-   },
-   {
-    "id": 1389689,
-    "es": "Algo no anda bien.",
-    "he": "משהו לא כשורה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Something's wrong."
-   },
-   {
-    "id": 1351450,
-    "es": "Este motor anda bien.",
-    "he": "המנוע הזה פועל היטב.",
-    "he_source": "tatoeba-via-en",
-    "en": "This engine works well."
-   },
-   {
-    "id": 2065724,
-    "es": "Algo anda muy mal aquí.",
-    "he": "משהו מאד פגום כאן.",
-    "he_source": "tatoeba-via-en",
-    "en": "Something's very wrong here."
-   }
-  ]
- },
- {
-  "lemma": "soltar",
-  "rank": 797,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to release",
-    "to let go",
-    "to let loose (release from restraint)",
-    "to give (a hit)"
-   ]
-  },
-  "forms": [
-   "suéltame",
-   "suéltalo",
-   "soltar",
-   "suéltala",
-   "suelte",
-   "suélteme",
-   "suéltenme",
-   "suelten"
-  ],
-  "sentences": [
-   {
-    "id": 342934,
-    "es": "Suéltame el brazo.",
-    "he": "עזוב את היד שלי!",
-    "he_source": "tatoeba-via-en",
-    "en": "Let go of my arm."
-   },
-   {
-    "id": 1604715,
-    "es": "No te sueltes.",
-    "he": "אל תרפי.",
-    "he_source": "tatoeba-via-en",
-    "en": "Don't let go."
-   },
-   {
-    "id": 1954405,
-    "es": "Suéltame o grito.",
-    "he": "בוא נלך או שאצרח.",
-    "he_source": "tatoeba-via-en",
-    "en": "Let go or I'll scream."
-   },
-   {
-    "id": 13440537,
-    "es": "¡Suelte la pistola!",
-    "he": "זרוק את האקדח.",
-    "he_source": "tatoeba-via-en",
-    "en": "Drop the gun!"
-   }
-  ]
- },
- {
-  "lemma": "opinión",
-  "rank": 798,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "opinion"
-   ]
-  },
-  "forms": [
-   "opinión",
-   "opiniones"
-  ],
-  "sentences": [
-   {
-    "id": 1169613,
-    "es": "En mi personal punto de vista, su opinión es correcta.",
-    "he": "מנקודת המבט האישית שלי, דעתו נכונה.",
-    "he_source": "tatoeba",
-    "en": "From my personal point of view, his opinion is right."
-   },
-   {
-    "id": 512397,
-    "es": "Quiero tu opinión.",
-    "he": "אני מעוניין לשמוע מה דעתך.",
-    "he_source": "tatoeba-via-en",
-    "en": "I want your opinion."
-   },
-   {
-    "id": 512399,
-    "es": "Quiero vuestra opinión.",
-    "he": "אני מעוניין לשמוע מה דעתך.",
-    "he_source": "tatoeba-via-en",
-    "en": "I want your opinion."
-   },
-   {
-    "id": 512401,
-    "es": "Quiero su opinión.",
-    "he": "אני מעוניין לשמוע מה דעתך.",
-    "he_source": "tatoeba-via-en",
-    "en": "I want your opinion."
-   }
-  ]
- },
- {
-  "lemma": "reunir",
-  "rank": 799,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to gather, to collect, to bring together, to assemble, to get together, to round up, to marshal, to compile, to put together, to pull together, to draw together, to pool",
-    "to satisfy, to meet, to possess (e.g. conditions, requirements, criteria, qualifications, characteristics)",
-    "to join, unite",
-    "to reunite, reconvene",
-    "to muster, to summon (e.g. the courage, determination, will, strength, energy)",
-    "to raise, to muster (e.g. money, an army)"
-   ]
-  },
-  "forms": [
-   "reunir",
-   "reunirse",
-   "reunido",
-   "reúne",
-   "reunirnos",
-   "reunirme",
-   "reunimos",
-   "reunió"
-  ],
-  "sentences": [
-   {
-    "id": 434469,
-    "es": "¿Podemos reunirnos otra vez?",
-    "he": "נוכל להיפגש שוב?",
-    "he_source": "tatoeba-via-en",
-    "en": "Could we meet again?"
-   },
-   {
-    "id": 1286280,
-    "es": "¿Puedes reunirte con él?",
-    "he": "תוכל לפגוש אותו?",
-    "he_source": "tatoeba-via-en",
-    "en": "Can you meet him?"
-   },
-   {
-    "id": 1344956,
-    "es": "Tenemos que reunir información.",
-    "he": "עלינו לאסוף נתונים.",
-    "he_source": "tatoeba-via-en",
-    "en": "We have to gather information."
-   },
-   {
-    "id": 1365387,
-    "es": "Me reuniré contigo más tarde.",
-    "he": "אצטרף אליך מאוחר יותר.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'll join you later."
-   }
-  ]
- },
- {
-  "lemma": "oro",
-  "rank": 800,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "gold.",
-    "or",
-    "A suit in a Spanish deck of cards.",
-    "A card from this suit."
-   ],
-   "adj": [
-    "or"
-   ]
-  },
-  "forms": [
-   "oro"
-  ],
-  "sentences": [
-   {
-    "id": 2626522,
-    "es": "Esto es oro.",
-    "he": "זה זהב.",
-    "he_source": "tatoeba-via-en",
-    "en": "This is gold."
-   },
-   {
-    "id": 480180,
-    "es": "¿Es oro puro?",
-    "he": "האם זה זהב איכותי?",
-    "he_source": "tatoeba-via-en",
-    "en": "Is it fine gold?"
-   },
-   {
-    "id": 1270879,
-    "es": "El silencio es oro.",
-    "he": "שתיקה שווה זהב.",
-    "he_source": "tatoeba-via-en",
-    "en": "Silence is golden."
-   },
-   {
-    "id": 1518651,
-    "es": "El silencio vale oro.",
-    "he": "שתיקה שווה זהב.",
-    "he_source": "tatoeba-via-en",
-    "en": "Silence is golden."
-   }
-  ]
- },
- {
-  "lemma": "golpe",
-  "rank": 801,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "hit, blow, strike",
-    "punch, jab",
-    "knock (door)",
-    "bump, bang, bash (sound of a blow or dull impact)",
-    "crowd, multitude (of people)",
-    "gush (of water), gust (of wind)"
-   ]
-  },
-  "forms": [
-   "golpe",
-   "golpes"
-  ],
-  "sentences": [
-   {
-    "id": 2114421,
-    "es": "Es un golpe bajo.",
-    "he": "זו מכה מתחת לחגורה.",
-    "he_source": "tatoeba-via-en",
-    "en": "That's a low blow."
-   },
-   {
-    "id": 728487,
-    "es": "Él me regresó el golpe.",
-    "he": "הוא היכה אותי בחזרה.",
-    "he_source": "tatoeba-via-en",
-    "en": "He hit me back."
-   },
-   {
-    "id": 728614,
-    "es": "Él me devolvió el golpe.",
-    "he": "הוא היכה אותי בחזרה.",
-    "he_source": "tatoeba-via-en",
-    "en": "He hit me back."
-   },
-   {
-    "id": 4554717,
-    "es": "Abre la puerta de golpe.",
-    "he": "פרוץ את הדלת בבעיטה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Kick the door in."
-   }
-  ]
- },
- {
-  "lemma": "respirar",
-  "rank": 802,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to breathe"
-   ]
-  },
-  "forms": [
-   "respirar",
-   "respira",
-   "respiro",
-   "respirando",
-   "respire"
-  ],
-  "sentences": [
-   {
-    "id": 1650179,
-    "es": "No puedo respirar.",
-    "he": "אני לא יכולה לנשום.",
-    "he_source": "tatoeba",
-    "en": "I can't breathe."
-   },
-   {
-    "id": 4646652,
-    "es": "¡No puedo respirar!",
-    "he": "אני לא יכולה לנשום!",
-    "he_source": "tatoeba",
-    "en": "I can't breathe!"
-   },
-   {
-    "id": 1248420,
-    "es": "¿Él está respirando?",
-    "he": "האם הוא נושם?",
-    "he_source": "tatoeba-via-en",
-    "en": "Is he breathing?"
-   },
-   {
-    "id": 2256340,
-    "es": "No podía respirar.",
-    "he": "לא יכולתי לנשום.",
-    "he_source": "tatoeba-via-en",
-    "en": "I couldn't breathe."
-   }
-  ]
- },
- {
-  "lemma": "dedo",
-  "rank": 803,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "digit: finger or toe, literally translated as \"finger\" and thought of that way by Spanish-speaking learners of English",
-    "thimble (a small device to protect a thumb or finger during sewing)",
-    "finger (the width of a finger as an approximate unit of length)",
-    "dedo (a traditional Spanish unit of measurement about equal to 1.75 cm)"
-   ]
-  },
-  "forms": [
-   "dedos",
-   "dedo"
-  ],
-  "sentences": [
-   {
-    "id": 2096848,
-    "es": "No siento mis dedos del pie.",
-    "he": "אני לא מרגיש את אצבעות כף הרגל.",
-    "he_source": "tatoeba",
-    "en": "I can't feel my toes."
-   },
-   {
-    "id": 1836351,
-    "es": "Fue mi dedo.",
-    "he": "זאת הייתה האצבע שלי.",
-    "he_source": "tatoeba-via-en",
-    "en": "That was my finger."
-   },
-   {
-    "id": 5157400,
-    "es": "Mirá mis dedos.",
-    "he": "עקוב אחר האצבעות שלי.",
-    "he_source": "tatoeba-via-en",
-    "en": "Watch my fingers."
-   },
-   {
-    "id": 5157408,
-    "es": "Tenés lindos dedos.",
-    "he": "האצבעות שלך יפות.",
-    "he_source": "tatoeba-via-en",
-    "en": "Your fingers are pretty."
-   }
-  ]
- },
- {
-  "lemma": "guapo",
-  "rank": 804,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "arrowroot"
-   ],
-   "adj": [
-    "good-looking; handsome, pretty (describes a man or a woman)",
-    "smart or elegant",
-    "cool",
-    "bold, fearless",
-    "angry, upset"
-   ]
-  },
-  "forms": [
-   "guapo",
-   "guapa",
-   "guapas",
-   "guapos"
-  ],
-  "sentences": [
-   {
-    "id": 1278522,
-    "es": "Estás muy guapa.",
-    "he": "את יפה מאוד.",
-    "he_source": "tatoeba",
-    "en": "You are very beautiful."
-   },
-   {
-    "id": 8798670,
-    "es": "Es muy guapa, ¿verdad?",
-    "he": "היא מאוד יפה, לא?",
-    "he_source": "tatoeba",
-    "en": "She's very pretty, isn't she?"
-   },
-   {
-    "id": 574433,
-    "es": "Soy más guapo que usted.",
-    "he": "אני יותר חתיך ממך.",
-    "he_source": "tatoeba",
-    "en": "I am more beautiful than you."
-   },
-   {
-    "id": 533446,
-    "es": "Las dos hermanas son muy guapas.",
-    "he": "שתי האחיות יפות מאוד.",
-    "he_source": "tatoeba",
-    "en": "Both sisters are very beautiful."
-   }
-  ]
- },
- {
-  "lemma": "mar",
-  "rank": 805,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "sea",
-    "seaside",
-    "lunar mare",
-    "loads",
-    "really; hella"
-   ]
-  },
-  "forms": [
-   "mar",
-   "mares"
-  ],
-  "sentences": [
-   {
-    "id": 1097370,
-    "es": "Nací en medio del mar.",
-    "he": "נולדתי בלב ים.",
-    "he_source": "tatoeba",
-    "en": "I was born in the middle of the sea."
-   },
-   {
-    "id": 11252492,
-    "es": "Hay peces en el mar.",
-    "he": "יש דגים בים.",
-    "he_source": "tatoeba",
-    "en": "There are fish in the sea."
-   },
-   {
-    "id": 1480598,
-    "es": "¿Qué distancia hay hasta el mar?",
-    "he": "מה המרחק עד לים?",
-    "he_source": "tatoeba",
-    "en": null
-   },
-   {
-    "id": 3667145,
-    "es": "El mar es azul.",
-    "he": "הים כחול.",
-    "he_source": "tatoeba-via-en",
-    "en": "The sea is blue."
-   }
-  ]
- },
- {
-  "lemma": "bomba",
-  "rank": 806,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "bomb (an explosive device used or intended as a weapon)",
-    "pump (a device for moving or compressing a liquid or gas)",
-    "adjustable metal slide used to tune brass instruments",
-    "lamp globe",
-    "something unusual producing excitement",
-    "something extraordinary"
-   ]
-  },
-  "forms": [
-   "bomba",
-   "bombas"
-  ],
-  "sentences": [
-   {
-    "id": 3056556,
-    "es": "No encontraron la bomba.",
-    "he": "הם לא מצאו את הפצצה.",
-    "he_source": "tatoeba-via-en",
-    "en": "They didn't find the bomb."
-   },
-   {
-    "id": 5566368,
-    "es": "Eres la bomba.",
-    "he": null,
-    "he_source": null,
-    "en": "You're something else."
-   },
-   {
-    "id": 2258961,
-    "es": "¡Cayó como una bomba!",
-    "he": null,
-    "he_source": null,
-    "en": "It struck like a bombshell!"
-   },
-   {
-    "id": 2874565,
-    "es": "No es una bomba.",
-    "he": null,
-    "he_source": null,
-    "en": "It's not a bomb."
-   }
-  ]
- },
- {
-  "lemma": "baja",
-  "rank": 807,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "casualty, loss",
-    "drop, fall, reduction",
-    "sick leave (absence for illness)",
-    "withdrawal, retirement"
-   ]
-  },
-  "forms": [
-   "baja"
-  ],
-  "sentences": [
-   {
-    "id": 1401380,
-    "es": "¡Baja la música!",
-    "he": "תנמיך את המוזיקה!",
-    "he_source": "tatoeba",
-    "en": "Turn that music down!"
-   },
-   {
-    "id": 628621,
-    "es": "¿Qué te dijo ella en voz baja?",
-    "he": "מה היא לחשה לך?",
-    "he_source": "tatoeba",
-    "en": "What did she whisper to you?"
-   },
-   {
-    "id": 340306,
-    "es": "Baja del caballo.",
-    "he": "רד מסוסך.",
-    "he_source": "tatoeba-via-en",
-    "en": "Get down from your horse."
-   },
-   {
-    "id": 1237174,
-    "es": "¡Baja las manos!",
-    "he": "תוריד את הידיים שלך למטה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Put your hands down!"
-   }
-  ]
- },
- {
-  "lemma": "derecha",
-  "rank": 808,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "right (direction)",
-    "right (ensemble of right-wing political parties; political conservatives as a group)"
-   ]
-  },
-  "forms": [
-   "derecha"
-  ],
-  "sentences": [
-   {
-    "id": 1491672,
-    "es": "Quédate a la derecha.",
-    "he": "תיצמד לימין.",
-    "he_source": "tatoeba-via-en",
-    "en": "Keep to the right."
-   },
-   {
-    "id": 464291,
-    "es": "Doble a la derecha.",
-    "he": "סוב ימינה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Turn right."
-   },
-   {
-    "id": 1503494,
-    "es": "¡Un poco más a la derecha, así!",
-    "he": "קצת יותר ימינה, כן בדיוק!",
-    "he_source": "tatoeba-via-en",
-    "en": "A little more to the right, just like so!"
-   },
-   {
-    "id": 4428630,
-    "es": "Enséñame tu mano derecha.",
-    "he": null,
-    "he_source": null,
-    "en": "Show me your right hand."
-   }
-  ]
- },
- {
-  "lemma": "nervioso",
-  "rank": 809,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": null,
-  "glosses_en": {
-   "adj": [
-    "nerve",
-    "nervous, on edge",
-    "furious, annoyed, irritated"
-   ]
-  },
-  "forms": [
-   "nervioso",
-   "nerviosa",
-   "nerviosos"
-  ],
-  "sentences": [
-   {
-    "id": 1868780,
-    "es": "No estés nervioso.",
-    "he": "אל תהיה עצבני.",
-    "he_source": "tatoeba-via-en",
-    "en": "Don't be nervous."
-   },
-   {
-    "id": 2008656,
-    "es": "Estaba muy nervioso.",
-    "he": "הוא היה מאד עצבני.",
-    "he_source": "tatoeba-via-en",
-    "en": "He was very nervous."
-   },
-   {
-    "id": 4009413,
-    "es": "Te ves nervioso.",
-    "he": "אתם נראים עצבניים.",
-    "he_source": "tatoeba-via-en",
-    "en": "You look nervous."
-   },
-   {
-    "id": 4935344,
-    "es": "Yo estoy nervioso.",
-    "he": "אני עצבני.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'm nervous."
-   }
-  ]
- },
- {
-  "lemma": "segunda",
-  "rank": 810,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "second gear",
-    "double meaning"
-   ]
-  },
-  "forms": [
-   "segunda"
-  ],
-  "sentences": [
-   {
-    "id": 2898115,
-    "es": "Jamás compraré ropa de segunda mano.",
-    "he": "אני בחיים לא אקנה בגדים יד שנייה.",
-    "he_source": "tatoeba",
-    "en": "I will never buy clothes secondhand."
-   },
-   {
-    "id": 1062918,
-    "es": "Es de segunda mano.",
-    "he": "זה יד שניה.",
-    "he_source": "tatoeba-via-en",
-    "en": "It's second-hand."
-   },
-   {
-    "id": 1854625,
-    "es": "Espera una segunda oportunidad.",
-    "he": "חכה להזדמנות שנייה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Wait for a second chance."
-   },
-   {
-    "id": 2150975,
-    "es": "Denme una segunda oportunidad.",
-    "he": "תן לי הזדמנות שנייה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Give me a second chance."
-   }
-  ]
- },
- {
-  "lemma": "sentado",
-  "rank": 811,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": null,
-  "glosses_en": {
-   "adj": [
-    "seated",
-    "settled, established",
-    "sensible, solid"
-   ]
-  },
-  "forms": [
-   "sentado",
-   "sentada",
-   "sentados"
-  ],
-  "sentences": [
-   {
-    "id": 980686,
-    "es": "Estaba sentado leyendo un libro.",
-    "he": "הוא ישב וקרא ספר.",
-    "he_source": "tatoeba",
-    "en": "He was sitting, reading a book."
-   },
-   {
-    "id": 1923522,
-    "es": "Quédate sentado un poco más.",
-    "he": "הישארו עוד קצת לשבת.",
-    "he_source": "tatoeba",
-    "en": null
-   },
-   {
-    "id": 2456047,
-    "es": "Prefiero quedarme sentado.",
-    "he": "אני מעדיפה להשאר לשבת.",
-    "he_source": "tatoeba-via-en",
-    "en": "I prefer to remain seated."
-   },
-   {
-    "id": 748717,
-    "es": "Se quedaron ahí sentados.",
-    "he": "הם נשארו ישובים.",
-    "he_source": "tatoeba-via-en",
-    "en": "They remained sitting there."
-   }
-  ]
- },
- {
-  "lemma": "informe",
-  "rank": 812,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "report"
-   ],
-   "adj": [
-    "shapeless, formless",
-    "misshapen"
-   ]
-  },
-  "forms": [
-   "informe",
-   "informes"
-  ],
-  "sentences": [
-   {
-    "id": 9706769,
-    "es": "Él escribió el informe.",
-    "he": "הוא כתב דו\"ח.",
-    "he_source": "tatoeba-via-en",
-    "en": "He wrote the report."
-   },
-   {
-    "id": 1112282,
-    "es": "Hay algunos errores en su informe.",
-    "he": "יש כמה טעויות בדוח שלך.",
-    "he_source": "tatoeba-via-en",
-    "en": "There are a few mistakes in your report."
-   },
-   {
-    "id": 1442253,
-    "es": "Escribe un informe.",
-    "he": null,
-    "he_source": null,
-    "en": "Write a report."
-   },
-   {
-    "id": 621861,
-    "es": "Estoy revisando su informe.",
-    "he": null,
-    "he_source": null,
-    "en": "I'm looking through his report."
-   }
-  ]
- },
- {
-  "lemma": "salud",
-  "rank": 813,
-  "in_deck": true,
-  "pos_guess": "intj",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "health"
-   ],
-   "intj": [
-    "bless you (said to somebody who has sneezed)",
-    "cheers (the usual toast when drinking alcohol)",
-    "greetings!"
-   ]
-  },
-  "forms": [
-   "salud"
-  ],
-  "sentences": [
-   {
-    "id": 1571042,
-    "es": "Estoy muy preocupado por tu salud.",
-    "he": "אני מודאג מאוד מהבריאות שלך.",
-    "he_source": "tatoeba",
-    "en": "I'm very worried for your health."
-   },
-   {
-    "id": 599067,
-    "es": "Le preocupa su salud.",
-    "he": "הוא חושש לבריאותה.",
-    "he_source": "tatoeba-via-en",
-    "en": "She is concerned about her health."
-   },
-   {
-    "id": 871446,
-    "es": "La salud lo es todo.",
-    "he": "הבריאות היא הכל.",
-    "he_source": "tatoeba-via-en",
-    "en": "Health means everything."
-   },
-   {
-    "id": 2055572,
-    "es": "Lo único que quiero es salud.",
-    "he": "אני מאחלת לעצמי אך ורק בריאות.",
-    "he_source": "tatoeba-via-en",
-    "en": "I want nothing but health."
-   }
-  ]
- },
- {
-  "lemma": "aun",
-  "rank": 814,
-  "in_deck": true,
-  "pos_guess": "adv",
-  "gender": null,
-  "glosses_en": {
-   "adv": [
-    "even (implying an extreme example in the case mentioned)",
-    "still, yet"
-   ]
-  },
-  "forms": [
-   "aun"
-  ],
-  "sentences": [
-   {
-    "id": 503600,
-    "es": "Su hermano es aun más alto.",
-    "he": "אחיו עוד יותר גבוה.",
-    "he_source": "tatoeba-via-en",
-    "en": "His brother is still taller."
-   },
-   {
-    "id": 3544875,
-    "es": "Aun no puedo hablar de ello sin tener que llorar.",
-    "he": "אני עדיין לא יכול לדבר על זה מבלי לבכות.",
-    "he_source": "tatoeba-via-en",
-    "en": "I still cannot talk about it without crying."
-   },
-   {
-    "id": 3115473,
-    "es": "Lo mejor aun estaba por venir.",
-    "he": null,
-    "he_source": null,
-    "en": "The best was yet to come."
-   },
-   {
-    "id": 2258213,
-    "es": "Aun cuando no venga tendremos que empezar.",
-    "he": null,
-    "he_source": null,
-    "en": "Even if he doesn't come, we'll have to begin."
-   }
-  ]
- },
- {
-  "lemma": "según",
-  "rank": 815,
-  "in_deck": true,
-  "pos_guess": "prep",
-  "gender": null,
-  "glosses_en": {
-   "prep": [
-    "according to",
-    "as, just as, the same way",
-    "depending on"
-   ]
-  },
-  "forms": [
-   "según"
-  ],
-  "sentences": [
-   {
-    "id": 1604913,
-    "es": "Según su opinión, sí.",
-    "he": "לפי דעתו, כן.",
-    "he_source": "tatoeba-via-en",
-    "en": "According to his opinion, yes."
-   },
-   {
-    "id": 1441578,
-    "es": "Según ella, él no viene.",
-    "he": "לפי דעתה, הוא לא יגיע.",
-    "he_source": "tatoeba-via-en",
-    "en": "According to her, he isn't coming."
-   },
-   {
-    "id": 1993031,
-    "es": "Todo va según el plan.",
-    "he": "הכל מתנהל בהתאם לתוכנית.",
-    "he_source": "tatoeba-via-en",
-    "en": "Everything is going according to plan."
-   },
-   {
-    "id": 2045256,
-    "es": "Según ella, él no vendrá.",
-    "he": "לפי דעתה, הוא לא מעוניין להגיע.",
-    "he_source": "tatoeba-via-en",
-    "en": "According to her, he won't come."
-   }
-  ]
- },
- {
-  "lemma": "rojo",
-  "rank": 816,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "adj": [
-    "red (colour)"
-   ],
-   "noun": [
-    "red (colour)",
-    "a 1000 colón bill",
-    "A grade of 3,9 or below in the Chilean academic grading.",
-    "Red; a left-winger, especially communist"
-   ]
-  },
-  "forms": [
-   "rojo",
-   "rojos",
-   "rojas"
-  ],
-  "sentences": [
-   {
-    "id": 822457,
-    "es": "¿Qué tal este sombrero rojo?",
-    "he": "מה עם הכובע האדום הזה?",
-    "he_source": "tatoeba",
-    "en": "How about this red hat?"
-   },
-   {
-    "id": 974844,
-    "es": "Tengo los ojos rojos.",
-    "he": "העיניים שלי אדומות.",
-    "he_source": "tatoeba-via-en",
-    "en": "My eyes are red."
-   },
-   {
-    "id": 1006269,
-    "es": "El Sol es rojo.",
-    "he": "השמש אדומה.",
-    "he_source": "tatoeba-via-en",
-    "en": "The sun is red."
-   },
-   {
-    "id": 1135944,
-    "es": "Tiene los ojos rojos.",
-    "he": "עיניו אדומות.",
-    "he_source": "tatoeba-via-en",
-    "en": "His eyes are red."
-   }
-  ]
- },
- {
-  "lemma": "departamento",
-  "rank": 817,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "department",
-    "apartment, flat"
-   ]
-  },
-  "forms": [
-   "departamento",
-   "departamentos"
-  ],
-  "sentences": [
-   {
-    "id": 799932,
-    "es": "Vivo en un departamento.",
-    "he": "אני גר בדירה.",
-    "he_source": "tatoeba-via-en",
-    "en": "I live in an apartment."
-   },
-   {
-    "id": 760103,
-    "es": "Me fue muy difícil encontrar tu departamento.",
-    "he": "היה לי קשה למצוא את הדירה שלך.",
-    "he_source": "tatoeba-via-en",
-    "en": "It was very hard for me to find your flat."
-   },
-   {
-    "id": 793388,
-    "es": "De momento está viviendo en un departamento.",
-    "he": "הוא מתגורר בדירה לעת עתה.",
-    "he_source": "tatoeba-via-en",
-    "en": "He is living in an apartment at present."
-   },
-   {
-    "id": 2789770,
-    "es": "Este es mi departamento.",
-    "he": null,
-    "he_source": null,
-    "en": "This is my apartment."
-   }
-  ]
- },
- {
-  "lemma": "enfermo",
-  "rank": 818,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": "m",
-  "glosses_en": {
-   "adj": [
-    "sick, ill",
-    "degenerate"
-   ],
-   "noun": [
-    "sick person, patient",
-    "degenerate"
-   ]
-  },
-  "forms": [
-   "enfermo",
-   "enfermos",
-   "enfermas"
-  ],
-  "sentences": [
-   {
-    "id": 10349027,
-    "es": "El mundo está enfermo.",
-    "he": "העולם חולה.",
-    "he_source": "tatoeba",
-    "en": "The world is sick."
-   },
-   {
-    "id": 10336491,
-    "es": "Nuestro planeta está enfermo.",
-    "he": "כוכב הלכת שלנו חולה.",
-    "he_source": "tatoeba",
-    "en": "Our planet is sick."
-   },
-   {
-    "id": 2185167,
-    "es": "Ellos enviaron inmediatamente al enfermo a un hospital.",
-    "he": "הם שלחו מיד את האדם החולה לבית חולים.",
-    "he_source": "tatoeba",
-    "en": "They immediately sent the sick person to the hospital."
-   },
-   {
-    "id": 2140295,
-    "es": "Ha estado en la cama enfermo durante cuatro días.",
-    "he": "הוא היה חולה במיטתו במשך ארבעה ימים.",
-    "he_source": "tatoeba",
-    "en": "He's been sick in bed for four days."
-   }
-  ]
- },
- {
-  "lemma": "infierno",
-  "rank": 819,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "hell"
-   ]
-  },
-  "forms": [
-   "infierno"
-  ],
-  "sentences": [
-   {
-    "id": 2132251,
-    "es": "El infierno te espera.",
-    "he": "השאול מצפה לך.",
-    "he_source": "tatoeba",
-    "en": "Hell awaits you."
-   },
-   {
-    "id": 14152125,
-    "es": "¿Esto es el infierno?",
-    "he": "זה גיהנום?",
-    "he_source": "tatoeba",
-    "en": "Is this hell?"
-   },
-   {
-    "id": 526330,
-    "es": "¡Vete al infierno!",
-    "he": "לעזאזל איתך!",
-    "he_source": "tatoeba-via-en",
-    "en": "To the devil with you!"
-   },
-   {
-    "id": 1469540,
-    "es": "Te veré en el infierno.",
-    "he": "להתראות בגיהנום.",
-    "he_source": "tatoeba-via-en",
-    "en": "See you in hell."
-   }
-  ]
- },
- {
-  "lemma": "frío",
-  "rank": 820,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": "m",
-  "glosses_en": {
-   "adj": [
-    "cold (having a low temperature)",
-    "cool",
-    "cold (unfriendly, emotionally distant or unfeeling)",
-    "cool (of a person, not showing emotion; calm and in control of oneself)"
-   ],
-   "noun": [
-    "cold, coldness (a condition of low temperature)"
-   ]
-  },
-  "forms": [
-   "frío",
-   "fríos"
-  ],
-  "sentences": [
-   {
-    "id": 1292147,
-    "es": "Cada día hace más frío.",
-    "he": "כל יום נעשה יותר קר.",
-    "he_source": "tatoeba",
-    "en": "It is getting colder day by day."
-   },
-   {
-    "id": 629810,
-    "es": "No me gusta el café frío.",
-    "he": "לא אוהבת קפה קר.",
-    "he_source": "tatoeba",
-    "en": "I don't like cold coffee."
-   },
-   {
-    "id": 434235,
-    "es": "¿Ustedes tienen frío?",
-    "he": "האם לכולכם קר?",
-    "he_source": "tatoeba-via-en",
-    "en": "Are you all cold?"
-   },
-   {
-    "id": 623776,
-    "es": "Hace mucho frío.",
-    "he": "זה קר מאד.",
-    "he_source": "tatoeba-via-en",
-    "en": "It's very cold."
-   }
-  ]
- },
- {
-  "lemma": "divertir",
-  "rank": 821,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to entertain",
-    "to amuse oneself, have fun",
-    "to distract",
-    "to divert"
-   ]
-  },
-  "forms": [
-   "divertirse",
-   "divirtiendo",
-   "diviértete",
-   "divertirnos",
-   "divertirme",
-   "divierte",
-   "divertirte",
-   "divertimos"
-  ],
-  "sentences": [
-   {
-    "id": 466699,
-    "es": "¡Que te diviertas!",
-    "he": "תבלו!",
-    "he_source": "tatoeba-via-en",
-    "en": "Have fun!"
-   },
-   {
-    "id": 576726,
-    "es": "Nos divertimos mucho.",
-    "he": "באמת נהננו.",
-    "he_source": "tatoeba-via-en",
-    "en": "We really enjoyed ourselves."
-   },
-   {
-    "id": 592456,
-    "es": "Tú me diviertes.",
-    "he": "את משעשעת אותי.",
-    "he_source": "tatoeba-via-en",
-    "en": "You amuse me."
-   },
-   {
-    "id": 632266,
-    "es": "Nos divertimos ayer.",
-    "he": "אתמול עשינו כיף.",
-    "he_source": "tatoeba-via-en",
-    "en": "Yesterday we had fun."
-   }
-  ]
- },
- {
-  "lemma": "orgulloso",
-  "rank": 822,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": null,
-  "glosses_en": {
-   "adj": [
-    "proud",
-    "prideful, arrogant, haughty"
-   ]
-  },
-  "forms": [
-   "orgulloso",
-   "orgullosa",
-   "orgullosos"
-  ],
-  "sentences": [
-   {
-    "id": 497534,
-    "es": "Estoy orgulloso de ti.",
-    "he": "אני גאה בך.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'm proud of you."
-   },
-   {
-    "id": 497536,
-    "es": "Estoy orgullosa de ti.",
-    "he": "אני גאה בך.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'm proud of you."
-   },
-   {
-    "id": 894275,
-    "es": "Estoy orgulloso de vosotros.",
-    "he": "אני גאה בך.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'm proud of you."
-   },
-   {
-    "id": 894277,
-    "es": "Estoy orgulloso de usted.",
-    "he": "אני גאה בך.",
-    "he_source": "tatoeba-via-en",
-    "en": "I'm proud of you."
-   }
-  ]
- },
- {
-  "lemma": "arruinar",
-  "rank": 823,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to ruin"
-   ]
-  },
-  "forms": [
-   "arruinar",
-   "arruinado",
-   "arruinó",
-   "arruinaste",
-   "arruinando",
-   "arruiné",
-   "arruines",
-   "arruina"
-  ],
-  "sentences": [
-   {
-    "id": 1901185,
-    "es": "Ellos lo arruinaron.",
-    "he": "הם הרסו את זה.",
-    "he_source": "tatoeba-via-en",
-    "en": "They ruined it."
-   },
-   {
-    "id": 2030488,
-    "es": "Arruinaste mi vida.",
-    "he": "הרסת את חיי.",
-    "he_source": "tatoeba-via-en",
-    "en": "You ruined my life."
-   },
-   {
-    "id": 1287549,
-    "es": "Él arruinó el trato.",
-    "he": "הוא פוצץ את העיסקה.",
-    "he_source": "tatoeba-via-en",
-    "en": "He blew the deal."
-   },
-   {
-    "id": 1721403,
-    "es": "Arruinaste todos mis planes.",
-    "he": "הרסת את התכניות שלי.",
-    "he_source": "tatoeba-via-en",
-    "en": "You ruined all my plans."
-   }
-  ]
- },
- {
-  "lemma": "zona",
-  "rank": 824,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "zone, district, area"
-   ]
-  },
-  "forms": [
-   "zona",
-   "zonas"
-  ],
-  "sentences": [
-   {
-    "id": 2066991,
-    "es": "Él me mostró la zona.",
-    "he": "הוא הראה לי את הסביבה.",
-    "he_source": "tatoeba-via-en",
-    "en": "He showed me around."
-   },
-   {
-    "id": 2066993,
-    "es": "Ella me mostró la zona.",
-    "he": "היא הראתה לי את הסביבה.",
-    "he_source": "tatoeba-via-en",
-    "en": "She showed me around."
-   },
-   {
-    "id": 3629320,
-    "es": "No hay playa en esta zona.",
-    "he": "אין חוף באיזור הזה.",
-    "he_source": "tatoeba-via-en",
-    "en": "There is no beach in this area."
-   },
-   {
-    "id": 1778473,
-    "es": "Hay muchos lagos en la zona en que vives.",
-    "he": "באזור מגוריך יש הרבה אגמים.",
-    "he_source": "tatoeba-via-en",
-    "en": "There are many lakes in the area where you live."
-   }
-  ]
- },
- {
-  "lemma": "ante",
-  "rank": 825,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "prep": [
-    "in front of, before",
-    "against, compared to"
-   ],
-   "noun": [
-    "elk",
-    "suede",
-    "tapir (large odd-toed ungulate with a long prehensile upper lip)"
-   ]
-  },
-  "forms": [
-   "ante"
-  ],
-  "sentences": [
-   {
-    "id": 2008789,
-    "es": "Está justo ante tus ojos.",
-    "he": "זה ממש מול העיניים שלך.",
-    "he_source": "tatoeba-via-en",
-    "en": "It's right in front of your eyes."
-   },
-   {
-    "id": 2035141,
-    "es": "Nos encontramos ante la muerte.",
-    "he": "עמדנו פנים אל פנים מול המוות.",
-    "he_source": "tatoeba-via-en",
-    "en": "We stood face to face with death."
-   },
-   {
-    "id": 1178673,
-    "es": "Todos son iguales ante la ley.",
-    "he": "כולם שווים בפני החוק.",
-    "he_source": "tatoeba-via-en",
-    "en": "Everybody is equal before the law."
-   },
-   {
-    "id": 2267093,
-    "es": "Ante el peligro me pongo en guardia.",
-    "he": "הכנסתי את עצמי לכוננות נגד הסכנה.",
-    "he_source": "tatoeba-via-en",
-    "en": "I put myself on guard against the danger."
-   }
-  ]
- },
- {
-  "lemma": "hecho",
-  "rank": 826,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "adj": [
-    "done, completed",
-    "made"
-   ],
-   "noun": [
-    "fact",
-    "act, deed",
-    "act of hatching a plan or an idea"
-   ]
-  },
-  "forms": [
-   "hechos",
-   "hecha",
-   "hechas"
-  ],
-  "sentences": [
-   {
-    "id": 6608059,
-    "es": "Estamos hechos polvo.",
-    "he": "נדפקנו.",
-    "he_source": "tatoeba-via-en",
-    "en": "We're pooped."
-   },
-   {
-    "id": 3011743,
-    "es": "Quiero conocer los hechos.",
-    "he": "אני רוצה לדעת את העובדות.",
-    "he_source": "tatoeba-via-en",
-    "en": "I want to know the facts."
-   },
-   {
-    "id": 1108346,
-    "es": "Las opiniones no son hechos.",
-    "he": "דעות אינן עובדות.",
-    "he_source": "tatoeba-via-en",
-    "en": "Opinions are not facts."
-   },
-   {
-    "id": 2801951,
-    "es": "Los hechos hablan por sí solos.",
-    "he": "העובדות מדברות בעד עצמן.",
-    "he_source": "tatoeba-via-en",
-    "en": "The facts speak for themselves."
-   }
-  ]
- },
- {
-  "lemma": "luna",
-  "rank": 827,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "moon",
-    "windshield",
-    "shirt",
-    "shield"
-   ]
-  },
-  "forms": [
-   "luna",
-   "lunas"
-  ],
-  "sentences": [
-   {
-    "id": 1828760,
-    "es": "Me gustaría viajar a la luna.",
-    "he": "הייתי רוצה להגיע לירח.",
-    "he_source": "tatoeba",
-    "en": null
-   },
-   {
-    "id": 1189944,
-    "es": "La luna ya salió.",
-    "he": "הירח כבר יצא.",
-    "he_source": "tatoeba-via-en",
-    "en": "The moon is already out."
-   },
-   {
-    "id": 1841813,
-    "es": "Hay luna llena esta noche.",
-    "he": "יש הלילה ירח מלא.",
-    "he_source": "tatoeba-via-en",
-    "en": "There is a full moon tonight."
-   },
-   {
-    "id": 2268707,
-    "es": "Esta noche habrá luna llena.",
-    "he": "יהיה ירח מלא הלילה.",
-    "he_source": "tatoeba-via-en",
-    "en": "There will be a full moon tonight."
-   }
-  ]
- },
- {
-  "lemma": "base",
-  "rank": 828,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "base",
-    "basis",
-    "grounding",
-    "foundation",
-    "point guard",
-    "base (forces and relations of production that produce the necessities and amenities of life)"
-   ]
-  },
-  "forms": [
-   "base",
-   "bases"
-  ],
-  "sentences": [
-   {
-    "id": 1713878,
-    "es": "Hay una base secreta en la luna.",
-    "he": "יש בסיס סודי על הירח.",
-    "he_source": "tatoeba-via-en",
-    "en": "There's a secret base on the moon."
-   },
-   {
-    "id": 1684419,
-    "es": "Todo empieza desde la base.",
-    "he": null,
-    "he_source": null,
-    "en": "Everything starts from a basis."
-   },
-   {
-    "id": 1141446,
-    "es": "La conclusión descansa sobre una base sólida.",
-    "he": null,
-    "he_source": null,
-    "en": "The conclusion rests on a solid basis."
-   },
-   {
-    "id": 1355040,
-    "es": "Los saludos son la base de los buenos modales.",
-    "he": null,
-    "he_source": null,
-    "en": "Greetings are the basis of good manners."
-   }
-  ]
- },
- {
-  "lemma": "falso",
-  "rank": 829,
-  "in_deck": true,
-  "pos_guess": "adj",
-  "gender": null,
-  "glosses_en": {
-   "adj": [
-    "false; untrue",
-    "fake; counterfeit"
-   ]
-  },
-  "forms": [
-   "falso",
-   "falsa",
-   "falsas",
-   "falsos"
-  ],
-  "sentences": [
-   {
-    "id": 336342,
-    "es": "El rumor resultó ser falso.",
-    "he": "השמועה התבררה כלא נכונה.",
-    "he_source": "tatoeba",
-    "en": "The rumor turned out false."
-   },
-   {
-    "id": 759286,
-    "es": "El rumor de su muerte resultó ser falso.",
-    "he": "השמועה בדבר מותה התבררה כשגויה.",
-    "he_source": "tatoeba",
-    "en": "The rumor of her death turned out false."
-   },
-   {
-    "id": 1270871,
-    "es": "Ese es falso.",
-    "he": "זה חיקוי.",
-    "he_source": "tatoeba-via-en",
-    "en": "That's an imitation."
-   },
-   {
-    "id": 1745024,
-    "es": "No es falso.",
-    "he": "זה לא מזויף.",
-    "he_source": "tatoeba-via-en",
-    "en": "It's not fake."
-   }
-  ]
- },
- {
-  "lemma": "construir",
-  "rank": 830,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to build",
-    "to construct"
-   ]
-  },
-  "forms": [
-   "construir",
-   "construido",
-   "construyó",
-   "construyendo",
-   "construyeron",
-   "construimos",
-   "construí",
-   "construye"
-  ],
-  "sentences": [
-   {
-    "id": 775711,
-    "es": "¿Quién lo construyó?",
-    "he": "מי בנה את זה?",
-    "he_source": "tatoeba-via-en",
-    "en": "Who built it?"
-   },
-   {
-    "id": 1190824,
-    "es": "¿Cuándo se construyó?",
-    "he": "מתי בנו את זה?",
-    "he_source": "tatoeba-via-en",
-    "en": "When was it built?"
-   },
-   {
-    "id": 3784027,
-    "es": "Ellos lo construyeron.",
-    "he": "הם בנו את זה.",
-    "he_source": "tatoeba-via-en",
-    "en": "They built it."
-   },
-   {
-    "id": 3784028,
-    "es": "Ellas lo construyeron.",
-    "he": "הם בנו את זה.",
-    "he_source": "tatoeba-via-en",
-    "en": "They built it."
-   }
-  ]
- },
- {
-  "lemma": "mayoría",
-  "rank": 831,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "majority"
-   ]
-  },
-  "forms": [
-   "mayoría"
-  ],
-  "sentences": [
-   {
-    "id": 1634567,
-    "es": "La mayoría de los accidentes ocurren cerca de casa.",
-    "he": "רוב התאונות קורות בסביבה הביתית.",
-    "he_source": "tatoeba",
-    "en": "Most accidents happen near home."
-   },
-   {
-    "id": 337884,
-    "es": "Fueron, por la mayoría, jóvenes.",
-    "he": "הם היו ברובם צעירים.",
-    "he_source": "tatoeba-via-en",
-    "en": "They were for the most part young people."
-   },
-   {
-    "id": 642887,
-    "es": "Eran en su mayoría jóvenes.",
-    "he": "הם היו ברובם צעירים.",
-    "he_source": "tatoeba-via-en",
-    "en": "They were for the most part young people."
-   },
-   {
-    "id": 1306825,
-    "es": "La mayoría de las mujeres disfrutan comprando.",
-    "he": "רוב הנשים נהנות מקניות.",
-    "he_source": "tatoeba-via-en",
-    "en": "Most women enjoy shopping."
-   }
-  ]
- },
- {
-  "lemma": "energía",
-  "rank": 832,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "energy"
-   ]
-  },
-  "forms": [
-   "energía",
-   "energías"
-  ],
-  "sentences": [
-   {
-    "id": 567218,
-    "es": "¡Qué gasto de energía!",
-    "he": "איזה בזבוז אנרגיה!",
-    "he_source": "tatoeba-via-en",
-    "en": "What a waste of energy!"
-   },
-   {
-    "id": 1332198,
-    "es": "Todavía está lleno de energía.",
-    "he": "הוא עדיין מלא מרץ.",
-    "he_source": "tatoeba-via-en",
-    "en": "He is still full of energy."
-   },
-   {
-    "id": 10908996,
-    "es": "Es joven y lleno de energía.",
-    "he": "הוא אדם צעיר ומלא מרץ.",
-    "he_source": "tatoeba-via-en",
-    "en": "He's young and energetic."
-   },
-   {
-    "id": 872715,
-    "es": "El calor es una forma de energía.",
-    "he": "חום הוא צורה של אנרגיה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Heat is a form of energy."
-   }
-  ]
- },
- {
-  "lemma": "árbol",
-  "rank": 833,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "m",
-  "glosses_en": {
-   "noun": [
-    "tree (perennial woody plant)",
-    "tree (any plant that is reminiscent of the above but not classified as a tree)",
-    "tree (any structure or construct having branches representing divergence or possible choices)",
-    "mast (tall, slim post or tower used to support the sails on a ship)"
-   ]
-  },
-  "forms": [
-   "árbol",
-   "árboles"
-  ],
-  "sentences": [
-   {
-    "id": 3382453,
-    "es": "¡Bájate del árbol!",
-    "he": "רד מהעץ!",
-    "he_source": "tatoeba",
-    "en": "Get down from the tree!"
-   },
-   {
-    "id": 1857623,
-    "es": "No había ni un árbol a la vista.",
-    "he": "לא היה אפילו עץ בטווח ראייה.",
-    "he_source": "tatoeba",
-    "en": "There was not a tree in sight."
-   },
-   {
-    "id": 1019133,
-    "es": "¿Puedes subir al árbol?",
-    "he": "האם אתה יכול לטפס על העץ?",
-    "he_source": "tatoeba-via-en",
-    "en": "Can you climb the tree?"
-   },
-   {
-    "id": 1070861,
-    "es": "El árbol se cayó.",
-    "he": "העץ נפל.",
-    "he_source": "tatoeba-via-en",
-    "en": "The tree fell down."
-   }
-  ]
- },
- {
-  "lemma": "carne",
-  "rank": 834,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "flesh, the soft part of a body which covers the bones",
-    "an animal’s meat, or by extension the edible “fleshy” or soft part of a fruit or vegetable"
-   ]
-  },
-  "forms": [
-   "carne",
-   "carnes"
-  ],
-  "sentences": [
-   {
-    "id": 3069108,
-    "es": "Yo como carne.",
-    "he": "אני אוכל בשר.",
-    "he_source": "tatoeba",
-    "en": "I eat meat."
-   },
-   {
-    "id": 595890,
-    "es": "No puedo comer carne.",
-    "he": "אני לא יכולה לאכול בשר.",
-    "he_source": "tatoeba",
-    "en": "I can't eat meat."
-   },
-   {
-    "id": 941905,
-    "es": "¿Qué prefieres? ¿Carne o pescado?",
-    "he": "מה את מעדיפה? בשר או דג?",
-    "he_source": "tatoeba",
-    "en": "Which do you prefer, meat or fish?"
-   },
-   {
-    "id": 538632,
-    "es": "Prefiero el pescado a la carne.",
-    "he": "אני מעדיף דג מאשר בשר.",
-    "he_source": "tatoeba",
-    "en": "As for me, I prefer fish to meat."
-   }
-  ]
- },
- {
-  "lemma": "posición",
-  "rank": 835,
-  "in_deck": true,
-  "pos_guess": "noun",
-  "gender": "f",
-  "glosses_en": {
-   "noun": [
-    "position"
-   ]
-  },
-  "forms": [
-   "posición",
-   "posiciones"
-  ],
-  "sentences": [
-   {
-    "id": 5048568,
-    "es": "Mantén tu posición.",
-    "he": "שמור על עמדתך.",
-    "he_source": "tatoeba-via-en",
-    "en": "Hold your position."
-   },
-   {
-    "id": 5048570,
-    "es": "Mantenga su posición.",
-    "he": "שמור על עמדתך.",
-    "he_source": "tatoeba-via-en",
-    "en": "Hold your position."
-   },
-   {
-    "id": 5048571,
-    "es": "Mantengan su posición.",
-    "he": "שמור על עמדתך.",
-    "he_source": "tatoeba-via-en",
-    "en": "Hold your position."
-   },
-   {
-    "id": 1123313,
-    "es": "Comparto su posición política.",
-    "he": "אני שותף לדיעותיו הפוליטיות.",
-    "he_source": "tatoeba-via-en",
-    "en": "I share his political position."
-   }
-  ]
- },
- {
-  "lemma": "huir",
-  "rank": 836,
-  "in_deck": true,
-  "pos_guess": "verb",
-  "gender": null,
-  "glosses_en": {
-   "verb": [
-    "to flee, to run away",
-    "to escape",
-    "to avoid"
-   ]
-  },
-  "forms": [
-   "huir",
-   "huyendo",
-   "huyó",
-   "huye",
-   "huido",
-   "huyeron",
-   "huyes",
-   "huiste"
-  ],
-  "sentences": [
-   {
-    "id": 1258381,
-    "es": "El hombre huyó.",
-    "he": "האיש נמלט.",
-    "he_source": "tatoeba-via-en",
-    "en": "The man ran away."
-   },
-   {
-    "id": 1333705,
-    "es": "¿Por qué huyó?",
-    "he": "למה הוא ברח?",
-    "he_source": "tatoeba-via-en",
-    "en": "Why did he run away?"
-   },
-   {
-    "id": 1445045,
-    "es": "El perro huyó.",
-    "he": "הכלב הסתלק.",
-    "he_source": "tatoeba-via-en",
-    "en": "The dog went away."
-   },
-   {
-    "id": 340666,
-    "es": "El ladrón huyó.",
-    "he": "הגנב נמלט.",
-    "he_source": "tatoeba-via-en",
-    "en": "The thief ran away."
-   }
-  ]
- },
- {
   "lemma": "encantado",
-  "rank": 837,
+  "rank": 831,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -3099,7 +51,7 @@
  },
  {
   "lemma": "obra",
-  "rank": 838,
+  "rank": 832,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -3146,7 +98,7 @@
  },
  {
   "lemma": "nivel",
-  "rank": 839,
+  "rank": 833,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -3194,7 +146,7 @@
  },
  {
   "lemma": "antiguo",
-  "rank": 840,
+  "rank": 834,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -3245,7 +197,7 @@
  },
  {
   "lemma": "veras",
-  "rank": 841,
+  "rank": 835,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -3291,7 +243,7 @@
  },
  {
   "lemma": "enamorado",
-  "rank": 842,
+  "rank": 836,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -3342,7 +294,7 @@
  },
  {
   "lemma": "cocina",
-  "rank": 843,
+  "rank": 837,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -3390,7 +342,7 @@
  },
  {
   "lemma": "esperanza",
-  "rank": 844,
+  "rank": 838,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -3437,7 +389,7 @@
  },
  {
   "lemma": "diferencia",
-  "rank": 845,
+  "rank": 839,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -3484,7 +436,7 @@
  },
  {
   "lemma": "nacer",
-  "rank": 846,
+  "rank": 840,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -3538,7 +490,7 @@
  },
  {
   "lemma": "zapato",
-  "rank": 847,
+  "rank": 841,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -3584,7 +536,7 @@
  },
  {
   "lemma": "azul",
-  "rank": 848,
+  "rank": 842,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -3635,7 +587,7 @@
  },
  {
   "lemma": "corte",
-  "rank": 849,
+  "rank": 843,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -3685,7 +637,7 @@
  },
  {
   "lemma": "adentro",
-  "rank": 850,
+  "rank": 844,
   "in_deck": true,
   "pos_guess": "adv",
   "gender": "m",
@@ -3736,7 +688,7 @@
  },
  {
   "lemma": "resultado",
-  "rank": 851,
+  "rank": 845,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -3784,7 +736,7 @@
  },
  {
   "lemma": "enseguida",
-  "rank": 852,
+  "rank": 846,
   "in_deck": true,
   "pos_guess": "adv",
   "gender": null,
@@ -3830,7 +782,7 @@
  },
  {
   "lemma": "planeta",
-  "rank": 853,
+  "rank": 847,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -3876,7 +828,7 @@
  },
  {
   "lemma": "especie",
-  "rank": 854,
+  "rank": 848,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -3923,7 +875,7 @@
  },
  {
   "lemma": "tarjeta",
-  "rank": 855,
+  "rank": 849,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -3969,7 +921,7 @@
  },
  {
   "lemma": "privado",
-  "rank": 856,
+  "rank": 850,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -4021,7 +973,7 @@
  },
  {
   "lemma": "reina",
-  "rank": 857,
+  "rank": 851,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4068,7 +1020,7 @@
  },
  {
   "lemma": "estudio",
-  "rank": 858,
+  "rank": 852,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -4115,7 +1067,7 @@
  },
  {
   "lemma": "máquina",
-  "rank": 859,
+  "rank": 853,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4162,7 +1114,7 @@
  },
  {
   "lemma": "temprano",
-  "rank": 860,
+  "rank": 854,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -4211,7 +1163,7 @@
  },
  {
   "lemma": "prisión",
-  "rank": 861,
+  "rank": 855,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4257,7 +1209,7 @@
  },
  {
   "lemma": "agarrar",
-  "rank": 862,
+  "rank": 856,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -4312,7 +1264,7 @@
  },
  {
   "lemma": "baile",
-  "rank": 863,
+  "rank": 857,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -4360,7 +1312,7 @@
  },
  {
   "lemma": "santo",
-  "rank": 864,
+  "rank": 858,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -4410,7 +1362,7 @@
  },
  {
   "lemma": "invitar",
-  "rank": 865,
+  "rank": 859,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -4463,7 +1415,7 @@
  },
  {
   "lemma": "izquierda",
-  "rank": 866,
+  "rank": 860,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4509,7 +1461,7 @@
  },
  {
   "lemma": "excelente",
-  "rank": 867,
+  "rank": 861,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -4557,7 +1509,7 @@
  },
  {
   "lemma": "finalmente",
-  "rank": 868,
+  "rank": 862,
   "in_deck": true,
   "pos_guess": "adv",
   "gender": null,
@@ -4602,7 +1554,7 @@
  },
  {
   "lemma": "fantástico",
-  "rank": 869,
+  "rank": 863,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -4651,7 +1603,7 @@
  },
  {
   "lemma": "imagen",
-  "rank": 870,
+  "rank": 864,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4697,7 +1649,7 @@
  },
  {
   "lemma": "hogar",
-  "rank": 871,
+  "rank": 865,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -4746,7 +1698,7 @@
  },
  {
   "lemma": "posibilidad",
-  "rank": 872,
+  "rank": 866,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4794,7 +1746,7 @@
  },
  {
   "lemma": "banda",
-  "rank": 873,
+  "rank": 867,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4843,7 +1795,7 @@
  },
  {
   "lemma": "juez",
-  "rank": 874,
+  "rank": 868,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -4890,7 +1842,7 @@
  },
  {
   "lemma": "estación",
-  "rank": 875,
+  "rank": 869,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -4937,7 +1889,7 @@
  },
  {
   "lemma": "sentimiento",
-  "rank": 876,
+  "rank": 870,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -4983,7 +1935,7 @@
  },
  {
   "lemma": "acordar",
-  "rank": 877,
+  "rank": 871,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -5040,7 +1992,7 @@
  },
  {
   "lemma": "arte",
-  "rank": 878,
+  "rank": 872,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5087,7 +2039,7 @@
  },
  {
   "lemma": "resolver",
-  "rank": 879,
+  "rank": 873,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -5142,7 +2094,7 @@
  },
  {
   "lemma": "apenas",
-  "rank": 880,
+  "rank": 874,
   "in_deck": true,
   "pos_guess": "adv",
   "gender": null,
@@ -5189,7 +2141,7 @@
  },
  {
   "lemma": "alejar",
-  "rank": 881,
+  "rank": 875,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -5245,7 +2197,7 @@
  },
  {
   "lemma": "invitado",
-  "rank": 882,
+  "rank": 876,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -5295,7 +2247,7 @@
  },
  {
   "lemma": "destino",
-  "rank": 883,
+  "rank": 877,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5344,7 +2296,7 @@
  },
  {
   "lemma": "motivo",
-  "rank": 884,
+  "rank": 878,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5390,7 +2342,7 @@
  },
  {
   "lemma": "operación",
-  "rank": 885,
+  "rank": 879,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -5438,7 +2390,7 @@
  },
  {
   "lemma": "juicio",
-  "rank": 886,
+  "rank": 880,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5488,7 +2440,7 @@
  },
  {
   "lemma": "inglés",
-  "rank": 887,
+  "rank": 881,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5539,7 +2491,7 @@
  },
  {
   "lemma": "partir",
-  "rank": 888,
+  "rank": 882,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -5592,7 +2544,7 @@
  },
  {
   "lemma": "oscuro",
-  "rank": 889,
+  "rank": 883,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -5644,7 +2596,7 @@
  },
  {
   "lemma": "visitar",
-  "rank": 890,
+  "rank": 884,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -5696,7 +2648,7 @@
  },
  {
   "lemma": "miembro",
-  "rank": 891,
+  "rank": 885,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5744,7 +2696,7 @@
  },
  {
   "lemma": "estudiar",
-  "rank": 892,
+  "rank": 886,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -5797,7 +2749,7 @@
  },
  {
   "lemma": "metro",
-  "rank": 893,
+  "rank": 887,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5847,7 +2799,7 @@
  },
  {
   "lemma": "porqué",
-  "rank": 894,
+  "rank": 888,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5892,7 +2844,7 @@
  },
  {
   "lemma": "francés",
-  "rank": 895,
+  "rank": 889,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5946,7 +2898,7 @@
  },
  {
   "lemma": "movimiento",
-  "rank": 896,
+  "rank": 890,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -5996,7 +2948,7 @@
  },
  {
   "lemma": "éxito",
-  "rank": 897,
+  "rank": 891,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -6043,7 +2995,7 @@
  },
  {
   "lemma": "besar",
-  "rank": 898,
+  "rank": 892,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6097,7 +3049,7 @@
  },
  {
   "lemma": "causa",
-  "rank": 899,
+  "rank": 893,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -6145,7 +3097,7 @@
  },
  {
   "lemma": "roto",
-  "rank": 900,
+  "rank": 894,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -6201,7 +3153,7 @@
  },
  {
   "lemma": "sargento",
-  "rank": 901,
+  "rank": 895,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -6233,7 +3185,7 @@
  },
  {
   "lemma": "descansar",
-  "rank": 902,
+  "rank": 896,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6284,7 +3236,7 @@
  },
  {
   "lemma": "utilizar",
-  "rank": 903,
+  "rank": 897,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6336,7 +3288,7 @@
  },
  {
   "lemma": "enterar",
-  "rank": 904,
+  "rank": 898,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6390,7 +3342,7 @@
  },
  {
   "lemma": "pareja",
-  "rank": 905,
+  "rank": 899,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -6437,7 +3389,7 @@
  },
  {
   "lemma": "experiencia",
-  "rank": 906,
+  "rank": 900,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -6484,7 +3436,7 @@
  },
  {
   "lemma": "felicidad",
-  "rank": 907,
+  "rank": 901,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -6531,7 +3483,7 @@
  },
  {
   "lemma": "bala",
-  "rank": 908,
+  "rank": 902,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -6577,7 +3529,7 @@
  },
  {
   "lemma": "cometer",
-  "rank": 909,
+  "rank": 903,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6630,7 +3582,7 @@
  },
  {
   "lemma": "entero",
-  "rank": 910,
+  "rank": 904,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -6681,7 +3633,7 @@
  },
  {
   "lemma": "cruzar",
-  "rank": 911,
+  "rank": 905,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6736,7 +3688,7 @@
  },
  {
   "lemma": "lanzar",
-  "rank": 912,
+  "rank": 906,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6792,7 +3744,7 @@
  },
  {
   "lemma": "unir",
-  "rank": 913,
+  "rank": 907,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -6845,7 +3797,7 @@
  },
  {
   "lemma": "respeto",
-  "rank": 914,
+  "rank": 908,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -6891,7 +3843,7 @@
  },
  {
   "lemma": "precio",
-  "rank": 915,
+  "rank": 909,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -6938,7 +3890,7 @@
  },
  {
   "lemma": "asesinado",
-  "rank": 916,
+  "rank": 910,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -6986,7 +3938,7 @@
  },
  {
   "lemma": "firmar",
-  "rank": 917,
+  "rank": 911,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -7038,7 +3990,7 @@
  },
  {
   "lemma": "favorito",
-  "rank": 918,
+  "rank": 912,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -7089,7 +4041,7 @@
  },
  {
   "lemma": "principal",
-  "rank": 919,
+  "rank": 913,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -7139,7 +4091,7 @@
  },
  {
   "lemma": "exacto",
-  "rank": 920,
+  "rank": 914,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -7193,7 +4145,7 @@
  },
  {
   "lemma": "mencionar",
-  "rank": 921,
+  "rank": 915,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -7245,7 +4197,7 @@
  },
  {
   "lemma": "inocente",
-  "rank": 922,
+  "rank": 916,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -7294,7 +4246,7 @@
  },
  {
   "lemma": "perra",
-  "rank": 923,
+  "rank": 917,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -7342,7 +4294,7 @@
  },
  {
   "lemma": "radio",
-  "rank": 924,
+  "rank": 918,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7391,7 +4343,7 @@
  },
  {
   "lemma": "ejemplo",
-  "rank": 925,
+  "rank": 919,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7438,11 +4390,16 @@
  },
  {
   "lemma": "interesar",
-  "rank": 926,
+  "rank": 920,
   "in_deck": true,
-  "pos_guess": null,
+  "pos_guess": "verb",
   "gender": null,
-  "glosses_en": {},
+  "glosses_en": {
+   "verb": [
+    "to interest",
+    "to get (someone) interested"
+   ]
+  },
   "forms": [
    "interesa",
    "interesan",
@@ -7483,7 +4440,7 @@
  },
  {
   "lemma": "pelea",
-  "rank": 927,
+  "rank": 921,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -7531,7 +4488,7 @@
  },
  {
   "lemma": "san",
-  "rank": 928,
+  "rank": 922,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7577,7 +4534,7 @@
  },
  {
   "lemma": "culpable",
-  "rank": 929,
+  "rank": 923,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -7627,7 +4584,7 @@
  },
  {
   "lemma": "valor",
-  "rank": 930,
+  "rank": 924,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7676,7 +4633,7 @@
  },
  {
   "lemma": "norte",
-  "rank": 931,
+  "rank": 925,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7728,7 +4685,7 @@
  },
  {
   "lemma": "coronel",
-  "rank": 932,
+  "rank": 926,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7766,7 +4723,7 @@
  },
  {
   "lemma": "objetivo",
-  "rank": 933,
+  "rank": 927,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7816,7 +4773,7 @@
  },
  {
   "lemma": "sobrevivir",
-  "rank": 934,
+  "rank": 928,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -7868,7 +4825,7 @@
  },
  {
   "lemma": "pertenecer",
-  "rank": 935,
+  "rank": 929,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -7921,7 +4878,7 @@
  },
  {
   "lemma": "té",
-  "rank": 936,
+  "rank": 930,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -7966,7 +4923,7 @@
  },
  {
   "lemma": "elección",
-  "rank": 937,
+  "rank": 931,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -8013,7 +4970,7 @@
  },
  {
   "lemma": "excepto",
-  "rank": 938,
+  "rank": 932,
   "in_deck": true,
   "pos_guess": "prep",
   "gender": null,
@@ -8058,7 +5015,7 @@
  },
  {
   "lemma": "sospechoso",
-  "rank": 939,
+  "rank": 933,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -8109,7 +5066,7 @@
  },
  {
   "lemma": "pared",
-  "rank": 940,
+  "rank": 934,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -8155,7 +5112,7 @@
  },
  {
   "lemma": "encargar",
-  "rank": 941,
+  "rank": 935,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -8209,7 +5166,7 @@
  },
  {
   "lemma": "tontería",
-  "rank": 942,
+  "rank": 936,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -8257,7 +5214,7 @@
  },
  {
   "lemma": "estupendo",
-  "rank": 943,
+  "rank": 937,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -8307,7 +5264,7 @@
  },
  {
   "lemma": "discutir",
-  "rank": 944,
+  "rank": 938,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -8360,7 +5317,7 @@
  },
  {
   "lemma": "asustado",
-  "rank": 945,
+  "rank": 939,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -8407,7 +5364,7 @@
  },
  {
   "lemma": "pistola",
-  "rank": 946,
+  "rank": 940,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -8454,7 +5411,7 @@
  },
  {
   "lemma": "calma",
-  "rank": 947,
+  "rank": 941,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -8500,7 +5457,7 @@
  },
  {
   "lemma": "gato",
-  "rank": 948,
+  "rank": 942,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -8551,7 +5508,7 @@
  },
  {
   "lemma": "cuestión",
-  "rank": 949,
+  "rank": 943,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -8599,7 +5556,7 @@
  },
  {
   "lemma": "acabado",
-  "rank": 950,
+  "rank": 944,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -8651,7 +5608,7 @@
  },
  {
   "lemma": "pegar",
-  "rank": 951,
+  "rank": 945,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -8708,7 +5665,7 @@
  },
  {
   "lemma": "común",
-  "rank": 952,
+  "rank": 946,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -8761,7 +5718,7 @@
  },
  {
   "lemma": "soportar",
-  "rank": 953,
+  "rank": 947,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -8813,7 +5770,7 @@
  },
  {
   "lemma": "beso",
-  "rank": 954,
+  "rank": 948,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -8860,7 +5817,7 @@
  },
  {
   "lemma": "video",
-  "rank": 955,
+  "rank": 949,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -8909,7 +5866,7 @@
  },
  {
   "lemma": "río",
-  "rank": 956,
+  "rank": 950,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -8955,7 +5912,7 @@
  },
  {
   "lemma": "isla",
-  "rank": 957,
+  "rank": 951,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -9002,7 +5959,7 @@
  },
  {
   "lemma": "equivocar",
-  "rank": 958,
+  "rank": 952,
   "in_deck": true,
   "pos_guess": null,
   "gender": null,
@@ -9050,7 +6007,7 @@
  },
  {
   "lemma": "compartir",
-  "rank": 959,
+  "rank": 953,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -9105,7 +6062,7 @@
  },
  {
   "lemma": "sucio",
-  "rank": 960,
+  "rank": 954,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -9158,7 +6115,7 @@
  },
  {
   "lemma": "respecto",
-  "rank": 961,
+  "rank": 955,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -9203,7 +6160,7 @@
  },
  {
   "lemma": "debido",
-  "rank": 962,
+  "rank": 956,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -9249,7 +6206,7 @@
  },
  {
   "lemma": "héroe",
-  "rank": 963,
+  "rank": 957,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -9295,7 +6252,7 @@
  },
  {
   "lemma": "imbécil",
-  "rank": 964,
+  "rank": 958,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -9331,7 +6288,7 @@
  },
  {
   "lemma": "nena",
-  "rank": 965,
+  "rank": 959,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -9377,7 +6334,7 @@
  },
  {
   "lemma": "apartamento",
-  "rank": 966,
+  "rank": 960,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -9423,7 +6380,7 @@
  },
  {
   "lemma": "debajo",
-  "rank": 967,
+  "rank": 961,
   "in_deck": true,
   "pos_guess": "adv",
   "gender": null,
@@ -9472,7 +6429,7 @@
  },
  {
   "lemma": "colega",
-  "rank": 968,
+  "rank": 962,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -9519,7 +6476,7 @@
  },
  {
   "lemma": "familiar",
-  "rank": 969,
+  "rank": 963,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -9572,7 +6529,7 @@
  },
  {
   "lemma": "brillante",
-  "rank": 970,
+  "rank": 964,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -9622,7 +6579,7 @@
  },
  {
   "lemma": "alta",
-  "rank": 971,
+  "rank": 965,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -9669,7 +6626,7 @@
  },
  {
   "lemma": "tony",
-  "rank": 972,
+  "rank": 966,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -9715,7 +6672,7 @@
  },
  {
   "lemma": "ridículo",
-  "rank": 973,
+  "rank": 967,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -9766,7 +6723,7 @@
  },
  {
   "lemma": "considerar",
-  "rank": 974,
+  "rank": 968,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -9820,7 +6777,7 @@
  },
  {
   "lemma": "acostar",
-  "rank": 975,
+  "rank": 969,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -9877,7 +6834,7 @@
  },
  {
   "lemma": "miles",
-  "rank": 976,
+  "rank": 970,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -9922,7 +6879,7 @@
  },
  {
   "lemma": "órden",
-  "rank": 977,
+  "rank": 971,
   "in_deck": true,
   "pos_guess": null,
   "gender": null,
@@ -9963,7 +6920,7 @@
  },
  {
   "lemma": "espíritu",
-  "rank": 978,
+  "rank": 972,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -10010,7 +6967,7 @@
  },
  {
   "lemma": "vuelo",
-  "rank": 979,
+  "rank": 973,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -10058,7 +7015,7 @@
  },
  {
   "lemma": "gay",
-  "rank": 980,
+  "rank": 974,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -10107,7 +7064,7 @@
  },
  {
   "lemma": "unidad",
-  "rank": 981,
+  "rank": 975,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -10154,7 +7111,7 @@
  },
  {
   "lemma": "empresa",
-  "rank": 982,
+  "rank": 976,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -10202,7 +7159,7 @@
  },
  {
   "lemma": "copa",
-  "rank": 983,
+  "rank": 977,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -10253,7 +7210,7 @@
  },
  {
   "lemma": "mudar",
-  "rank": 984,
+  "rank": 978,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": "m",
@@ -10312,7 +7269,7 @@
  },
  {
   "lemma": "bosque",
-  "rank": 985,
+  "rank": 979,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -10358,7 +7315,7 @@
  },
  {
   "lemma": "abierto",
-  "rank": 986,
+  "rank": 980,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -10413,7 +7370,7 @@
  },
  {
   "lemma": "demostrar",
-  "rank": 987,
+  "rank": 981,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -10466,7 +7423,7 @@
  },
  {
   "lemma": "salida",
-  "rank": 988,
+  "rank": 982,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -10514,7 +7471,7 @@
  },
  {
   "lemma": "enorme",
-  "rank": 989,
+  "rank": 983,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
@@ -10560,7 +7517,7 @@
  },
  {
   "lemma": "vacío",
-  "rank": 990,
+  "rank": 984,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -10612,7 +7569,7 @@
  },
  {
   "lemma": "acompañar",
-  "rank": 991,
+  "rank": 985,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -10665,7 +7622,7 @@
  },
  {
   "lemma": "detalle",
-  "rank": 992,
+  "rank": 986,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -10713,7 +7670,7 @@
  },
  {
   "lemma": "vistazo",
-  "rank": 993,
+  "rank": 987,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -10758,7 +7715,7 @@
  },
  {
   "lemma": "interior",
-  "rank": 994,
+  "rank": 988,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -10808,7 +7765,7 @@
  },
  {
   "lemma": "negar",
-  "rank": 995,
+  "rank": 989,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -10861,7 +7818,7 @@
  },
  {
   "lemma": "depender",
-  "rank": 996,
+  "rank": 990,
   "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
@@ -10911,7 +7868,7 @@
  },
  {
   "lemma": "doble",
-  "rank": 997,
+  "rank": 991,
   "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
@@ -10962,7 +7919,7 @@
  },
  {
   "lemma": "bolsa",
-  "rank": 998,
+  "rank": 992,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -11012,7 +7969,7 @@
  },
  {
   "lemma": "marca",
-  "rank": 999,
+  "rank": 993,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
@@ -11063,7 +8020,7 @@
  },
  {
   "lemma": "gordo",
-  "rank": 1000,
+  "rank": 994,
   "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
@@ -11118,8 +8075,8 @@
  },
  {
   "lemma": "bello",
-  "rank": 1001,
-  "in_deck": false,
+  "rank": 995,
+  "in_deck": true,
   "pos_guess": "adj",
   "gender": null,
   "glosses_en": {
@@ -11167,8 +8124,8 @@
  },
  {
   "lemma": "estudiante",
-  "rank": 1002,
-  "in_deck": false,
+  "rank": 996,
+  "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
   "glosses_en": {
@@ -11217,8 +8174,8 @@
  },
  {
   "lemma": "batalla",
-  "rank": 1003,
-  "in_deck": false,
+  "rank": 997,
+  "in_deck": true,
   "pos_guess": "noun",
   "gender": "f",
   "glosses_en": {
@@ -11263,8 +8220,8 @@
  },
  {
   "lemma": "ocultar",
-  "rank": 1004,
-  "in_deck": false,
+  "rank": 998,
+  "in_deck": true,
   "pos_guess": "verb",
   "gender": null,
   "glosses_en": {
@@ -11318,8 +8275,8 @@
  },
  {
   "lemma": "sur",
-  "rank": 1005,
-  "in_deck": false,
+  "rank": 999,
+  "in_deck": true,
   "pos_guess": "noun",
   "gender": "m",
   "glosses_en": {
@@ -11363,8 +8320,8 @@
  },
  {
   "lemma": "desaparecido",
-  "rank": 1006,
-  "in_deck": false,
+  "rank": 1000,
+  "in_deck": true,
   "pos_guess": "adj",
   "gender": "m",
   "glosses_en": {
@@ -11414,7 +8371,7 @@
  },
  {
   "lemma": "piel",
-  "rank": 1007,
+  "rank": 1001,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -11461,7 +8418,7 @@
  },
  {
   "lemma": "aguantar",
-  "rank": 1008,
+  "rank": 1002,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -11518,7 +8475,7 @@
  },
  {
   "lemma": "riesgo",
-  "rank": 1009,
+  "rank": 1003,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -11564,7 +8521,7 @@
  },
  {
   "lemma": "causar",
-  "rank": 1010,
+  "rank": 1004,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -11618,7 +8575,7 @@
  },
  {
   "lemma": "admitir",
-  "rank": 1011,
+  "rank": 1005,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -11672,7 +8629,7 @@
  },
  {
   "lemma": "estilo",
-  "rank": 1012,
+  "rank": 1006,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -11721,7 +8678,7 @@
  },
  {
   "lemma": "asiento",
-  "rank": 1013,
+  "rank": 1007,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -11772,7 +8729,7 @@
  },
  {
   "lemma": "conversación",
-  "rank": 1014,
+  "rank": 1008,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -11818,7 +8775,7 @@
  },
  {
   "lemma": "ladrón",
-  "rank": 1015,
+  "rank": 1009,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -11869,7 +8826,7 @@
  },
  {
   "lemma": "comandante",
-  "rank": 1016,
+  "rank": 1010,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -11914,7 +8871,7 @@
  },
  {
   "lemma": "trampa",
-  "rank": 1017,
+  "rank": 1011,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -11962,7 +8919,7 @@
  },
  {
   "lemma": "absoluto",
-  "rank": 1018,
+  "rank": 1012,
   "in_deck": false,
   "pos_guess": "adj",
   "gender": null,
@@ -12008,7 +8965,7 @@
  },
  {
   "lemma": "trago",
-  "rank": 1019,
+  "rank": 1013,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12057,7 +9014,7 @@
  },
  {
   "lemma": "fantasma",
-  "rank": 1020,
+  "rank": 1014,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12104,7 +9061,7 @@
  },
  {
   "lemma": "sorprender",
-  "rank": 1021,
+  "rank": 1015,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -12156,7 +9113,7 @@
  },
  {
   "lemma": "camión",
-  "rank": 1022,
+  "rank": 1016,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12203,7 +9160,7 @@
  },
  {
   "lemma": "despedir",
-  "rank": 1023,
+  "rank": 1017,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -12257,7 +9214,7 @@
  },
  {
   "lemma": "investigar",
-  "rank": 1024,
+  "rank": 1018,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -12309,7 +9266,7 @@
  },
  {
   "lemma": "ciento",
-  "rank": 1025,
+  "rank": 1019,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12359,7 +9316,7 @@
  },
  {
   "lemma": "menudo",
-  "rank": 1026,
+  "rank": 1020,
   "in_deck": false,
   "pos_guess": "adj",
   "gender": "m",
@@ -12412,7 +9369,7 @@
  },
  {
   "lemma": "piedra",
-  "rank": 1027,
+  "rank": 1021,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -12462,7 +9419,7 @@
  },
  {
   "lemma": "monstruo",
-  "rank": 1028,
+  "rank": 1022,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12511,7 +9468,7 @@
  },
  {
   "lemma": "registro",
-  "rank": 1029,
+  "rank": 1023,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12562,7 +9519,7 @@
  },
  {
   "lemma": "sugerir",
-  "rank": 1030,
+  "rank": 1024,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -12614,7 +9571,7 @@
  },
  {
   "lemma": "famoso",
-  "rank": 1031,
+  "rank": 1025,
   "in_deck": false,
   "pos_guess": "adj",
   "gender": "m",
@@ -12665,7 +9622,7 @@
  },
  {
   "lemma": "montaña",
-  "rank": 1032,
+  "rank": 1026,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -12712,7 +9669,7 @@
  },
  {
   "lemma": "ojalá",
-  "rank": 1033,
+  "rank": 1027,
   "in_deck": false,
   "pos_guess": "adv",
   "gender": null,
@@ -12761,7 +9718,7 @@
  },
  {
   "lemma": "verano",
-  "rank": 1034,
+  "rank": 1028,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12808,7 +9765,7 @@
  },
  {
   "lemma": "anillo",
-  "rank": 1035,
+  "rank": 1029,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -12856,7 +9813,7 @@
  },
  {
   "lemma": "responsable",
-  "rank": 1036,
+  "rank": 1030,
   "in_deck": false,
   "pos_guess": "adj",
   "gender": "m",
@@ -12905,7 +9862,7 @@
  },
  {
   "lemma": "dispuesto",
-  "rank": 1037,
+  "rank": 1031,
   "in_deck": false,
   "pos_guess": "adj",
   "gender": null,
@@ -12953,7 +9910,7 @@
  },
  {
   "lemma": "huella",
-  "rank": 1038,
+  "rank": 1032,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -13003,7 +9960,7 @@
  },
  {
   "lemma": "nueve",
-  "rank": 1039,
+  "rank": 1033,
   "in_deck": false,
   "pos_guess": "num",
   "gender": "m",
@@ -13051,7 +10008,7 @@
  },
  {
   "lemma": "definitivamente",
-  "rank": 1040,
+  "rank": 1034,
   "in_deck": false,
   "pos_guess": "adv",
   "gender": null,
@@ -13097,7 +10054,7 @@
  },
  {
   "lemma": "diente",
-  "rank": 1041,
+  "rank": 1035,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -13145,7 +10102,7 @@
  },
  {
   "lemma": "periódico",
-  "rank": 1042,
+  "rank": 1036,
   "in_deck": false,
   "pos_guess": "adj",
   "gender": "m",
@@ -13194,7 +10151,7 @@
  },
  {
   "lemma": "relajar",
-  "rank": 1043,
+  "rank": 1037,
   "in_deck": false,
   "pos_guess": null,
   "gender": null,
@@ -13241,7 +10198,7 @@
  },
  {
   "lemma": "americano",
-  "rank": 1044,
+  "rank": 1038,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "m",
@@ -13294,7 +10251,7 @@
  },
  {
   "lemma": "majestad",
-  "rank": 1045,
+  "rank": 1039,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -13332,7 +10289,7 @@
  },
  {
   "lemma": "montar",
-  "rank": 1046,
+  "rank": 1040,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -13389,7 +10346,7 @@
  },
  {
   "lemma": "marcha",
-  "rank": 1047,
+  "rank": 1041,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -13438,7 +10395,7 @@
  },
  {
   "lemma": "enfermedad",
-  "rank": 1048,
+  "rank": 1042,
   "in_deck": false,
   "pos_guess": "noun",
   "gender": "f",
@@ -13467,24 +10424,24 @@
     "en": "What illness do I have?"
    },
    {
-    "id": 4764933,
-    "es": "La fiebre indica enfermedad.",
-    "he": "חום מעיד על מחלה.",
-    "he_source": "tatoeba-via-en",
-    "en": "Fever indicates sickness."
-   },
-   {
     "id": 1332223,
     "es": "Él murió de esa enfermedad.",
     "he": "הוא נפטר מהמחלה הזאת.",
     "he_source": "tatoeba-via-en",
     "en": "He died of that disease."
+   },
+   {
+    "id": 1582475,
+    "es": "Pocos sobreviven a esta enfermedad.",
+    "he": "לא רבים שורדים את המחלה הזו.",
+    "he_source": "tatoeba-via-en",
+    "en": "Not many survive this disease."
    }
   ]
  },
  {
   "lemma": "ordenar",
-  "rank": 1049,
+  "rank": 1043,
   "in_deck": false,
   "pos_guess": "verb",
   "gender": null,
@@ -13541,7 +10498,7 @@
  },
  {
   "lemma": "verde",
-  "rank": 1050,
+  "rank": 1044,
   "in_deck": false,
   "pos_guess": "adj",
   "gender": "m",
@@ -13591,6 +10548,294 @@
     "he": "הצבע הירוק הולם אותך.",
     "he_source": "tatoeba-via-en",
     "en": "Green suits you."
+   }
+  ]
+ },
+ {
+  "lemma": "nota",
+  "rank": 1045,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "f",
+  "glosses_en": {
+   "noun": [
+    "note, memo",
+    "note",
+    "mark, academic score"
+   ]
+  },
+  "forms": [
+   "nota"
+  ],
+  "sentences": [
+   {
+    "id": 1209922,
+    "es": "¿Se nota la diferencia?",
+    "he": "אתה יכול להבחין בהבדל?",
+    "he_source": "tatoeba-via-en",
+    "en": "Can you tell the difference?"
+   },
+   {
+    "id": 3135486,
+    "es": "¿Quién crees que escribió esta nota?",
+    "he": "מי לדעתך כתב את הפתק הזה?",
+    "he_source": "tatoeba-via-en",
+    "en": "Who do you think wrote this note?"
+   },
+   {
+    "id": 5214507,
+    "es": "Dejé una nota debajo de la puerta.",
+    "he": "השארתי פתק תחוב מתחת לדלת.",
+    "he_source": "tatoeba-via-en",
+    "en": "I left a note under the door."
+   },
+   {
+    "id": 1289071,
+    "es": "No puedes sacar una buena nota sin trabajar duro.",
+    "he": "אינך יכול להשיג ציון טוב בלי חריצות.",
+    "he_source": "tatoeba-via-en",
+    "en": "You cannot make a good mark without working hard."
+   }
+  ]
+ },
+ {
+  "lemma": "efecto",
+  "rank": 1046,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "m",
+  "glosses_en": {
+   "noun": [
+    "effect"
+   ]
+  },
+  "forms": [
+   "efecto",
+   "efectos"
+  ],
+  "sentences": [
+   {
+    "id": 1919759,
+    "es": "No existe un efecto sin una causa.",
+    "he": "אין כזה דבר תוצאה ללא סיבה.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1167750,
+    "es": "Sus comentarios tuvieron el efecto contrario.",
+    "he": "להערות שלו הייתה השפעה הפוכה.",
+    "he_source": "tatoeba-via-en",
+    "en": "His remarks had the opposite effect."
+   },
+   {
+    "id": 1126482,
+    "es": "Causa pequeña, gran efecto.",
+    "he": null,
+    "he_source": null,
+    "en": "Small cause, great effect."
+   },
+   {
+    "id": 5645878,
+    "es": "En efecto, Dios existe.",
+    "he": null,
+    "he_source": null,
+    "en": "Indeed God exists."
+   }
+  ]
+ },
+ {
+  "lemma": "profundo",
+  "rank": 1047,
+  "in_deck": false,
+  "pos_guess": "adj",
+  "gender": null,
+  "glosses_en": {
+   "adj": [
+    "deep (having a bottom far from the surface or mouth)",
+    "profound (displaying great insight)"
+   ]
+  },
+  "forms": [
+   "profundo",
+   "profunda",
+   "profundas",
+   "profundos"
+  ],
+  "sentences": [
+   {
+    "id": 1123446,
+    "es": "¿Qué tan profundo?",
+    "he": "מה העומק?",
+    "he_source": "tatoeba-via-en",
+    "en": "How deep?"
+   },
+   {
+    "id": 1480592,
+    "es": "¿Cómo de profundo?",
+    "he": "מה העומק?",
+    "he_source": "tatoeba-via-en",
+    "en": "How deep?"
+   },
+   {
+    "id": 1896121,
+    "es": "No es demasiado profundo.",
+    "he": "זה לא עמוק מדי.",
+    "he_source": "tatoeba-via-en",
+    "en": "It's not too deep."
+   },
+   {
+    "id": 1190842,
+    "es": "Este lago es profundo.",
+    "he": "האגם הזה עמוק.",
+    "he_source": "tatoeba-via-en",
+    "en": "This lake is deep."
+   }
+  ]
+ },
+ {
+  "lemma": "fumar",
+  "rank": 1048,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to smoke (give off smoke)",
+    "to smoke (inhale and exhale tobacco smoke)",
+    "to smoke (inhale and exhale the smoke from a burning cigarette, cigar, pipe, etc.)",
+    "to shirk"
+   ]
+  },
+  "forms": [
+   "fumar",
+   "fumando",
+   "fuma",
+   "fumo",
+   "fumas",
+   "fumado",
+   "fumaba"
+  ],
+  "sentences": [
+   {
+    "id": 11042603,
+    "es": "Estoy fumando hierba.",
+    "he": "אני מעשן גראס.",
+    "he_source": "tatoeba",
+    "en": "I'm smoking weed."
+   },
+   {
+    "id": 573046,
+    "es": "Él se paró para fumar.",
+    "he": "הוא עצר לעישון.",
+    "he_source": "tatoeba",
+    "en": "He stopped to smoke."
+   },
+   {
+    "id": 1172091,
+    "es": "¿Por qué estoy fumando con dolor de garganta?",
+    "he": "למה אני מעשן עם כאב הגרון הזה?",
+    "he_source": "tatoeba",
+    "en": "Why am I smoking with this sore throat?"
+   },
+   {
+    "id": 454533,
+    "es": "No puedo fumar.",
+    "he": "אינני יכולה לעשן.",
+    "he_source": "tatoeba-via-en",
+    "en": "I can't smoke."
+   }
+  ]
+ },
+ {
+  "lemma": "repente",
+  "rank": 1049,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "m",
+  "glosses_en": {
+   "noun": [
+    "attack, upsurge",
+    "fit, sudden movement"
+   ]
+  },
+  "forms": [
+   "repente"
+  ],
+  "sentences": [
+   {
+    "id": 1068577,
+    "es": "De repente, mi madre comenzó a cantar.",
+    "he": "פתאום אמי התחילה לשיר.",
+    "he_source": "tatoeba",
+    "en": "All of a sudden, my mother began to sing."
+   },
+   {
+    "id": 625526,
+    "es": "De repente murió.",
+    "he": "הוא מת בפתאומיות.",
+    "he_source": "tatoeba-via-en",
+    "en": "He died suddenly."
+   },
+   {
+    "id": 9452936,
+    "es": "Pasó de repente.",
+    "he": "זה קרה פתאום.",
+    "he_source": "tatoeba-via-en",
+    "en": "It happened suddenly."
+   },
+   {
+    "id": 650274,
+    "es": "De repente me vio.",
+    "he": "לפתע הוא ראה אותי.",
+    "he_source": "tatoeba-via-en",
+    "en": "Suddenly he saw me."
+   }
+  ]
+ },
+ {
+  "lemma": "restaurante",
+  "rank": 1050,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "m",
+  "glosses_en": {
+   "noun": [
+    "restaurant"
+   ]
+  },
+  "forms": [
+   "restaurante",
+   "restaurantes"
+  ],
+  "sentences": [
+   {
+    "id": 628670,
+    "es": "Cenamos en un restaurante.",
+    "he": "אכלנו ארוחת ערב במסעדה.",
+    "he_source": "tatoeba-via-en",
+    "en": "We had dinner at a restaurant."
+   },
+   {
+    "id": 956997,
+    "es": "Hay un restaurante aquí.",
+    "he": "יש שם מסעדה.",
+    "he_source": "tatoeba-via-en",
+    "en": "There's a restaurant here."
+   },
+   {
+    "id": 554945,
+    "es": "El restaurante siempre está lleno.",
+    "he": "המסעדה תמיד עמוסה.",
+    "he_source": "tatoeba-via-en",
+    "en": "The restaurant is always packed."
+   },
+   {
+    "id": 562696,
+    "es": "Quiero cenar en un restaurante.",
+    "he": "אני רוצה לאכול ארוחת ערב במסעדה.",
+    "he_source": "tatoeba-via-en",
+    "en": "I wanna have dinner in a restaurant."
    }
   ]
  }
