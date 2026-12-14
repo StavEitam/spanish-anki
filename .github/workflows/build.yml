@@ -1,0 +1,107 @@
+name: Build deck
+
+on:
+  schedule:
+    - cron: "17 3 1 * *"          # monthly: refresh sources
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/cache/**", "data/lemma_overrides.yaml", "data/known_words.txt",
+             "config.yaml", "src/**", "web/**", ".github/workflows/build.yml"]
+
+permissions:
+  contents: write                  # commit state, create releases
+  issues: write                    # "pending words" issue
+  pages: write
+  id-token: write
+
+concurrency: { group: build, cancel-in-progress: false }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.release.outputs.released }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Cache downloaded sources
+        uses: actions/cache@v4
+        with:
+          path: .cache/sources
+          key: sources-${{ hashFiles('config.yaml') }}-${{ github.run_id }}
+          restore-keys: sources-${{ hashFiles('config.yaml') }}-
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m spacy download es_core_news_sm
+
+      - name: Tests
+        run: |
+          python -m pytest -q
+          node --test web/tests/*.test.mjs
+
+      - name: Build (re-downloads only sources that changed upstream)
+        run: PYTHONPATH=src python -m vocab.build --fetch
+
+      - name: Sample cards to the job summary
+        run: |
+          { echo '### 20 random cards'; echo '```'; python scripts/review.py --n 20; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit build state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state data/build web/data
+          git diff --cached --quiet || git commit -m "build: update state, worklist and web data [skip ci]"
+          git push
+
+      - name: Release if the deck changed
+        id: release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          HASH=$(cat dist/deck_hash.txt)
+          LAST=$(cat data/state/last_release.txt 2>/dev/null || true)
+          if [ "$HASH" = "$LAST" ]; then echo "Deck unchanged ($HASH), no release"; echo "released=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          TAG="deck-$(date -u +%Y-%m-%d)-${HASH:0:6}"
+          NOTES=$(python - <<'PY'
+          import json
+          p = json.load(open("data/build/pending.json"))
+          print("Import in Anki desktop: File → Import, with **Update notes: If newer** "
+                "(see docs/import-settings.md).\n")
+          print(f"Words still waiting for Hebrew content: {len(p)}")
+          PY
+          )
+          gh release create "$TAG" dist/spanish-vocab.apkg --title "Spanish deck $(date -u +%Y-%m-%d)" --notes "$NOTES"
+          echo "$HASH" > data/state/last_release.txt
+          git add data/state/last_release.txt
+          git commit -m "build: record release $TAG [skip ci]" && git push
+          echo "released=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open/refresh the "pending words" issue
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          N=$(python -c "import json;print(len(json.load(open('data/build/pending.json'))))")
+          NUM=$(gh issue list --label pending-words --state open --json number -q '.[0].number')
+          if [ "$N" = "0" ]; then [ -n "$NUM" ] && gh issue close "$NUM" -c "All deck words have content."; exit 0; fi
+          gh label create pending-words --color FBCA04 2>/dev/null || true
+          BODY="$N words need Hebrew + mnemonics. Ask Claude in a session: *fill pending* (data/build/worklist.json)."
+          if [ -n "$NUM" ]; then gh issue edit "$NUM" --body "$BODY"; else gh issue create --title "$N words pending" --label pending-words --body "$BODY"; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.PAGES_ENABLED == 'true'
+        with: { path: web }
+
+  pages:
+    needs: build
+    if: vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

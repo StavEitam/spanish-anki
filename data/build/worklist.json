@@ -1,0 +1,2584 @@
+[
+ {
+  "lemma": "deber",
+  "rank": 51,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": "m",
+  "glosses_en": {
+   "verb": [
+    "to owe",
+    "must, need to, have to (indicates an obligation or requirement)",
+    "must (used to indicate that something is likely)",
+    "should (indicating opinion or expectation)",
+    "should have",
+    "will need to"
+   ],
+   "noun": [
+    "obligation, duty",
+    "debt",
+    "should, ought (modal noun)",
+    "homework"
+   ]
+  },
+  "forms": [
+   "debe",
+   "debería",
+   "debo",
+   "debes",
+   "deberías",
+   "debemos",
+   "deberíamos",
+   "deben"
+  ],
+  "sentences": [
+   {
+    "id": 1421493,
+    "es": "Él debe morir.",
+    "he": "הוא חייב למות.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1116447,
+    "es": "¿Cuánto te debo?",
+    "he": "כמה אני חייב לך?",
+    "he_source": "tatoeba",
+    "en": "How much do I owe you?"
+   },
+   {
+    "id": 541882,
+    "es": "¡Debes estar bromeando!",
+    "he": "אתה צוחק!",
+    "he_source": "tatoeba",
+    "en": "You must be kidding!"
+   },
+   {
+    "id": 1281233,
+    "es": "Un hombre debe trabajar.",
+    "he": "אדם חייב לעבוד.",
+    "he_source": "tatoeba",
+    "en": "A man must work."
+   }
+  ]
+ },
+ {
+  "lemma": "dar",
+  "rank": 52,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to give, to give out",
+    "to hand over",
+    "to hit (from any distance)",
+    "to hit oneself, bump into, crash into",
+    "to encounter; to find with effort",
+    "to emit"
+   ]
+  },
+  "forms": [
+   "da",
+   "dar",
+   "dame",
+   "dio",
+   "di",
+   "dado",
+   "darle",
+   "dan"
+  ],
+  "sentences": [
+   {
+    "id": 12748732,
+    "es": "Dame mil besos.",
+    "he": "תן לי אלף נשיקות.",
+    "he_source": "tatoeba",
+    "en": "Give me a thousand kisses."
+   },
+   {
+    "id": 690057,
+    "es": "¿Puede darme más comida?",
+    "he": "אתה יכול לתת לי עוד אוכל?",
+    "he_source": "tatoeba",
+    "en": "Can you give me more food?"
+   },
+   {
+    "id": 4167185,
+    "es": "¿Qué me darás a cambio?",
+    "he": "מה תיתן לי בתמורה?",
+    "he_source": "tatoeba",
+    "en": "What will you give me in return?"
+   },
+   {
+    "id": 1363504,
+    "es": "Él me dio un consejo.",
+    "he": "הוא נתן לי עצה.",
+    "he_source": "tatoeba",
+    "en": "He gave me a piece of advice."
+   }
+  ]
+ },
+ {
+  "lemma": "ya",
+  "rank": 53,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "adv": [
+    "now, right now, (in the negative) anymore, no longer",
+    "by now, at this point",
+    "indicates completion of an action (difference from sense 4 depends on context)",
+    "yet (in questions)",
+    "already",
+    "at some point in the future, later, eventually, soon, then, afterwards"
+   ],
+   "conj": [
+    "first (something) then (something else); first (something), now (something else)",
+    "whether (something) or (something else)"
+   ],
+   "intj": [
+    "come on!, let's go!",
+    "used to tell the listener that one knows what they are saying is true; I know, that's true, (you're) right",
+    "enough! no more! stop!",
+    "OK"
+   ]
+  },
+  "forms": [
+   "ya"
+  ],
+  "sentences": [
+   {
+    "id": 4423690,
+    "es": "Ya me voy.",
+    "he": "אני יוצא עכשיו.",
+    "he_source": "tatoeba",
+    "en": "I'm leaving now."
+   },
+   {
+    "id": 1698586,
+    "es": "Ya estoy viejo.",
+    "he": "אני כבר זקן.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1233215,
+    "es": "¿Ustedes dos ya comieron?",
+    "he": "שניכם כבר אכלתם?",
+    "he_source": "tatoeba",
+    "en": "Have both of you already eaten?"
+   },
+   {
+    "id": 9519800,
+    "es": "Ya sabes mi historia.",
+    "he": "אתה כבר יודע את הסיפור שלי.",
+    "he_source": "tatoeba",
+    "en": "You already know my story."
+   }
+  ]
+ },
+ {
+  "lemma": "así",
+  "rank": 54,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "adv": [
+    "like this; like that; as such; thus; so; thereby; this way, that way",
+    "used to express wishes of misfortune against someone, or to cast a spell"
+   ]
+  },
+  "forms": [
+   "así",
+   "asi"
+  ],
+  "sentences": [
+   {
+    "id": 10163027,
+    "es": "No me trates así.",
+    "he": "אל תתנהג אלי בצורה כזאת.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 853787,
+    "es": "Así conocí a tu madre.",
+    "he": "ככה הכרתי את אמא שלך.",
+    "he_source": "tatoeba",
+    "en": "That's how I met your mother."
+   },
+   {
+    "id": 462543,
+    "es": "¡Así se hace!",
+    "he": "יישר כוח!",
+    "he_source": "tatoeba-via-en",
+    "en": "That's how you do it!"
+   },
+   {
+    "id": 4932217,
+    "es": "¡Que así sea!",
+    "he": "יהי כן!",
+    "he_source": "tatoeba-via-en",
+    "en": "So be it!"
+   }
+  ]
+ },
+ {
+  "lemma": "ahora",
+  "rank": 55,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "adv": [
+    "now (at the present time)",
+    "just now, just a moment ago (in the past)",
+    "very soon, in a moment (in the future)",
+    "of nowadays, of today, latter-day",
+    "today",
+    "however, on the other hand"
+   ],
+   "conj": [
+    "now...now, whether...or..."
+   ]
+  },
+  "forms": [
+   "ahora"
+  ],
+  "sentences": [
+   {
+    "id": 2024470,
+    "es": "¿Dónde estamos ahora?",
+    "he": "איפה אנחנו עכשיו?",
+    "he_source": "tatoeba",
+    "en": "Where are we now?"
+   },
+   {
+    "id": 531393,
+    "es": "Ahora estoy libre.",
+    "he": "כעת אני חופשי.",
+    "he_source": "tatoeba",
+    "en": "I'm free now."
+   },
+   {
+    "id": 13900025,
+    "es": "Todo será diferente ahora.",
+    "he": "הכל יהיה שונה עכשיו.",
+    "he_source": "tatoeba",
+    "en": "Everything is going to be different now."
+   },
+   {
+    "id": 1075410,
+    "es": "¿Qué tengo que hacer ahora?",
+    "he": "מה אני צריך לעשות עכשיו?",
+    "he_source": "tatoeba",
+    "en": "What do I need to do now?"
+   }
+  ]
+ },
+ {
+  "lemma": "muy",
+  "rank": 56,
+  "in_deck": false,
+  "pos_guess": null,
+  "gender": null,
+  "glosses_en": {},
+  "forms": [
+   "muy"
+  ],
+  "sentences": [
+   {
+    "id": 535045,
+    "es": "Soy muy feliz.",
+    "he": "אני מאד מאושר.",
+    "he_source": "tatoeba",
+    "en": "I'm very happy."
+   },
+   {
+    "id": 2140055,
+    "es": "Parece muy joven.",
+    "he": "היא נראית צעירה מאוד.",
+    "he_source": "tatoeba",
+    "en": "She looks very young."
+   },
+   {
+    "id": 1278522,
+    "es": "Estás muy guapa.",
+    "he": "את יפה מאוד.",
+    "he_source": "tatoeba",
+    "en": "You are very beautiful."
+   },
+   {
+    "id": 1254845,
+    "es": "¡Estoy muy enamorada!",
+    "he": "אני מאוהבת כל כך!",
+    "he_source": "tatoeba",
+    "en": "I'm so in love!"
+   }
+  ]
+ },
+ {
+  "lemma": "algo",
+  "rank": 57,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": null,
+  "glosses_en": {
+   "pron": [
+    "something, anything"
+   ],
+   "adv": [
+    "rather, somewhat, kind of"
+   ]
+  },
+  "forms": [
+   "algo"
+  ],
+  "sentences": [
+   {
+    "id": 14130859,
+    "es": "Podemos hacer algo.",
+    "he": "אנחנו יכולים לעשות משהו.",
+    "he_source": "tatoeba",
+    "en": "We can do something."
+   },
+   {
+    "id": 855153,
+    "es": "¿Necesitas algo más?",
+    "he": "אתה צריך עוד משהו?",
+    "he_source": "tatoeba",
+    "en": "Need anything else?"
+   },
+   {
+    "id": 1926371,
+    "es": "Déjame mostrarte algo.",
+    "he": "תן לי להראות לך משהו.",
+    "he_source": "tatoeba",
+    "en": "Let me show you something."
+   },
+   {
+    "id": 330002,
+    "es": "¿Desea tomar algo más?",
+    "he": "אתה רוצה עוד?",
+    "he_source": "tatoeba",
+    "en": null
+   }
+  ]
+ },
+ {
+  "lemma": "dejar",
+  "rank": 58,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to leave (to place)",
+    "to leave, to keep (to allow to continue)",
+    "to leave (to cause, result in)",
+    "to let, allow",
+    "to let go, put down (to release from one's grasp)",
+    "to drop off"
+   ]
+  },
+  "forms": [
+   "dejar",
+   "deja",
+   "déjame",
+   "dejó",
+   "dejado",
+   "deje",
+   "dejé",
+   "dejes"
+  ],
+  "sentences": [
+   {
+    "id": 1926371,
+    "es": "Déjame mostrarte algo.",
+    "he": "תן לי להראות לך משהו.",
+    "he_source": "tatoeba",
+    "en": "Let me show you something."
+   },
+   {
+    "id": 2123241,
+    "es": "¡Déjame hacer mi trabajo!",
+    "he": "תן לי לעשות את העבודה שלי!",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 338211,
+    "es": "Déjame pensar un momento.",
+    "he": "תן לי רגע לחשוב.",
+    "he_source": "tatoeba",
+    "en": "Let me think for a minute."
+   },
+   {
+    "id": 586153,
+    "es": "Déjame ver esas fotos.",
+    "he": "תן לי לראות את התמונות האלה.",
+    "he_source": "tatoeba",
+    "en": "Let me have a look at those photos."
+   }
+  ]
+ },
+ {
+  "lemma": "hablar",
+  "rank": 59,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to talk; to speak; to communicate using words",
+    "to speak (a language)",
+    "to talk or speak regularly with someone, sometimes online"
+   ]
+  },
+  "forms": [
+   "hablar",
+   "hablando",
+   "habla",
+   "hablas",
+   "hablo",
+   "hablado",
+   "hablamos",
+   "hable"
+  ],
+  "sentences": [
+   {
+    "id": 2934,
+    "es": "¿Con quién hablo?",
+    "he": "עם מי אני מדברת?",
+    "he_source": "tatoeba",
+    "en": "Who am I talking with?"
+   },
+   {
+    "id": 2961,
+    "es": "¿De qué estás hablando?",
+    "he": "על מה אתה מדבר?",
+    "he_source": "tatoeba",
+    "en": "What are you talking about?"
+   },
+   {
+    "id": 2055574,
+    "es": "¿Podemos hablar más tarde?",
+    "he": "נוכל לדבר אחר כך?",
+    "he_source": "tatoeba",
+    "en": "Can we talk later?"
+   },
+   {
+    "id": 822812,
+    "es": "Hablaron sobre el amor.",
+    "he": "הם דיברו על אהבה",
+    "he_source": "tatoeba",
+    "en": "They talked about love."
+   }
+  ]
+ },
+ {
+  "lemma": "él",
+  "rank": 60,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": null,
+  "glosses_en": {
+   "pron": [
+    "he, him, masculine personal third person subject and disjunctive pronoun (used as a subject and after prepositions)",
+    "it, masculine non-personal third-person subject and disjunctive pronoun (usually used after prepositions to refer to masculine nouns)"
+   ]
+  },
+  "forms": [
+   "él"
+  ],
+  "sentences": [
+   {
+    "id": 557921,
+    "es": "¡Aquí está él!",
+    "he": "הנה הוא!",
+    "he_source": "tatoeba",
+    "en": "Here he is!"
+   },
+   {
+    "id": 13896765,
+    "es": "Está con él.",
+    "he": "הוא איתו.",
+    "he_source": "tatoeba",
+    "en": "He's with him."
+   },
+   {
+    "id": 1421493,
+    "es": "Él debe morir.",
+    "he": "הוא חייב למות.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1901527,
+    "es": "Él es mi hijo.",
+    "he": "הוא הבן שלי.",
+    "he_source": "tatoeba",
+    "en": "This is my son."
+   }
+  ]
+ },
+ {
+  "lemma": "cuando",
+  "rank": 61,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "adv": [
+    "when"
+   ],
+   "conj": [
+    "when"
+   ]
+  },
+  "forms": [
+   "cuando"
+  ],
+  "sentences": [
+   {
+    "id": 690172,
+    "es": "Llámame cuando quieras.",
+    "he": "תתקשר אליי כשתרצה.",
+    "he_source": "tatoeba",
+    "en": "Call me whenever you want."
+   },
+   {
+    "id": 510164,
+    "es": "¿Qué harás cuando seas mayor?",
+    "he": "מה תעשה כשתגדל?",
+    "he_source": "tatoeba",
+    "en": "What will you do when you grow up?"
+   },
+   {
+    "id": 711074,
+    "es": "Cuando termine el trabajo te llamo.",
+    "he": "אתקשר אליך כאשר אסיים את העבודה.",
+    "he_source": "tatoeba",
+    "en": "When I get through with my work, I'll call you."
+   },
+   {
+    "id": 703594,
+    "es": "Sí, ocurre de vez en cuando.",
+    "he": "כן, זה קורה מפעם לפעם.",
+    "he_source": "tatoeba",
+    "en": "Yes, it happens once in a while."
+   }
+  ]
+ },
+ {
+  "lemma": "tú",
+  "rank": 62,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": null,
+  "glosses_en": {
+   "pron": [
+    "you (second-person singular pronoun)"
+   ],
+   "intj": [
+    "expletive"
+   ]
+  },
+  "forms": [
+   "tú"
+  ],
+  "sentences": [
+   {
+    "id": 560757,
+    "es": "Estoy bien, ¿y tú?",
+    "he": "אני בסדר, ואתה?",
+    "he_source": "tatoeba",
+    "en": "I am fine, and you?"
+   },
+   {
+    "id": 355059,
+    "es": "¿Qué pensarías tú de esto?",
+    "he": "מה אתה חושב על זה?",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1914476,
+    "es": "Tú eres el más alto.",
+    "he": "אתה הגבוה ביותר.",
+    "he_source": "tatoeba",
+    "en": "You are the tallest one."
+   },
+   {
+    "id": 10002993,
+    "es": "Tu hijo no es como tú.",
+    "he": "בנך לא כמוך.",
+    "he_source": "tatoeba",
+    "en": "Your son isn't like you."
+   }
+  ]
+ },
+ {
+  "lemma": "nos",
+  "rank": 63,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": "m",
+  "glosses_en": {
+   "pron": [
+    "we (masculine plural)",
+    "ourselves",
+    "first person nominative, prepositional and vocative plural pronoun",
+    "first person (except in vocative, and in the oblique it requires a preposition); I (singular; compare vos)"
+   ]
+  },
+  "forms": [
+   "nos"
+  ],
+  "sentences": [
+   {
+    "id": 989539,
+    "es": "¿Dónde nos encontraremos?",
+    "he": "איפה ניפגש?",
+    "he_source": "tatoeba",
+    "en": "Where will we meet?"
+   },
+   {
+    "id": 1334075,
+    "es": "Nos vemos aquí mañana.",
+    "he": "בוא ניפגש כאן שוב מחר.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1455667,
+    "es": "Nos vemos en media hora.",
+    "he": "נתראה בעוד חצי שעה.",
+    "he_source": "tatoeba",
+    "en": "We'll see each other in half an hour."
+   },
+   {
+    "id": 1466416,
+    "es": "Nos fuimos sin él ya que no estaba listo.",
+    "he": "הלכנו בלעדיו, מפני שהוא לא היה מוכן.",
+    "he_source": "tatoeba",
+    "en": "We went without him since he wasn't ready."
+   }
+  ]
+ },
+ {
+  "lemma": "nada",
+  "rank": 64,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "f",
+  "glosses_en": {
+   "pron": [
+    "nothing, zero, zilch, not...anything"
+   ],
+   "noun": [
+    "nothingness, nothing",
+    "nowhere, the void"
+   ],
+   "adv": [
+    "not at all"
+   ]
+  },
+  "forms": [
+   "nada"
+  ],
+  "sentences": [
+   {
+    "id": 1704816,
+    "es": "No cambiará nada.",
+    "he": "זה לא ישנה כלום.",
+    "he_source": "tatoeba",
+    "en": "It won't make any difference."
+   },
+   {
+    "id": 4515111,
+    "es": "Nada va a ayudar.",
+    "he": "שום דבר לא יעזור.",
+    "he_source": "tatoeba",
+    "en": "Nothing will help."
+   },
+   {
+    "id": 652986,
+    "es": "Nadie me dijo nada.",
+    "he": "אף אחד לא אמר לי כלום.",
+    "he_source": "tatoeba",
+    "en": "No one said anything to me."
+   },
+   {
+    "id": 2170081,
+    "es": "¿Por qué no hacemos nada?",
+    "he": "למה אנחנו לא עושות שום דבר?",
+    "he_source": "tatoeba",
+    "en": "Why don't we do anything?"
+   }
+  ]
+ },
+ {
+  "lemma": "cómo",
+  "rank": 65,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": "m",
+  "glosses_en": {
+   "adv": [
+    "how?"
+   ],
+   "intj": [
+    "sorry? what? (expressing surprise or asking to repeat)"
+   ],
+   "noun": [
+    "how"
+   ]
+  },
+  "forms": [
+   "cómo"
+  ],
+  "sentences": [
+   {
+    "id": 1642604,
+    "es": "¿Cómo sabré dónde está?",
+    "he": "איך אני יכול לדעת איפה הוא?",
+    "he_source": "tatoeba",
+    "en": "How should I know where he is?"
+   },
+   {
+    "id": 1865998,
+    "es": "¿Cómo murió su hijo?",
+    "he": "איך הבן שלו מת?",
+    "he_source": "tatoeba",
+    "en": "How did his son die?"
+   },
+   {
+    "id": 11917623,
+    "es": "¿Cómo te sientes hoy?",
+    "he": "מה מצב הרוח שלך היום?",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1122650,
+    "es": "\"¿Cómo te sientes?\" \"¡Nada bien!\"",
+    "he": "\"איך אתה מרגיש?\" \"לא משהו.\"",
+    "he_source": "tatoeba",
+    "en": "\"How are you feeling?\" \"Not good at all!\""
+   }
+  ]
+ },
+ {
+  "lemma": "o",
+  "rank": 66,
+  "in_deck": false,
+  "pos_guess": "conj",
+  "gender": "f",
+  "glosses_en": {
+   "conj": [
+    "or",
+    "either … or"
+   ],
+   "adv": [
+    "where"
+   ]
+  },
+  "forms": [
+   "o"
+  ],
+  "sentences": [
+   {
+    "id": 2113919,
+    "es": "O no quieren, o no pueden.",
+    "he": "או שהם לא רוצים או שהם לא יכולים.",
+    "he_source": "tatoeba",
+    "en": "Either they don't want to or they can't."
+   },
+   {
+    "id": 1546301,
+    "es": "Está con nosotros o contra nosotros.",
+    "he": "אתה איתנו, או שאתה נגדנו.",
+    "he_source": "tatoeba",
+    "en": "You are either with us, or against us."
+   },
+   {
+    "id": 1121778,
+    "es": "Puede que sea o no sea cierto.",
+    "he": "זה יכול או יכול לא להיות נכון.",
+    "he_source": "tatoeba",
+    "en": "It may or may not be true."
+   },
+   {
+    "id": 636864,
+    "es": "O estás con nosotros o contra nosotros.",
+    "he": "אתה איתנו, או שאתה נגדנו.",
+    "he_source": "tatoeba",
+    "en": "You are either with us, or against us."
+   }
+  ]
+ },
+ {
+  "lemma": "otro",
+  "rank": 67,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": null,
+  "glosses_en": {
+   "det": [
+    "other, another"
+   ],
+   "intj": [
+    "\"Not again!\" or \"What, again?\" (also Otra vez! or Otra vez?)"
+   ],
+   "pron": [
+    "someone else; another person",
+    "something else; another one"
+   ]
+  },
+  "forms": [
+   "otra",
+   "otro",
+   "otros",
+   "otras"
+  ],
+  "sentences": [
+   {
+    "id": 6365985,
+    "es": "Otro mundo es posible.",
+    "he": "עולם אחר הוא אפשרי.",
+    "he_source": "tatoeba",
+    "en": "Another world is possible."
+   },
+   {
+    "id": 524775,
+    "es": "¿Tengo que hacerlo otra vez?",
+    "he": "אני חייב לעשות את זה שוב פעם?",
+    "he_source": "tatoeba",
+    "en": "Do I have to do it over again?"
+   },
+   {
+    "id": 341356,
+    "es": "Lo preguntaré de otro modo.",
+    "he": "אשאל את זה בצורה אחרת.",
+    "he_source": "tatoeba",
+    "en": "Let me rephrase it."
+   },
+   {
+    "id": 8084583,
+    "es": "No tendrás otros dioses fuera de mí.",
+    "he": "לא יהיה לך אל אחר במקומי.",
+    "he_source": "tatoeba",
+    "en": "Thou shalt not have strange gods before me."
+   }
+  ]
+ },
+ {
+  "lemma": "mucho",
+  "rank": 68,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "det": [
+    "much, a lot of",
+    "many, a lot of"
+   ],
+   "adv": [
+    "much, a lot, far, way, many times",
+    "very",
+    "long (a long time)"
+   ],
+   "pron": [
+    "a lot, much",
+    "many (many people)"
+   ]
+  },
+  "forms": [
+   "mucho",
+   "muchas",
+   "muchos",
+   "mucha",
+   "muchísimo"
+  ],
+  "sentences": [
+   {
+    "id": 1827678,
+    "es": "Tenemos muchos amigos.",
+    "he": "יש לנו הרבה חברים.",
+    "he_source": "tatoeba",
+    "en": "We have a lot of friends."
+   },
+   {
+    "id": 1827681,
+    "es": "Tenés muchos problemas.",
+    "he": "יש לך הרבה בעיות.",
+    "he_source": "tatoeba",
+    "en": "You have a lot of problems."
+   },
+   {
+    "id": 575546,
+    "es": "No vale mucho.",
+    "he": "זה לא שווה הרבה.",
+    "he_source": "tatoeba",
+    "en": "It's not worth much."
+   },
+   {
+    "id": 8826465,
+    "es": "Tengo muchas razones.",
+    "he": "יש לי הרבה סיבות.",
+    "he_source": "tatoeba",
+    "en": "I have many reasons."
+   }
+  ]
+ },
+ {
+  "lemma": "venir",
+  "rank": 69,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to come (move closer to some location (most often closer to the speaker), by default the speaker's location)",
+    "to arrive",
+    "to come from, originate",
+    "to come (happen)",
+    "to come (appear)",
+    "to come (to have some characteristic or quality) (with an adjective or prepositional phrase)"
+   ]
+  },
+  "forms": [
+   "venir",
+   "viene",
+   "venga",
+   "vino",
+   "venido",
+   "vine",
+   "vienen",
+   "vienes"
+  ],
+  "sentences": [
+   {
+    "id": 1403630,
+    "es": "¿Te gustaría venir?",
+    "he": "לא היית רוצה לבוא?",
+    "he_source": "tatoeba",
+    "en": "Would you like to come?"
+   },
+   {
+    "id": 1082745,
+    "es": "¿Ellos también vienen?",
+    "he": "הם גם באים?",
+    "he_source": "tatoeba",
+    "en": "Are they coming as well?"
+   },
+   {
+    "id": 342942,
+    "es": "¿Por qué no puedes venir?",
+    "he": "למה אתה לא יכול לבוא?",
+    "he_source": "tatoeba",
+    "en": "Why can't you come?"
+   },
+   {
+    "id": 524225,
+    "es": "No sé si ella vendrá.",
+    "he": "אני לא יודע אם היא תבוא.",
+    "he_source": "tatoeba",
+    "en": "I don't know if she will come."
+   }
+  ]
+ },
+ {
+  "lemma": "sentir",
+  "rank": 70,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": "m",
+  "glosses_en": {
+   "verb": [
+    "to feel",
+    "to regret, feel or be sorry",
+    "to hear",
+    "to feel (an emotion/state of being)"
+   ],
+   "noun": [
+    "feeling; mood",
+    "opinion"
+   ]
+  },
+  "forms": [
+   "siento",
+   "siente",
+   "sientes",
+   "sentir",
+   "sentí",
+   "sentía",
+   "sienta",
+   "sientas"
+  ],
+  "sentences": [
+   {
+    "id": 11917623,
+    "es": "¿Cómo te sientes hoy?",
+    "he": "מה מצב הרוח שלך היום?",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1122650,
+    "es": "\"¿Cómo te sientes?\" \"¡Nada bien!\"",
+    "he": "\"איך אתה מרגיש?\" \"לא משהו.\"",
+    "he_source": "tatoeba",
+    "en": "\"How are you feeling?\" \"Not good at all!\""
+   },
+   {
+    "id": 1256330,
+    "es": "Me siento segura con él.",
+    "he": "אני מרגישה בטוחה איתו.",
+    "he_source": "tatoeba",
+    "en": "I feel secure with him."
+   },
+   {
+    "id": 454076,
+    "es": "Me siento cada día mejor.",
+    "he": "אני מרגיש טוב יותר עם כל יום שעובר.",
+    "he_source": "tatoeba",
+    "en": null
+   }
+  ]
+ },
+ {
+  "lemma": "ella",
+  "rank": 71,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": null,
+  "glosses_en": {
+   "pron": [
+    "she, her (used subjectively and after prepositions)",
+    "it (used subjectively and after prepositions to refer to feminine nouns)"
+   ]
+  },
+  "forms": [
+   "ella"
+  ],
+  "sentences": [
+   {
+    "id": 345126,
+    "es": "Ella es médica.",
+    "he": "היא רופאה.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1203237,
+    "es": "Ella es humana.",
+    "he": "היא בת אדם.",
+    "he_source": "tatoeba",
+    "en": "She is human."
+   },
+   {
+    "id": 613093,
+    "es": "¿Qué está haciendo ella?",
+    "he": "מה היא עושה?",
+    "he_source": "tatoeba",
+    "en": "What's she doing?"
+   },
+   {
+    "id": 947075,
+    "es": "Ella es muy pequeña.",
+    "he": "היא קטנה מאוד.",
+    "he_source": "tatoeba",
+    "en": null
+   }
+  ]
+ },
+ {
+  "lemma": "pensar",
+  "rank": 72,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to think, ponder",
+    "to reflect, think through",
+    "to think of, think that (have an opinion on)",
+    "to intend, to plan, to want"
+   ]
+  },
+  "forms": [
+   "pensé",
+   "pensar",
+   "pensando",
+   "piensa",
+   "pienso",
+   "piensas",
+   "pensaba",
+   "pensado"
+  ],
+  "sentences": [
+   {
+    "id": 679758,
+    "es": "¿Qué estás pensando?",
+    "he": "מה אתה חושב?",
+    "he_source": "tatoeba",
+    "en": "What are you thinking about?"
+   },
+   {
+    "id": 2278513,
+    "es": "¿Usted que piensa?",
+    "he": "מה אתה חושב?",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1902140,
+    "es": "¿Qué piensan realmente?",
+    "he": "מה אתה באמת חושב?",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 338211,
+    "es": "Déjame pensar un momento.",
+    "he": "תן לי רגע לחשוב.",
+    "he_source": "tatoeba",
+    "en": "Let me think for a minute."
+   }
+  ]
+ },
+ {
+  "lemma": "gracias",
+  "rank": 73,
+  "in_deck": false,
+  "pos_guess": "intj",
+  "gender": "f",
+  "glosses_en": {
+   "intj": [
+    "thank you, thanks"
+   ],
+   "noun": [
+    "thanks"
+   ]
+  },
+  "forms": [
+   "gracias"
+  ],
+  "sentences": [
+   {
+    "id": 726497,
+    "es": "Sólo estoy mirando, gracias.",
+    "he": "אני רק מסתכל, תודה.",
+    "he_source": "tatoeba",
+    "en": "I'm just looking, thank you."
+   },
+   {
+    "id": 2828,
+    "es": "Gracias, es todo.",
+    "he": "תודה, זה הכול.",
+    "he_source": "tatoeba-via-en",
+    "en": "Thanks, that's all."
+   },
+   {
+    "id": 2965,
+    "es": "\"Gracias.\" \"De nada.\"",
+    "he": "\"תּוֹדָה\" \"בְּבַקָּשָׁה\"",
+    "he_source": "tatoeba-via-en",
+    "en": "\"Thank you.\" \"You're welcome.\""
+   },
+   {
+    "id": 878507,
+    "es": "Gracias por todo.",
+    "he": "תודה על הכול.",
+    "he_source": "tatoeba-via-en",
+    "en": "Thanks for everything."
+   }
+  ]
+ },
+ {
+  "lemma": "vez",
+  "rank": 74,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "f",
+  "glosses_en": {
+   "noun": [
+    "time, instance",
+    "place (in a queue)",
+    "turn (a chance to use (something) shared in sequence with others)",
+    "place, stead"
+   ]
+  },
+  "forms": [
+   "vez"
+  ],
+  "sentences": [
+   {
+    "id": 524775,
+    "es": "¿Tengo que hacerlo otra vez?",
+    "he": "אני חייב לעשות את זה שוב פעם?",
+    "he_source": "tatoeba",
+    "en": "Do I have to do it over again?"
+   },
+   {
+    "id": 1337571,
+    "es": "Te perdonaré sólo esta vez.",
+    "he": "אני אסלח לך הפעם.",
+    "he_source": "tatoeba",
+    "en": "I'll forgive you just this once."
+   },
+   {
+    "id": 572329,
+    "es": "Siempre hay una próxima vez.",
+    "he": "תמיד יש הפעם הבאה.",
+    "he_source": "tatoeba",
+    "en": "There is always a next time."
+   },
+   {
+    "id": 703594,
+    "es": "Sí, ocurre de vez en cuando.",
+    "he": "כן, זה קורה מפעם לפעם.",
+    "he_source": "tatoeba",
+    "en": "Yes, it happens once in a while."
+   }
+  ]
+ },
+ {
+  "lemma": "cosa",
+  "rank": 75,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "f",
+  "glosses_en": {
+   "noun": [
+    "thing (object, concept)",
+    "thing (living being)"
+   ]
+  },
+  "forms": [
+   "cosas",
+   "cosa"
+  ],
+  "sentences": [
+   {
+    "id": 2850,
+    "es": "¡Hay demasiadas cosas que hacer!",
+    "he": "יש יותר מדי דברים לעשות!",
+    "he_source": "tatoeba",
+    "en": "There are too many things to do!"
+   },
+   {
+    "id": 1870402,
+    "es": "No deje cosas de valor en el auto.",
+    "he": "אל תשאיר דברי ערך במכונית.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1336296,
+    "es": "Deja mis cosas.",
+    "he": "תעזוב את חפציי.",
+    "he_source": "tatoeba-via-en",
+    "en": "Leave my stuff alone."
+   },
+   {
+    "id": 1402287,
+    "es": "Quiero muchas cosas.",
+    "he": "אני רוצה הרבה.",
+    "he_source": "tatoeba-via-en",
+    "en": "I want a lot."
+   }
+  ]
+ },
+ {
+  "lemma": "porque",
+  "rank": 76,
+  "in_deck": false,
+  "pos_guess": "conj",
+  "gender": null,
+  "glosses_en": {
+   "conj": [
+    "because",
+    "So that"
+   ]
+  },
+  "forms": [
+   "porque"
+  ],
+  "sentences": [
+   {
+    "id": 2225353,
+    "es": "No puedo ayudarles porque estoy ocupado.",
+    "he": "אני לא יכול לעזור לכם כי אני עסוק.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1745755,
+    "es": "Odio al mundo porque el mundo me odia.",
+    "he": "אני שונא את העולם כי העולם שונא אותי.",
+    "he_source": "tatoeba",
+    "en": "I hate the world because the world hates me."
+   },
+   {
+    "id": 2156017,
+    "es": "Estoy aquí porque quiero.",
+    "he": "אני פה כי אני רוצה.",
+    "he_source": "tatoeba-via-en",
+    "en": "I'm here because I want to be."
+   },
+   {
+    "id": 1539912,
+    "es": "Porque él me invitó.",
+    "he": "בגלל שהוא הזמין אותי.",
+    "he_source": "tatoeba-via-en",
+    "en": "Because he invited me."
+   }
+  ]
+ },
+ {
+  "lemma": "necesitar",
+  "rank": 77,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to need"
+   ]
+  },
+  "forms": [
+   "necesito",
+   "necesita",
+   "necesitamos",
+   "necesitas",
+   "necesitan",
+   "necesitaba",
+   "necesitar",
+   "necesite"
+  ],
+  "sentences": [
+   {
+    "id": 855153,
+    "es": "¿Necesitas algo más?",
+    "he": "אתה צריך עוד משהו?",
+    "he_source": "tatoeba",
+    "en": "Need anything else?"
+   },
+   {
+    "id": 12890714,
+    "es": "¡Necesito poder hacerlo!",
+    "he": "אני חייב לעשות את זה!",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1682451,
+    "es": "¿Qué libro necesita?",
+    "he": "איזה ספר אתה צריך?",
+    "he_source": "tatoeba",
+    "en": "Which book do you need?"
+   },
+   {
+    "id": 3067,
+    "es": "Necesito tu consejo.",
+    "he": "אני זקוק לעצתכם.",
+    "he_source": "tatoeba",
+    "en": "I need your advice."
+   }
+  ]
+ },
+ {
+  "lemma": "nuestro",
+  "rank": 78,
+  "in_deck": false,
+  "pos_guess": "det",
+  "gender": null,
+  "glosses_en": {
+   "pron": [
+    "ours"
+   ],
+   "det": [
+    "our, ours, to us",
+    "our, ours, to us (as the royal we)"
+   ]
+  },
+  "forms": [
+   "nuestro",
+   "nuestra",
+   "nuestros",
+   "nuestras"
+  ],
+  "sentences": [
+   {
+    "id": 1841107,
+    "es": "Preparamos nuestra comida.",
+    "he": "הכנּו את הארוחה שלנו.",
+    "he_source": "tatoeba",
+    "en": "We prepared our meals."
+   },
+   {
+    "id": 2144177,
+    "es": "Pronto tendrás noticias nuestras.",
+    "he": "אתה תשמע מאיתנו בקרוב מאוד.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 10336491,
+    "es": "Nuestro planeta está enfermo.",
+    "he": "כוכב הלכת שלנו חולה.",
+    "he_source": "tatoeba",
+    "en": "Our planet is sick."
+   },
+   {
+    "id": 7547076,
+    "es": "Éste no es nuestro problema.",
+    "he": "זאת לא הבעיה שלנו.",
+    "he_source": "tatoeba",
+    "en": null
+   }
+  ]
+ },
+ {
+  "lemma": "día",
+  "rank": 79,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "m",
+  "glosses_en": {
+   "noun": [
+    "day (any period of 24 hours)",
+    "day (a period from midnight to the following midnight)",
+    "day (rotational period of a planet)",
+    "day (the part of a day period which one spends at work, school, etc.)",
+    "day, daytime (the part of the day between sunrise and sunset)",
+    "An observance or celebration lasting for a day, such as an annual holiday."
+   ]
+  },
+  "forms": [
+   "día",
+   "días",
+   "dia"
+  ],
+  "sentences": [
+   {
+    "id": 358477,
+    "es": "Hoy es mi día.",
+    "he": "היום זה היום שלי.",
+    "he_source": "tatoeba",
+    "en": "I'm lucky today."
+   },
+   {
+    "id": 523761,
+    "es": "Buenos días, ¿qué desea?",
+    "he": "שלום, מה תרצה?",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 9421222,
+    "es": "Que tenga usted buen día.",
+    "he": "שיהיה לך יום טוב.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1333593,
+    "es": "Te esperamos todo el día.",
+    "he": "חיכינו לך כל היום.",
+    "he_source": "tatoeba",
+    "en": "We have waited for you the whole day."
+   }
+  ]
+ },
+ {
+  "lemma": "pasar",
+  "rank": 80,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to pass, to hand, to slip",
+    "to happen",
+    "to pass, to get past, to go past, to go by, to go over, to get through",
+    "(of time) to pass",
+    "to enter a room",
+    "to go too far, exaggerate"
+   ]
+  },
+  "forms": [
+   "pasó",
+   "pasar",
+   "pasando",
+   "paso",
+   "pase",
+   "pasará",
+   "pasé",
+   "pasan"
+  ],
+  "sentences": [
+   {
+    "id": 1023561,
+    "es": "Eso no pasará.",
+    "he": "זה לא יקרה.",
+    "he_source": "tatoeba",
+    "en": "That won't happen."
+   },
+   {
+    "id": 2926575,
+    "es": "Y esto pasará.",
+    "he": "גם זה יעבור.",
+    "he_source": "tatoeba",
+    "en": "This, too, shall pass."
+   },
+   {
+    "id": 1290551,
+    "es": "Pásame la sal.",
+    "he": "תעביר לי את המלח.",
+    "he_source": "tatoeba",
+    "en": "Pass me the salt."
+   },
+   {
+    "id": 2084428,
+    "es": "¿Qué pasó anoche?",
+    "he": "מה קרה אתמול בלילה?",
+    "he_source": "tatoeba",
+    "en": "What happened last night?"
+   }
+  ]
+ },
+ {
+  "lemma": "usted",
+  "rank": 81,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": null,
+  "glosses_en": {
+   "pron": [
+    "second person formal; you (singular)",
+    "second person informal; you (singular)",
+    "you"
+   ]
+  },
+  "forms": [
+   "usted"
+  ],
+  "sentences": [
+   {
+    "id": 2278513,
+    "es": "¿Usted que piensa?",
+    "he": "מה אתה חושב?",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 2265794,
+    "es": "¿Comprende usted francés?",
+    "he": "אתה מבין צרפתית?",
+    "he_source": "tatoeba",
+    "en": "Do you understand French?"
+   },
+   {
+    "id": 9421222,
+    "es": "Que tenga usted buen día.",
+    "he": "שיהיה לך יום טוב.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1585308,
+    "es": "¿Tiene usted una habitación libre?",
+    "he": "יש לך חדר פנוי?",
+    "he_source": "tatoeba",
+    "en": "Do you have a vacancy?"
+   }
+  ]
+ },
+ {
+  "lemma": "hombre",
+  "rank": 82,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "m",
+  "glosses_en": {
+   "noun": [
+    "man (adult male human)",
+    "man (all humans collectively); mankind, humankind",
+    "man (individual of the species Homo sapiens, the genus Homo, or the subtribe Hominina)",
+    "husband",
+    "top",
+    "ombre (a popular 17th- and 18th-century European card game of Spanish origin)"
+   ],
+   "intj": [
+    "man!",
+    "hey!",
+    "oh, come on!"
+   ]
+  },
+  "forms": [
+   "hombre",
+   "hombres",
+   "hombrecito"
+  ],
+  "sentences": [
+   {
+    "id": 1281233,
+    "es": "Un hombre debe trabajar.",
+    "he": "אדם חייב לעבוד.",
+    "he_source": "tatoeba",
+    "en": "A man must work."
+   },
+   {
+    "id": 13673470,
+    "es": "Todos los hombres son hermanos.",
+    "he": "כל בני האדם אחים הם.",
+    "he_source": "tatoeba",
+    "en": "All men are brothers."
+   },
+   {
+    "id": 6017204,
+    "es": "Los hombres aprenden mientras enseñan.",
+    "he": "גברים לומדים בשעה שהם מלמדים.",
+    "he_source": "tatoeba",
+    "en": "Men learn while they teach."
+   },
+   {
+    "id": 701779,
+    "es": "Es el destino del hombre sufrir.",
+    "he": "גורלו של האדם לסבול.",
+    "he_source": "tatoeba",
+    "en": "It is man's lot to suffer."
+   }
+  ]
+ },
+ {
+  "lemma": "entonces",
+  "rank": 83,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "adv": [
+    "then, next, thereupon, at that time, at that point",
+    "then, therefore, so, thus; in that case"
+   ]
+  },
+  "forms": [
+   "entonces"
+  ],
+  "sentences": [
+   {
+    "id": 459233,
+    "es": "¿Entonces dónde estabas?",
+    "he": "אז איפה היית?",
+    "he_source": "tatoeba",
+    "en": "So where did you live?"
+   },
+   {
+    "id": 1926416,
+    "es": "¿Qué quieres entonces?",
+    "he": "אז מה אתה רוצה?",
+    "he_source": "tatoeba-via-en",
+    "en": "What do you want then?"
+   },
+   {
+    "id": 2209122,
+    "es": "¿Entonces qué hiciste?",
+    "he": "מה עשית אז?",
+    "he_source": "tatoeba-via-en",
+    "en": "What did you do then?"
+   },
+   {
+    "id": 2909262,
+    "es": "¿Entonces qué pasó?",
+    "he": "אז מה קרה?",
+    "he_source": "tatoeba-via-en",
+    "en": "Then what happened?"
+   }
+  ]
+ },
+ {
+  "lemma": "casa",
+  "rank": 84,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "f",
+  "glosses_en": {
+   "noun": [
+    "house"
+   ]
+  },
+  "forms": [
+   "casa",
+   "casas"
+  ],
+  "sentences": [
+   {
+    "id": 566609,
+    "es": "Fui a casa.",
+    "he": "הלכתי הביתה.",
+    "he_source": "tatoeba",
+    "en": "I went home."
+   },
+   {
+    "id": 5127970,
+    "es": "Quiero ir a casa.",
+    "he": "אני רוצה ללכת הביתה.",
+    "he_source": "tatoeba",
+    "en": "I want to go home."
+   },
+   {
+    "id": 442198,
+    "es": "¿Dónde está tu casa?",
+    "he": "היכן נמצא הבית שלך?",
+    "he_source": "tatoeba",
+    "en": "Where is your house?"
+   },
+   {
+    "id": 962828,
+    "es": "Me gusta mi casa.",
+    "he": "אני אוהב את ביתי.",
+    "he_source": "tatoeba",
+    "en": "I like my house."
+   }
+  ]
+ },
+ {
+  "lemma": "hola",
+  "rank": 85,
+  "in_deck": false,
+  "pos_guess": "intj",
+  "gender": null,
+  "glosses_en": {
+   "intj": [
+    "hello, hi, hey"
+   ]
+  },
+  "forms": [
+   "hola"
+  ],
+  "sentences": [
+   {
+    "id": 473456,
+    "es": "Hola, ¿cómo estás?",
+    "he": "שלום, מה שלומך?",
+    "he_source": "tatoeba-via-en",
+    "en": "Hi, how are you?"
+   },
+   {
+    "id": 535237,
+    "es": "¡Hola! ¿Cómo estás?",
+    "he": "היי! מה שלומך?",
+    "he_source": "tatoeba-via-en",
+    "en": "Hi! How are you?"
+   },
+   {
+    "id": 540483,
+    "es": "¡Hola a todos!",
+    "he": "שלום לכולם!",
+    "he_source": "tatoeba-via-en",
+    "en": "Hi, everybody!"
+   },
+   {
+    "id": 751588,
+    "es": "Hola, ¿cómo está?",
+    "he": "היי, מה שלומך?",
+    "he_source": "tatoeba-via-en",
+    "en": "Hello, how are you doing?"
+   }
+  ]
+ },
+ {
+  "lemma": "verdad",
+  "rank": 86,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "f",
+  "glosses_en": {
+   "noun": [
+    "truth",
+    "fact"
+   ],
+   "intj": [
+    "right"
+   ]
+  },
+  "forms": [
+   "verdad",
+   "verdades"
+  ],
+  "sentences": [
+   {
+    "id": 4286539,
+    "es": "Esto es tuyo, ¿verdad?",
+    "he": "זה שלך, נכון?",
+    "he_source": "tatoeba",
+    "en": "This is yours, isn't it?"
+   },
+   {
+    "id": 8798670,
+    "es": "Es muy guapa, ¿verdad?",
+    "he": "היא מאוד יפה, לא?",
+    "he_source": "tatoeba",
+    "en": "She's very pretty, isn't she?"
+   },
+   {
+    "id": 10193472,
+    "es": "Nada de esto es verdad.",
+    "he": "שום דבר מזה אינו נכון.",
+    "he_source": "tatoeba",
+    "en": "None of this is true."
+   },
+   {
+    "id": 345265,
+    "es": "Él siempre dice la verdad.",
+    "he": "הוא תמיד אומר את האמת.",
+    "he_source": "tatoeba",
+    "en": "He always tells the truth."
+   }
+  ]
+ },
+ {
+  "lemma": "alguno",
+  "rank": 87,
+  "in_deck": false,
+  "pos_guess": "det",
+  "gender": null,
+  "glosses_en": {
+   "det": [
+    "some, any",
+    "any (used for emphasis)",
+    "various"
+   ],
+   "pron": [
+    "someone",
+    "some, some people",
+    "one (thing); a few"
+   ]
+  },
+  "forms": [
+   "alguna",
+   "algún",
+   "algunos",
+   "algunas",
+   "alguno"
+  ],
+  "sentences": [
+   {
+    "id": 656282,
+    "es": "¿Dónde puedo hacer algunas compras?",
+    "he": "איפה אני יכול לעשות קניות?",
+    "he_source": "tatoeba",
+    "en": "Where can I do some shopping?"
+   },
+   {
+    "id": 534078,
+    "es": "\"¿Tienes algún hermano?\" \"No, soy hijo único.\"",
+    "he": "\"יש לך אחים?\" \"לא, אני בן יחיד\".",
+    "he_source": "tatoeba",
+    "en": "\"Do you have any siblings?\" \"No, I'm an only child.\""
+   },
+   {
+    "id": 329997,
+    "es": "Algún día mi sueño se hará realidad.",
+    "he": "יום יבוא והחלום שלי יהפוך למציאות.",
+    "he_source": "tatoeba",
+    "en": "Some day my dream will come true."
+   },
+   {
+    "id": 2555,
+    "es": "Algunas veces no puedo evitar mostrar mis sentimientos.",
+    "he": "לפעמים אני לא יכולה שלא להראות את רגשותיי.",
+    "he_source": "tatoeba",
+    "en": "Sometimes I can't help showing emotions."
+   }
+  ]
+ },
+ {
+  "lemma": "tiempo",
+  "rank": 88,
+  "in_deck": false,
+  "pos_guess": "noun",
+  "gender": "m",
+  "glosses_en": {
+   "noun": [
+    "time",
+    "a while, period of time, long time, length of time, indeterminate amount of time",
+    "tense",
+    "weather (the short-term state of the atmosphere at a specific time and place, including the temperature, relative humidity, cloud cover, precipitation, wind, etc)"
+   ]
+  },
+  "forms": [
+   "tiempo",
+   "tiempos"
+  ],
+  "sentences": [
+   {
+    "id": 1984674,
+    "es": "¿Cuándo tienes tiempo?",
+    "he": "מתי יש לך זמן?",
+    "he_source": "tatoeba",
+    "en": "When are you free?"
+   },
+   {
+    "id": 8716080,
+    "es": "No necesito mucho tiempo.",
+    "he": "אני לא צריך הרבה זמן.",
+    "he_source": "tatoeba",
+    "en": "I don't need a lot of time."
+   },
+   {
+    "id": 4940480,
+    "es": "Se acabó tu tiempo.",
+    "he": "עברת את הזמן שלך.",
+    "he_source": "tatoeba",
+    "en": "Your time is up."
+   },
+   {
+    "id": 2081279,
+    "es": "Es tiempo de comenzar.",
+    "he": "הגיע הזמן להתחיל.",
+    "he_source": "tatoeba",
+    "en": "It's time to begin."
+   }
+  ]
+ },
+ {
+  "lemma": "encontrar",
+  "rank": 89,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to meet",
+    "to find, encounter, come across",
+    "to meet, bump into",
+    "to think, consider, find",
+    "to manage (to do something)",
+    "to be located"
+   ]
+  },
+  "forms": [
+   "encontrar",
+   "encontrado",
+   "encontré",
+   "encontramos",
+   "encuentra",
+   "encuentro",
+   "encontró",
+   "encontraron"
+  ],
+  "sentences": [
+   {
+    "id": 989539,
+    "es": "¿Dónde nos encontraremos?",
+    "he": "איפה ניפגש?",
+    "he_source": "tatoeba",
+    "en": "Where will we meet?"
+   },
+   {
+    "id": 4429220,
+    "es": "No, ellos lo encontrarán allí.",
+    "he": "לא, ימצאו את זה שם.",
+    "he_source": "tatoeba",
+    "en": "No, they'll find it there."
+   },
+   {
+    "id": 855416,
+    "es": "Cuando llegué a casa, encontré tu carta esperándome.",
+    "he": "כשהגעתי הביתה, מצאתי את מכתבך ממתין לי.",
+    "he_source": "tatoeba",
+    "en": "When I got home, I found your letter waiting for me."
+   },
+   {
+    "id": 540404,
+    "es": "Tras tres semanas buscando un trabajo, encontró uno bien pagado.",
+    "he": "אחרי שלושה שבועות של חיפוש עבודה, הוא מצא משרה בשכר יפה.",
+    "he_source": "tatoeba",
+    "en": "After spending three weeks looking for a job, he found a well-paid one."
+   }
+  ]
+ },
+ {
+  "lemma": "tan",
+  "rank": 90,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "adv": [
+    "so, as",
+    "very"
+   ],
+   "det": [
+    "such, such a"
+   ]
+  },
+  "forms": [
+   "tan"
+  ],
+  "sentences": [
+   {
+    "id": 1535575,
+    "es": "Estamos tan felices.",
+    "he": "אנחנו כל כך שמחים.",
+    "he_source": "tatoeba",
+    "en": "We are so happy."
+   },
+   {
+    "id": 9701188,
+    "es": "Eres tan fuerte.",
+    "he": "את כל כך חזקה.",
+    "he_source": "tatoeba",
+    "en": "You're so strong."
+   },
+   {
+    "id": 1254271,
+    "es": "¡Estoy tan enamorado!",
+    "he": "אני מאוהב כל כך!",
+    "he_source": "tatoeba",
+    "en": "I'm so in love!"
+   },
+   {
+    "id": 1254273,
+    "es": "¡Estoy tan enamorada!",
+    "he": "אני מאוהבת כל כך!",
+    "he_source": "tatoeba",
+    "en": "I'm so in love!"
+   }
+  ]
+ },
+ {
+  "lemma": "volver",
+  "rank": 91,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to return, to revert, to get back",
+    "to come back, go back",
+    "to do again",
+    "to turn",
+    "to become, to get",
+    "to make, to drive"
+   ]
+  },
+  "forms": [
+   "volver",
+   "vuelve",
+   "vuelto",
+   "vuelva",
+   "volveré",
+   "volvió",
+   "vuelvo",
+   "volverá"
+  ],
+  "sentences": [
+   {
+    "id": 8694821,
+    "es": "No le volveré a ver.",
+    "he": "אני לא אראה אותו שוב.",
+    "he_source": "tatoeba",
+    "en": "I won't see him again."
+   },
+   {
+    "id": 2225382,
+    "es": "No quiero volver a verle nunca.",
+    "he": "אני לא רוצה לראות אותו שוב בחיי.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 1122705,
+    "es": "¿Volver a casa? ¡Prefiero quedarme aquí!",
+    "he": "לחזור הביתה?! אני מעדיף להישאר כאן!",
+    "he_source": "tatoeba",
+    "en": "Return home?! I prefer to stay here!"
+   },
+   {
+    "id": 863001,
+    "es": "Su padre siempre vuelve tarde a casa.",
+    "he": "אביו תמיד חוזר הביתה מאוחר.",
+    "he_source": "tatoeba",
+    "en": "His father always comes home late."
+   }
+  ]
+ },
+ {
+  "lemma": "quién",
+  "rank": 92,
+  "in_deck": false,
+  "pos_guess": "pron",
+  "gender": null,
+  "glosses_en": {
+   "pron": [
+    "who?, whom?; (with “de”) whose?",
+    "if only; I wish"
+   ]
+  },
+  "forms": [
+   "quién"
+  ],
+  "sentences": [
+   {
+    "id": 2934,
+    "es": "¿Con quién hablo?",
+    "he": "עם מי אני מדברת?",
+    "he_source": "tatoeba",
+    "en": "Who am I talking with?"
+   },
+   {
+    "id": 1941710,
+    "es": "¿A quién viste?",
+    "he": "מי ראית?",
+    "he_source": "tatoeba",
+    "en": "Who did you see?"
+   },
+   {
+    "id": 13864847,
+    "es": "¿Quién es Dios?",
+    "he": "מיהו אלוהים?",
+    "he_source": "tatoeba",
+    "en": "Who's God?"
+   },
+   {
+    "id": 1904171,
+    "es": "¿A quién amas?",
+    "he": "את מי אתה אוהב?",
+    "he_source": "tatoeba",
+    "en": "Who do you love?"
+   }
+  ]
+ },
+ {
+  "lemma": "sus",
+  "rank": 93,
+  "in_deck": false,
+  "pos_guess": "det",
+  "gender": null,
+  "glosses_en": {
+   "det": [
+    "your (with plural possessee)"
+   ],
+   "intj": [
+    "c'mon; attaboy"
+   ],
+   "adj": [
+    "sus"
+   ]
+  },
+  "forms": [
+   "sus"
+  ],
+  "sentences": [
+   {
+    "id": 1439071,
+    "es": "Ellos aman a sus hijos.",
+    "he": "הם אוהבים את הילדים שלהם.",
+    "he_source": "tatoeba",
+    "en": "They love their kids."
+   },
+   {
+    "id": 1747869,
+    "es": "Él respondió a sus padres.",
+    "he": "הוא ענה להוריו.",
+    "he_source": "tatoeba",
+    "en": "He replied to his parents."
+   },
+   {
+    "id": 754711,
+    "es": "La madre se preocupó por sus hijos.",
+    "he": "האם דאגה לילדיה.",
+    "he_source": "tatoeba",
+    "en": "The mother worried about her children."
+   },
+   {
+    "id": 754718,
+    "es": "La madre se preocupaba por sus hijos.",
+    "he": "האם דאגה לילדיה.",
+    "he_source": "tatoeba",
+    "en": "The mother worried about her children."
+   }
+  ]
+ },
+ {
+  "lemma": "dos",
+  "rank": 94,
+  "in_deck": false,
+  "pos_guess": "num",
+  "gender": "m",
+  "glosses_en": {
+   "num": [
+    "two"
+   ],
+   "noun": [
+    "dung, excrement"
+   ]
+  },
+  "forms": [
+   "dos"
+  ],
+  "sentences": [
+   {
+    "id": 574235,
+    "es": "Tengo dos hermanos.",
+    "he": "יש לי שני אחים.",
+    "he_source": "tatoeba",
+    "en": "I have two brothers."
+   },
+   {
+    "id": 539433,
+    "es": "Tenemos dos hijas.",
+    "he": "יש לנו שתי בנות.",
+    "he_source": "tatoeba",
+    "en": "We have two daughters."
+   },
+   {
+    "id": 1254469,
+    "es": "Llevo dos horas esperando.",
+    "he": "אני ממתין במשך שעתיים.",
+    "he_source": "tatoeba",
+    "en": "I've been waiting for two hours."
+   },
+   {
+    "id": 1233215,
+    "es": "¿Ustedes dos ya comieron?",
+    "he": "שניכם כבר אכלתם?",
+    "he_source": "tatoeba",
+    "en": "Have both of you already eaten?"
+   }
+  ]
+ },
+ {
+  "lemma": "nunca",
+  "rank": 95,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": null,
+  "glosses_en": {
+   "adv": [
+    "never",
+    "ever"
+   ]
+  },
+  "forms": [
+   "nunca"
+  ],
+  "sentences": [
+   {
+    "id": 535836,
+    "es": "Nunca intentes morir.",
+    "he": "לעולם אל תנסה למות.",
+    "he_source": "tatoeba",
+    "en": "Never try to die."
+   },
+   {
+    "id": 537740,
+    "es": "Nunca digas mentiras.",
+    "he": "אף פעם אל תשקר.",
+    "he_source": "tatoeba",
+    "en": "Never tell lies."
+   },
+   {
+    "id": 1185442,
+    "es": "No mientas nunca más.",
+    "he": "אף פעם אל תשקר שוב.",
+    "he_source": "tatoeba",
+    "en": null
+   },
+   {
+    "id": 13293851,
+    "es": "Nunca dejes de aprender.",
+    "he": "לעולם אל תפסיק ללמוד.",
+    "he_source": "tatoeba",
+    "en": "Never stop learning."
+   }
+  ]
+ },
+ {
+  "lemma": "mejor",
+  "rank": 96,
+  "in_deck": false,
+  "pos_guess": "adj",
+  "gender": null,
+  "glosses_en": {
+   "adj": [
+    "better",
+    "better off",
+    "improved",
+    "best",
+    "top, highest, finest (e.g. highest quality, highest bidder, top of one's class, in top form, finest food and wine, finest hotel, etc.)"
+   ],
+   "adv": [
+    "better"
+   ]
+  },
+  "forms": [
+   "mejor",
+   "mejores"
+  ],
+  "sentences": [
+   {
+    "id": 437042,
+    "es": "Quiero conocerte mejor.",
+    "he": "אני רוצה להכיר אותך טוב יותר.",
+    "he_source": "tatoeba",
+    "en": "I want to get to know you better."
+   },
+   {
+    "id": 8956169,
+    "es": "Tengo las mejores palabras.",
+    "he": "יש לי את המילים הטובות ביותר.",
+    "he_source": "tatoeba",
+    "en": "I have the best words."
+   },
+   {
+    "id": 535215,
+    "es": "Sería mejor si vinieras conmigo.",
+    "he": "היה עדיף אם היית בא איתי.",
+    "he_source": "tatoeba",
+    "en": "It'd be better if you would come with me."
+   },
+   {
+    "id": 454076,
+    "es": "Me siento cada día mejor.",
+    "he": "אני מרגיש טוב יותר עם כל יום שעובר.",
+    "he_source": "tatoeba",
+    "en": null
+   }
+  ]
+ },
+ {
+  "lemma": "llevar",
+  "rank": 97,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to take somewhere",
+    "to take away or take with oneself",
+    "to carry, bear, hold",
+    "to get along (well, badly, etc.)",
+    "to wear",
+    "to have, include (have as a component, part, accessory or ingredient)"
+   ]
+  },
+  "forms": [
+   "lleva",
+   "llevar",
+   "llevo",
+   "llevó",
+   "llevas",
+   "llevaré",
+   "llevaba",
+   "lleve"
+  ],
+  "sentences": [
+   {
+    "id": 1254469,
+    "es": "Llevo dos horas esperando.",
+    "he": "אני ממתין במשך שעתיים.",
+    "he_source": "tatoeba",
+    "en": "I've been waiting for two hours."
+   },
+   {
+    "id": 1252212,
+    "es": "Él lleva muerto cinco años.",
+    "he": "הוא מת כבר חמש שנים.",
+    "he_source": "tatoeba",
+    "en": "He has been dead for five years."
+   },
+   {
+    "id": 574396,
+    "es": "¿Adónde lleva este camino difícil?",
+    "he": "לאן מגיעה הדרך הקשה הזאת?",
+    "he_source": "tatoeba",
+    "en": "To where leads this difficult path?"
+   },
+   {
+    "id": 2140257,
+    "es": "Llevo seis años estudiando inglés.",
+    "he": "אני לומד אנגלית מזה שש שנים.",
+    "he_source": "tatoeba",
+    "en": "I have been studying English for six years now."
+   }
+  ]
+ },
+ {
+  "lemma": "parecer",
+  "rank": 98,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": "m",
+  "glosses_en": {
+   "verb": [
+    "to seem, to see fit",
+    "to look like, to seem like",
+    "to believe",
+    "to think",
+    "to strike (seem, appear, make an impression)",
+    "to be like, to take after, to resemble"
+   ],
+   "noun": [
+    "appearance (used generally when a person is pretty)",
+    "opinion"
+   ]
+  },
+  "forms": [
+   "parece",
+   "parecía",
+   "parecer",
+   "pareces",
+   "parecen",
+   "pareció",
+   "parecido",
+   "parezca"
+  ],
+  "sentences": [
+   {
+    "id": 2140055,
+    "es": "Parece muy joven.",
+    "he": "היא נראית צעירה מאוד.",
+    "he_source": "tatoeba",
+    "en": "She looks very young."
+   },
+   {
+    "id": 3222363,
+    "es": "Nadie quiere parecer idiota.",
+    "he": "אף אחד לא רוצה להראות טיפש.",
+    "he_source": "tatoeba",
+    "en": "No one wants to look like a fool."
+   },
+   {
+    "id": 356089,
+    "es": "Ella parece una profesora.",
+    "he": "היא נראית כמורה.",
+    "he_source": "tatoeba",
+    "en": "She looks like a teacher."
+   },
+   {
+    "id": 855228,
+    "es": "Parece un poco cansada.",
+    "he": "הוא נראה עייף משהו.",
+    "he_source": "tatoeba",
+    "en": null
+   }
+  ]
+ },
+ {
+  "lemma": "dónde",
+  "rank": 99,
+  "in_deck": false,
+  "pos_guess": "adv",
+  "gender": "m",
+  "glosses_en": {
+   "adv": [
+    "where?; in what place?",
+    "from where? whence?"
+   ],
+   "noun": [
+    "where"
+   ]
+  },
+  "forms": [
+   "dónde"
+  ],
+  "sentences": [
+   {
+    "id": 358675,
+    "es": "¿A dónde vamos?",
+    "he": "לאן אנחנו הולכים?",
+    "he_source": "tatoeba",
+    "en": "Where are we going?"
+   },
+   {
+    "id": 459233,
+    "es": "¿Entonces dónde estabas?",
+    "he": "אז איפה היית?",
+    "he_source": "tatoeba",
+    "en": "So where did you live?"
+   },
+   {
+    "id": 765244,
+    "es": "¿A dónde vas?",
+    "he": "לאן אתה הולך?",
+    "he_source": "tatoeba",
+    "en": "Where are you going to?"
+   },
+   {
+    "id": 989539,
+    "es": "¿Dónde nos encontraremos?",
+    "he": "איפה ניפגש?",
+    "he_source": "tatoeba",
+    "en": "Where will we meet?"
+   }
+  ]
+ },
+ {
+  "lemma": "llamar",
+  "rank": 100,
+  "in_deck": false,
+  "pos_guess": "verb",
+  "gender": null,
+  "glosses_en": {
+   "verb": [
+    "to summon, to call",
+    "to call (on the telephone)",
+    "to knock (on a door)",
+    "to ring (a doorbell)",
+    "to refer to, to call",
+    "to appeal; to attract"
+   ]
+  },
+  "forms": [
+   "llamar",
+   "llamado",
+   "llamo",
+   "llamó",
+   "llamas",
+   "llaman",
+   "llamaré",
+   "llame"
+  ],
+  "sentences": [
+   {
+    "id": 690172,
+    "es": "Llámame cuando quieras.",
+    "he": "תתקשר אליי כשתרצה.",
+    "he_source": "tatoeba",
+    "en": "Call me whenever you want."
+   },
+   {
+    "id": 690059,
+    "es": "No quería llamar la atención.",
+    "he": "לא רציתי למשוך תשומת לב.",
+    "he_source": "tatoeba",
+    "en": "I did not want to attract attention."
+   },
+   {
+    "id": 1745970,
+    "es": "Tengo que llamar a mi padre.",
+    "he": "אני צריך להתקשר לאבא שלי.",
+    "he_source": "tatoeba",
+    "en": "I have to call my father."
+   },
+   {
+    "id": 8693673,
+    "es": "¿Por qué no llamaste a nadie?",
+    "he": "למה לא קראת לאף אחד?",
+    "he_source": "tatoeba",
+    "en": "Why didn't you call anyone?"
+   }
+  ]
+ }
+]

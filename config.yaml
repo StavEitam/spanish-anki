@@ -1,0 +1,26 @@
+# Personal settings. Edit freely (or ask Claude to) and push: the Action rebuilds.
+
+# Lemma rank (1 = most frequent) where the deck starts. Words below it are
+# assumed known. Set by the placement check; see README "Finding your level".
+start_rank: 1
+
+# How many lemmas (counted from start_rank, skipping known_words.txt) the deck covers.
+deck_size: 50
+
+# How many words one "fill pending" session adds. The worklist also shows this
+# many words beyond deck_size so the next batch can be prepared in advance.
+batch_size: 50
+
+# Cards
+reverse_cards: true          # also make Hebrew -> Spanish cards
+max_clozes_per_word: 2
+sentence_min_words: 3
+sentence_max_words: 10
+
+# Processing
+frequency_top_n: 20000       # surface forms from the frequency list to lemmatize
+
+sources:
+  frequency: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/es/es_50k.txt
+  tatoeba_base: https://downloads.tatoeba.org/exports/per_language
+  wiktionary: https://kaikki.org/dictionary/Spanish/kaikki.org-dictionary-Spanish.jsonl

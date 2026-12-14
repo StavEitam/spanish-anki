@@ -1,0 +1,43 @@
+"""Export the same content for the web app (web/data/*.json).
+
+deck.json       one record per word that has a cache entry (all of them, not just
+                config.deck_size: each web user starts at their own level)
+placement.json  ranked lemma list + Spanish-looking pseudo-words for the
+                adaptive Yes/No placement test
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+# Yes/No vocabulary test (Meara-style): pseudo-words catch over-claiming.
+# Any that turn out to be real words in the frequency list are dropped at build time.
+PSEUDO = ["bralento", "cospiar", "tenduro", "flamido", "presquia", "garbento", "molcer",
+          "estrudar", "pindoza", "trelusa", "carfino", "vestojo", "plimar", "sordeña",
+          "boncero", "dragulo", "fesquina", "lumbreto", "marzonar", "nebrisco", "olvitar",
+          "pocheda", "quimbar", "rastuja", "sefrino", "tolpecer", "urdeza", "vencharo",
+          "zampudo", "chirleta", "embosar", "gualdeño", "jorpiso", "lepantor", "mustoca"]
+
+_CLOZE = re.compile(r"\{\{c1::(.+?)(?:::(.+?))?\}\}")
+
+
+def _cloze_parts(text: str) -> tuple[str, str]:
+    answers = [m.group(1) for m in _CLOZE.finditer(text)]
+    return _CLOZE.sub("＿＿＿", text), answers[0] if answers else ""
+
+
+def export(out_dir: Path, words: list[dict], lemmas, known_real: set[str], deck_hash: str) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for w in words:
+        for c in w.get("clozes", []):
+            c["text"], c["answer"] = _cloze_parts(c.pop("raw"))
+    deck = {"version": deck_hash, "coverage": [w["rank"] for w in words], "words": words}
+    (out_dir / "deck.json").write_text(json.dumps(deck, ensure_ascii=False, separators=(",", ":")),
+                                       encoding="utf-8")
+    placement = {
+        "lemmas": [l.lemma for l in lemmas[:6000]],
+        "pseudo": [p for p in PSEUDO if p not in known_real],
+    }
+    (out_dir / "placement.json").write_text(json.dumps(placement, ensure_ascii=False,
+                                                       separators=(",", ":")), encoding="utf-8")

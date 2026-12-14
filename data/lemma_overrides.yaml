@@ -1,0 +1,33 @@
+# Manual lemmatization fixes: surface form -> lemma. `null` drops the form.
+# Forms listed here skip every automatic check (name filter included).
+tu: tu
+tus: tu
+eso: eso
+ése: ese
+ésa: ese
+ésos: ese
+ésas: ese
+había: haber
+habías: haber
+habían: haber
+dios: dios
+navidad: navidad
+er: null
+muy: muy
+nos: nos
+ti: ti
+des: null
+della: null
+na: null
+mu: null
+k: null
+q: null
+una: un
+unas: un
+unos: un
+los: el
+las: la
+he: haber
+bon: null
+ellos: ellos
+ellas: ellos
