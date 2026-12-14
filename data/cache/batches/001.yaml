@@ -8,6 +8,9 @@
 # honest option exists we keep fewer than 3 rather than ship forced ones.
 
 de:
+  en: "of, from"
+  candidates_en:
+    - [3, "de- like in depart / derive: moving away FROM something"]
   pos: prep
   he: "של, מ־"
   he_note: "שייכות (la casa de Ana) ומקור (soy de Israel)"
@@ -19,6 +22,7 @@ de:
     - [1, "יָדֶיהָ – הידיים שלה", "הצליל נבלע באמצע המילה"]
 
 que:
+  en: "that, which; than"
   pos: conj
   he: "ש־, כי"
   he_note: "בלי ניקוד. ¿qué? עם ניקוד = מה? · tener que = חייב ל־"
@@ -30,6 +34,7 @@ que:
     - [1, "קֶה! – קול יריקה", "אין קשר למשמעות"]
 
 ser:
+  en: "to be (permanent)"
   example_id: 1306030
   avoid_sentences: [10002121]
   pos: verb
@@ -43,6 +48,8 @@ ser:
     - [1, "סֵרוּם", "רק צליל"]
 
 "no":
+  candidates_en:
+    - [4, "no = no, same word, same meaning"]
   pos: adv
   he: "לא"
   candidates:
@@ -53,6 +60,7 @@ ser:
     - [1, "נֹחַ אמר לא", "שרירותי"]
 
 la:
+  en: "the (feminine); her, it"
   example_id: 1290551
   pos: det
   he: "ה־ (נקבה); אותה"
@@ -65,6 +73,7 @@ la:
     - [1, "לָאָה", "אין קשר"]
 
 el:
+  en: "the (masculine)"
   example_id: 2780878
   pos: det
   he: "ה־ (זכר)"
@@ -77,6 +86,8 @@ el:
     - [1, "אֵילַת", "שרירותי"]
 
 un:
+  candidates_en:
+    - [3, "un ≈ one: un libro = one (a) book"]
   pos: det
   he: "אחד, איזשהו (ללא יידוע)"
   he_note: "un libro = ספר (אחד) · נקבה una"
@@ -88,6 +99,7 @@ un:
     - [1, "עַנְוָה", "לא קשור"]
 
 a:
+  en: "to, at"
   pos: prep
   he: "ל־, אל; ב־ (שעה)"
   he_note: "voy a casa = הולך הביתה · a las dos = בשתיים · a + el = al"
@@ -99,6 +111,9 @@ a:
     - [1, "אַיִן", "הפוך במשמעות"]
 
 estar:
+  en: "to be (state, location)"
+  candidates_en:
+    - [3, "estar ≈ star: a star is always somewhere right now, estar = where/how you are"]
   pos: verb
   he: "להיות (מצב, מיקום)"
   he_note: "estoy cansado = אני עייף (עכשיו) · está aquí = הוא כאן · זהות קבועה = ser"
@@ -110,6 +125,7 @@ estar:
     - [1, "אֶסְתֵּטִי", "לא קשור"]
 
 y:
+  en: "and"
   pos: conj
   he: "ו־"
   he_note: "pan y agua = לחם ומים · לפני i/hi הופך ל-e"
@@ -121,6 +137,9 @@ y:
     - [1, "יַיִן", "אין קשר"]
 
 en:
+  en: "in, on, at"
+  candidates_en:
+    - [4, "en ≈ in: en casa = in the house"]
   pos: prep
   he: "ב־ (בתוך, על)"
   he_note: "en casa = בבית · en la mesa = על השולחן · en español = בספרדית"
@@ -132,6 +151,7 @@ en:
     - [1, "אַנְטֶנָּה", "לא קשור"]
 
 lo:
+  en: "it, him; the (neuter)"
   pos: pron
   he: "אותו, את זה; הַ־ (סתמי)"
   he_note: "lo sé = אני יודע (את זה) · lo bueno = הדבר הטוב"
@@ -143,6 +163,9 @@ lo:
     - [1, "לוֹבִּי", "לא קשור"]
 
 haber:
+  en: "to have (auxiliary); hay = there is"
+  candidates_en:
+    - [5, "haber ≈ have: he comido = I have eaten"]
   pos: verb
   he: "פועל עזר לעבר (עשיתי); hay = יש"
   he_note: "he comido = אכלתי · hay = יש (קיים) · 'יש לי' = tengo"
@@ -154,6 +177,7 @@ haber:
     - [1, "אַבְּרָה קָדַבְּרָה", "שרירותי"]
 
 tener:
+  en: "to have"
   pos: verb
   he: "שיש לו; להחזיק"
   he_note: "tengo = יש לי · tener que = חייב ל־ · tengo hambre = אני רעב"
@@ -165,6 +189,9 @@ tener:
     - [1, "טֶנִיס", "לא קשור"]
 
 por:
+  en: "because of, by, through, per"
+  candidates_en:
+    - [4, "por ≈ per: por día = per day; also 'because of'"]
   pos: prep
   he: "בגלל, דרך, על־ידי, תמורת"
   he_note: "por qué = למה · por favor = בבקשה · gracias por = תודה על · מטרה = para"
@@ -176,6 +203,7 @@ por:
     - [1, "פּוֹרְשֶׁה", "לא קשור"]
 
 ir:
+  en: "to go"
   pos: verb
   he: "ללכת, לנסוע"
   he_note: "voy = אני הולך · vamos = בואו נלך · voy a + פועל = אני הולך ל־ (עתיד)"
@@ -187,6 +215,7 @@ ir:
     - [1, "עִירִית", "שרירותי"]
 
 qué:
+  en: "what? which?"
   pos: pron
   he: "מה? איזה?"
   he_note: "עם ניקוד בשאלה · ¿por qué? = למה?"
@@ -198,6 +227,7 @@ qué:
     - [1, "קֶרַח", "לא קשור"]
 
 hacer:
+  en: "to do, to make"
   pos: verb
   he: "לעשות"
   he_note: "hago = אני עושה · hecho = עשוי · hace frío = קר"
@@ -209,6 +239,9 @@ hacer:
     - [1, "אוֹסְקָר", "לא קשור"]
 
 me:
+  en: "me, to me"
+  candidates_en:
+    - [4, "me = me, same sound"]
   pos: pron
   he: "אותי, לי"
   he_note: "me ves = אתה רואה אותי · me gusta = מוצא חן בעיניי"
@@ -220,6 +253,8 @@ me:
     - [1, "מְעָט", "שרירותי"]
 
 poder:
+  candidates_en:
+    - [3, "poder ≈ power: having power means you CAN"]
   pos: verb
   he: "יכול; כוח (el poder)"
   he_note: "puedo = אני יכול · ¿puedo? = אפשר? · el poder = הכוח, השלטון"
@@ -231,6 +266,7 @@ poder:
     - [1, "פּוֹדְקַאסְט", "לא קשור"]
 
 se:
+  en: "oneself, himself, herself; (impersonal 'one')"
   pos: pron
   he: "את עצמו; (סביל/סתמי)"
   he_note: "se lava = רוחץ את עצמו · se habla español = מדברים כאן ספרדית"
@@ -242,6 +278,9 @@ se:
     - [1, "סֶלַע", "לא קשור"]
 
 te:
+  en: "you, to you"
+  candidates_en:
+    - [3, "te ≈ tea: a cup of tea for YOU"]
   pos: pron
   he: "אותך, לך"
   he_note: "te quiero = אני אוהב אותך · ¿te gusta? = מוצא חן בעיניך?"
@@ -253,6 +292,8 @@ te:
     - [1, "טֵפֶל", "לא קשור"]
 
 con:
+  candidates_en:
+    - [5, "chili con carne = chili WITH meat"]
   pos: prep
   he: "עם"
   he_note: "café con leche = קפה עם חלב · conmigo = איתי"
@@ -264,6 +305,9 @@ con:
     - [1, "קוֹנְצֶרְט", "מאולץ"]
 
 decir:
+  en: "to say, to tell"
+  candidates_en:
+    - [3, "decir ≈ diction / dictate: the way you SAY things"]
   pos: verb
   he: "לומר, להגיד"
   he_note: "digo = אני אומר · dime = תגיד לי · dicho = נאמר"
@@ -275,6 +319,7 @@ decir:
     - [1, "דְּצֶמְבֶּר", "רק צליל"]
 
 para:
+  en: "for, in order to"
   pos: prep
   he: "בשביל, כדי, ל־"
   he_note: "para ti = בשבילך · para comer = כדי לאכול · מטרה = para, סיבה = por"
@@ -286,6 +331,9 @@ para:
     - [1, "פַּרְמֶזָן", "לא קשור"]
 
 mi:
+  en: "my"
+  candidates_en:
+    - [4, "mi ≈ my: mi casa = my house"]
   pos: det
   he: "שלי"
   he_note: "mi casa = הבית שלי · בלי ניקוד! mí עם ניקוד = אותי/לי (para mí)"
@@ -297,6 +345,9 @@ mi:
     - [1, "מִיקְסֶר", "לא קשור"]
 
 saber:
+  en: "to know"
+  candidates_en:
+    - [5, "saber ≈ savvy: a savvy person KNOWS"]
   pos: verb
   he: "לדעת"
   he_note: "sé = אני יודע · no sé = לא יודע · ¿sabes? = אתה יודע? · להכיר אדם = conocer"
@@ -308,6 +359,7 @@ saber:
     - [1, "סַבּוֹן", "לא קשור"]
 
 querer:
+  en: "to want; to love"
   pos: verb
   he: "לרצות; לאהוב"
   he_note: "quiero = אני רוצה · te quiero = אני אוהב אותך"
@@ -319,6 +371,9 @@ querer:
     - [1, "כָּרִיךְ", "לא קשור"]
 
 todo:
+  en: "all, everything"
+  candidates_en:
+    - [3, "todo ≈ total: everything, all of it"]
   pos: det
   he: "הכול, כל"
   he_note: "todo el día = כל היום · todos = כולם"
@@ -330,6 +385,7 @@ todo:
     - [1, "תּוּת", "לא קשור"]
 
 pero:
+  en: "but"
   pos: conj
   he: "אבל"
   he_note: "quiero, pero no puedo = רוצה, אבל לא יכול"
@@ -341,6 +397,8 @@ pero:
     - [1, "פֶּרוֹן", "שם, לא מילה"]
 
 sí:
+  candidates_en:
+    - [3, "sí ≈ see? — 'See? YES, I told you!'"]
   pos: adv
   he: "כן"
   he_note: "עם ניקוד = כן · si בלי ניקוד = אם"
@@ -352,6 +410,7 @@ sí:
     - [1, "ציון C", "לא קשור"]
 
 si:
+  en: "if, whether"
   pos: conj
   he: "אם"
   he_note: "בלי ניקוד = אם (si quieres = אם אתה רוצה) · sí עם ניקוד = כן"
@@ -374,6 +433,9 @@ este:
     - [1, "אֶשְׁתָּקַד", "רחוק"]
 
 ver:
+  en: "to see"
+  candidates_en:
+    - [3, "ver ≈ view / vision: to SEE"]
   avoid_sentences: [6686427, 6686426]
   pos: verb
   he: "לראות"
@@ -386,6 +448,8 @@ ver:
     - [1, "וֶרְסְיָה", "לא קשור"]
 
 bien:
+  candidates_en:
+    - [3, "bien ≈ benefit / benign: something GOOD"]
   pos: adv
   he: "טוב, היטב"
   he_note: "estoy bien = אני בסדר · muy bien = טוב מאוד · bueno = טוב (תואר)"
@@ -397,6 +461,7 @@ bien:
     - [1, "בַּיִת", "לא קשור"]
 
 eso:
+  en: "that (thing)"
   pos: pron
   he: "זה, ההוא (דבר)"
   he_note: "¿qué es eso? = מה זה (שם)? · por eso = לכן"
@@ -408,6 +473,7 @@ eso:
     - [1, "אֵסֶר", "רק צליל"]
 
 su:
+  en: "his, her, their, your (formal)"
   pos: det
   he: "שלו, שלה, שלהם, שלך (מנומס)"
   he_note: "su casa = הבית שלו / שלה / שלכם – לפי ההקשר"
@@ -419,6 +485,9 @@ su:
     - [1, "סוּכָּר", "לא קשור"]
 
 yo:
+  en: "I"
+  candidates_en:
+    - [3, "Yo! It's ME, I'm here"]
   avoid_sentences: [10002121]
   pos: pron
   he: "אני"
@@ -431,6 +500,7 @@ yo:
     - [1, "יוֹרֶה", "לא קשור"]
 
 tu:
+  en: "your"
   pos: det
   he: "שלך"
   he_note: "tu casa = הבית שלך · בלי ניקוד! tú עם ניקוד = אתה"
@@ -442,6 +512,8 @@ tu:
     - [1, "טוּבָּה", "לא קשור"]
 
 aquí:
+  candidates_en:
+    - [2, "aquí ≈ a key: 'here's the key'", "only sound, no real image"]
   pos: adv
   he: "כאן, פה"
   he_note: "ven aquí = בוא הנה · ahí = שם (קרוב) · allí = שם (רחוק)"
@@ -453,6 +525,7 @@ aquí:
     - [1, "עַכּוֹ", "שרירותי"]
 
 del:
+  en: "of the, from the"
   pos: contraction
   he: "של ה־, מה־"
   he_note: "de + el = del · la casa del amigo = הבית של החבר"
@@ -464,6 +537,7 @@ del:
     - [1, "דְּלִי", "לא קשור"]
 
 como:
+  en: "like, as"
   avoid_sentences: [3069108]
   pos: conj
   he: "כמו, כ־"
@@ -476,6 +550,7 @@ como:
     - [1, "קוֹמוֹדוֹ", "לא קשור"]
 
 al:
+  en: "to the"
   pos: contraction
   he: "אל ה־, ל־"
   he_note: "a + el = al · voy al cine = אני הולך לקולנוע"
@@ -498,6 +573,9 @@ ese:
     - [1, "אֶסֶה", "לא מילה"]
 
 más:
+  en: "more"
+  candidates_en:
+    - [3, "más ≈ max: more and more, up to the max"]
   pos: adv
   he: "יותר, עוד"
   he_note: "más o menos = פחות או יותר · ¿algo más? = עוד משהו?"
@@ -509,6 +587,9 @@ más:
     - [1, "מַסֵּכָה", "לא קשור"]
 
 solo:
+  en: "alone; only"
+  candidates_en:
+    - [5, "solo = solo: alone, by yourself"]
   pos: adj
   he: "לבד; רק (גם sólo)"
   he_note: "estoy solo = אני לבד · solo quiero = אני רק רוצה"
@@ -520,6 +601,7 @@ solo:
     - [1, "סוֹלָרִי", "לא קשור"]
 
 le:
+  en: "to him, to her, to you (formal)"
   pos: pron
   he: "לו, לה"
   he_note: "le doy = אני נותן לו/לה · לפני lo/la הופך ל-se"
@@ -531,6 +613,9 @@ le:
     - [1, "לַיְלָה", "לא קשור"]
 
 bueno:
+  en: "good"
+  candidates_en:
+    - [3, "bueno ≈ bonus: a bonus is GOOD"]
   pos: adj
   he: "טוב"
   he_note: "buen día = יום טוב · bueno... = טוב... (מילת פתיחה) · bien = היטב (תואר הפועל)"
@@ -542,6 +627,9 @@ bueno:
     - [1, "בֻּבָּה", "לא קשור"]
 
 creer:
+  en: "to believe, to think"
+  candidates_en:
+    - [4, "creer ≈ creed / credible: what you BELIEVE"]
   pos: verb
   he: "להאמין; לחשוב (שנראה לי)"
   he_note: "creo que sí = נראה לי שכן · no te creo = אני לא מאמין לך"
@@ -553,6 +641,7 @@ creer:
     - [1, "קְרֵאִי", "רק צליל"]
 
 esto:
+  en: "this (thing)"
   pos: pron
   he: "זה (דבר קרוב)"
   he_note: "¿qué es esto? = מה זה? · este + שם עצם / esto לבד"

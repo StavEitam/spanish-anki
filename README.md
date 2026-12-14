@@ -107,6 +107,7 @@ stored on the device. Use *Settings → Backup* to export it.
 | `deck_size` | How many lemmas the Anki deck covers |
 | `batch_size` | Words per content session; the worklist looks this far ahead |
 | `reverse_cards`, `max_clozes_per_word`, `sentence_min/max_words` | Card shape |
+| `show_english` | English gloss (from Wiktionary) and English sound-mnemonics on the answer side. The web app has the same switch in Settings |
 
 The web app always gets every word that has content, because each user starts at their
 own level.

@@ -62,3 +62,6 @@ p { line-height: 1.55; }
 .center { text-align: center; }
 /* mixed Hebrew/Spanish lines: let each line pick its own direction */
 .note, .mnemonics li, .tr { unicode-bidi: plaintext; }
+.en-gloss { direction: ltr; font-size: 17px; font-style: italic; color: var(--muted); }
+.mnemonics.en { direction: ltr; text-align: left; }
+.flag { font-size: 11px; font-weight: 700; color: var(--accent); }

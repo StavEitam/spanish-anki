@@ -54,6 +54,31 @@ def _translation(s: Sentence, entry) -> tuple[str, str]:
     return (s.en[0] if s.en else ""), "en"
 
 
+_PAREN = re.compile(r"\s*\([^)]*\)")
+
+
+def english_gloss(lex: Lexicon, lemma: str, pos: str, override: str = "") -> str:
+    """Short English meaning from Wiktionary (first glosses of the card's POS)."""
+    if override:
+        return override
+    info = lex.get(lemma)
+    if not info or not info.glosses:
+        return ""
+    gl = info.glosses.get(pos) or next(iter(info.glosses.values()))
+    parts, seen = [], set()
+    for g in gl:
+        for piece in re.split(r"[;,]", _PAREN.sub("", g)):
+            piece = piece.strip(" ,:.")
+            # keep short dictionary-style meanings, skip usage explanations
+            if not piece or len(piece) > 28 or piece[0].isupper() or piece.lower() in seen:
+                continue
+            seen.add(piece.lower())
+            parts.append(piece)
+            if len(parts) == 3:
+                return "; ".join(parts)
+    return "; ".join(parts)
+
+
 def _bold(text: str, forms: set[str]) -> str:
     return re.sub(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+",
                   lambda m: f"<b>{m.group(0)}</b>" if m.group(0).lower() in forms else m.group(0),
@@ -135,7 +160,9 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
             ex_html, ex_tr = _bold(s.text, forms), _tr_html(tr, trsrc)
             src.append(f"Tatoeba #{s.id}" + (" · תרגום: Claude" if trsrc == "he-claude" else ""))
         mn = (e.mnemonics + ["", "", ""])[:3]
+        en = english_gloss(lex, l.lemma, e.pos, e.en)
         web = {"lemma": l.lemma, "rank": l.rank, "pos": e.pos, "he": e.he, "note": e.he_note,
+               "en": en, "mnemonics_en": e.mnemonics_en,
                "mnemonics": e.mnemonics, "example": None, "clozes": []}
         if ch["example"]:
             s_ = idx.sentences[ch["example"]]
@@ -148,10 +175,12 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
                 "vocab", guid_vocab(l.lemma),
                 [l.lemma, POS_HE.get(e.pos, e.pos), html.escape(e.he), html.escape(e.he_note),
                  ex_html, ex_tr, *[html.escape(m) for m in mn],
-                 "", str(l.rank), " · ".join(src)],  # Audio empty -> Anki TTS fallback
+                 "", str(l.rank), " · ".join(src),  # Audio empty -> Anki TTS fallback
+                 html.escape(en) if cfg.show_english else "",
+                 " · ".join(html.escape(m) for m in e.mnemonics_en) if cfg.show_english else ""],
                 tags, due=l.rank * 10))
 
-        hint = re.split(r"[,;]", e.he)[0].strip()
+        hint = _PAREN.sub("", re.split(r"[,;]", e.he)[0]).strip()
         for k, sid in enumerate(ch["clozes"]):
             s = idx.sentences[sid]
             text = cloze_text(html.escape(s.text), forms, hint)
@@ -175,7 +204,7 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
     sticky_path.write_text(json.dumps(sticky, indent=0, sort_keys=True, ensure_ascii=False) + "\n")
 
     deck_hash = hashlib.sha256(json.dumps(
-        [TEMPLATE_VERSION_TS, cfg.reverse_cards, sorted((n.guid, n.content_hash()) for n in notes)]
+        [TEMPLATE_VERSION_TS, cfg.reverse_cards, cfg.show_english, sorted((n.guid, n.content_hash()) for n in notes)]
     ).encode()).hexdigest()[:16]
     (P.dist / "deck_hash.txt").write_text(deck_hash + "\n")
 

@@ -75,6 +75,12 @@
    "score": 1,
    "text": "עַכּוֹ",
    "rejected": "שרירותי"
+  },
+  {
+   "score": 2,
+   "text": "aquí ≈ a key: 'here's the key'",
+   "rejected": "only sound, no real image",
+   "lang": "en"
   }
  ],
  "bien": [
@@ -100,6 +106,11 @@
    "score": 1,
    "text": "בַּיִת",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "bien ≈ benefit / benign: something GOOD",
+   "lang": "en"
   }
  ],
  "bueno": [
@@ -125,6 +136,11 @@
    "score": 1,
    "text": "בֻּבָּה",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "bueno ≈ bonus: a bonus is GOOD",
+   "lang": "en"
   }
  ],
  "como": [
@@ -177,6 +193,11 @@
    "score": 1,
    "text": "קוֹנְצֶרְט",
    "rejected": "מאולץ"
+  },
+  {
+   "score": 5,
+   "text": "chili con carne = chili WITH meat",
+   "lang": "en"
   }
  ],
  "creer": [
@@ -203,6 +224,11 @@
    "score": 1,
    "text": "קְרֵאִי",
    "rejected": "רק צליל"
+  },
+  {
+   "score": 4,
+   "text": "creer ≈ creed / credible: what you BELIEVE",
+   "lang": "en"
   }
  ],
  "de": [
@@ -227,6 +253,11 @@
    "score": 1,
    "text": "יָדֶיהָ – הידיים שלה",
    "rejected": "הצליל נבלע באמצע המילה"
+  },
+  {
+   "score": 3,
+   "text": "de- like in depart / derive: moving away FROM something",
+   "lang": "en"
   }
  ],
  "decir": [
@@ -253,6 +284,11 @@
    "score": 1,
    "text": "דְּצֶמְבֶּר",
    "rejected": "רק צליל"
+  },
+  {
+   "score": 3,
+   "text": "decir ≈ diction / dictate: the way you SAY things",
+   "lang": "en"
   }
  ],
  "del": [
@@ -329,6 +365,11 @@
    "score": 1,
    "text": "אַנְטֶנָּה",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 4,
+   "text": "en ≈ in: en casa = in the house",
+   "lang": "en"
   }
  ],
  "ese": [
@@ -405,6 +446,11 @@
    "score": 1,
    "text": "אֶסְתֵּטִי",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "estar ≈ star: a star is always somewhere right now, estar = where/how you are",
+   "lang": "en"
   }
  ],
  "este": [
@@ -481,6 +527,11 @@
    "score": 1,
    "text": "אַבְּרָה קָדַבְּרָה",
    "rejected": "שרירותי"
+  },
+  {
+   "score": 5,
+   "text": "haber ≈ have: he comido = I have eaten",
+   "lang": "en"
   }
  ],
  "hacer": [
@@ -631,6 +682,11 @@
    "score": 1,
    "text": "מְעָט",
    "rejected": "שרירותי"
+  },
+  {
+   "score": 4,
+   "text": "me = me, same sound",
+   "lang": "en"
   }
  ],
  "mi": [
@@ -656,6 +712,11 @@
    "score": 1,
    "text": "מִיקְסֶר",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 4,
+   "text": "mi ≈ my: mi casa = my house",
+   "lang": "en"
   }
  ],
  "más": [
@@ -681,6 +742,11 @@
    "score": 1,
    "text": "מַסֵּכָה",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "más ≈ max: more and more, up to the max",
+   "lang": "en"
   }
  ],
  "no": [
@@ -706,6 +772,11 @@
    "score": 1,
    "text": "נֹחַ אמר לא",
    "rejected": "שרירותי"
+  },
+  {
+   "score": 4,
+   "text": "no = no, same word, same meaning",
+   "lang": "en"
   }
  ],
  "para": [
@@ -782,6 +853,11 @@
    "score": 1,
    "text": "פּוֹדְקַאסְט",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "poder ≈ power: having power means you CAN",
+   "lang": "en"
   }
  ],
  "por": [
@@ -807,6 +883,11 @@
    "score": 1,
    "text": "פּוֹרְשֶׁה",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 4,
+   "text": "por ≈ per: por día = per day; also 'because of'",
+   "lang": "en"
   }
  ],
  "que": [
@@ -910,6 +991,11 @@
    "score": 1,
    "text": "סַבּוֹן",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 5,
+   "text": "saber ≈ savvy: a savvy person KNOWS",
+   "lang": "en"
   }
  ],
  "se": [
@@ -1012,6 +1098,11 @@
    "score": 1,
    "text": "סוֹלָרִי",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 5,
+   "text": "solo = solo: alone, by yourself",
+   "lang": "en"
   }
  ],
  "su": [
@@ -1060,6 +1151,11 @@
    "score": 1,
    "text": "ציון C",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "sí ≈ see? — 'See? YES, I told you!'",
+   "lang": "en"
   }
  ],
  "te": [
@@ -1086,6 +1182,11 @@
    "score": 1,
    "text": "טֵפֶל",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "te ≈ tea: a cup of tea for YOU",
+   "lang": "en"
   }
  ],
  "tener": [
@@ -1135,6 +1236,11 @@
    "score": 1,
    "text": "תּוּת",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "todo ≈ total: everything, all of it",
+   "lang": "en"
   }
  ],
  "tu": [
@@ -1186,6 +1292,11 @@
    "score": 1,
    "text": "עַנְוָה",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "un ≈ one: un libro = one (a) book",
+   "lang": "en"
   }
  ],
  "ver": [
@@ -1211,6 +1322,11 @@
    "score": 1,
    "text": "וֶרְסְיָה",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "ver ≈ view / vision: to SEE",
+   "lang": "en"
   }
  ],
  "y": [
@@ -1262,6 +1378,11 @@
    "score": 1,
    "text": "יוֹרֶה",
    "rejected": "לא קשור"
+  },
+  {
+   "score": 3,
+   "text": "Yo! It's ME, I'm here",
+   "lang": "en"
   }
  ]
 }

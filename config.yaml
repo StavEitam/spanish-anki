@@ -13,6 +13,7 @@ batch_size: 50
 
 # Cards
 reverse_cards: true          # also make Hebrew -> Spanish cards
+show_english: true           # English gloss + English mnemonics on the answer side
 max_clozes_per_word: 2
 sentence_min_words: 3
 sentence_max_words: 10

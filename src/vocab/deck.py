@@ -30,7 +30,7 @@ CLOZE_DECK_ID = 1734612102
 DECK_ROOT = "Español"
 # Bump when a template/CSS changes: it is the notetype mtime, so "Update
 # notetypes: If newer" picks the new templates up exactly once.
-TEMPLATE_VERSION_TS = 1765756800  # 2025-12-15
+TEMPLATE_VERSION_TS = 1765843200  # 2025-12-16: English gloss + English mnemonics
 
 
 def guid_vocab(lemma: str) -> str:
@@ -56,6 +56,9 @@ CSS = """
       padding: 10px 14px; border-radius: 10px; background: rgba(10,132,255,.07); }
 .mn ol { margin: 0; padding-right: 1.2em; }
 .src { font-size: 11px; color: #aeaeb2; margin-top: 14px; }
+.en-gloss { direction: ltr; font-size: 17px; color: #636366; font-style: italic; }
+.mn.en { direction: ltr; text-align: left; }
+.mn .flag { font-size: 11px; font-weight: 700; color: #0a84ff; margin-right: 4px; }
 hr#answer { border: none; border-top: 1px solid #d1d1d6; }
 """
 
@@ -66,10 +69,12 @@ _EXTRAS = """
 {{#Mnemonic1}}<div class="mn"><ol>
 <li>{{Mnemonic1}}</li>{{#Mnemonic2}}<li>{{Mnemonic2}}</li>{{/Mnemonic2}}{{#Mnemonic3}}<li>{{Mnemonic3}}</li>{{/Mnemonic3}}
 </ol></div>{{/Mnemonic1}}
+{{#MnemonicsEN}}<div class="mn en"><span class="flag">EN</span> {{MnemonicsEN}}</div>{{/MnemonicsEN}}
 <div class="src">{{Source}}</div>"""
 
 VOCAB_FIELDS = ["Lemma", "POS", "Hebrew", "HebrewNote", "Example", "ExampleTranslation",
-                "Mnemonic1", "Mnemonic2", "Mnemonic3", "Audio", "Rank", "Source"]
+                "Mnemonic1", "Mnemonic2", "Mnemonic3", "Audio", "Rank", "Source",
+                "English", "MnemonicsEN"]
 
 
 def vocab_model(reverse: bool) -> genanki.Model:
@@ -77,6 +82,7 @@ def vocab_model(reverse: bool) -> genanki.Model:
         "name": "ES → HE",
         "qfmt": f'<div class="es">{{{{Lemma}}}}</div><div class="pos">{{{{POS}}}}</div>{_AUDIO}',
         "afmt": '{{FrontSide}}<hr id="answer"><div class="he">{{Hebrew}}</div>'
+                '{{#English}}<div class="en-gloss">{{English}}</div>{{/English}}'
                 '<div class="note">{{HebrewNote}}</div>' + _EXTRAS,
     }]
     if reverse:
@@ -85,6 +91,7 @@ def vocab_model(reverse: bool) -> genanki.Model:
             "qfmt": '<div class="he">{{Hebrew}}</div><div class="pos">{{POS}}</div>'
                     '<div class="note">{{HebrewNote}}</div>',
             "afmt": '{{FrontSide}}<hr id="answer"><div class="es">{{Lemma}}</div>'
+                    '{{#English}}<div class="en-gloss">{{English}}</div>{{/English}}'
                     + _AUDIO + _EXTRAS,
         })
     return genanki.Model(VOCAB_MODEL_ID, "ES-HE Vocab", fields=[{"name": f} for f in VOCAB_FIELDS],

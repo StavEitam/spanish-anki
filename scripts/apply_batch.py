@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from vocab.cache import validate  # noqa: E402
 
 KEEP_MIN_SCORE = 3
-COPY = ("pos", "he", "he_note", "example_id", "avoid_sentences", "sentence_he", "locked")
+COPY = ("pos", "he", "he_note", "en", "example_id", "avoid_sentences", "sentence_he", "locked")
 
 
 def main(path: str) -> None:
@@ -36,8 +36,14 @@ def main(path: str) -> None:
             continue
         e = {k: b[k] for k in COPY if k in b}
         e["mnemonics"] = [c["text"] for c in keep]
+        en_cands = [{"score": c[0], "text": c[1], **({"rejected": c[2]} if len(c) > 2 else {})}
+                    for c in b.get("candidates_en", [])]
+        en_keep = sorted((c for c in en_cands if c["score"] >= KEEP_MIN_SCORE and "rejected" not in c),
+                         key=lambda c: -c["score"])[:2]
+        if en_keep:
+            e["mnemonics_en"] = [c["text"] for c in en_keep]
         entries["entries"][lemma] = e
-        drafts[lemma] = cands
+        drafts[lemma] = cands + [{**c, "lang": "en"} for c in en_cands]
     errors = validate(entries)
     if errors:
         sys.exit("\n".join(errors))

@@ -155,7 +155,7 @@ export function emptyState() {
   return {
     v: 1, level: null, placement: null, known: {}, introduced: [], cards: {},
     newLog: { date: "", count: 0 }, firstExposures: [], advice: null,
-    settings: { newPerDay: 10, retention: 0.9 }, reviews: 0,
+    settings: { newPerDay: 10, retention: 0.9, showEnglish: true }, reviews: 0,
   };
 }
 

@@ -155,7 +155,11 @@ function showBack() {
   const ex = word.example ? `<div class="example">
       <div class="es-line">${bold(word.example.es, word.lemma)}</div>
       <div class="tr" lang="${word.example.lang === "en" ? "en" : "he"}">${esc(word.example.tr)}</div></div>` : "";
+  const showEn = state.settings.showEnglish !== false;
   const mn = word.mnemonics.length ? `<div class="mnemonics"><ol>${word.mnemonics.map((m) => `<li>${esc(m)}</li>`).join("")}</ol></div>` : "";
+  const enGloss = showEn && word.en ? `<div class="en-gloss" lang="en">${esc(word.en)}</div>` : "";
+  const mnEn = showEn && word.mnemonics_en?.length
+    ? `<div class="mnemonics en" lang="en"><span class="flag">EN</span> ${word.mnemonics_en.map(esc).join(" · ")}</div>` : "";
   let body;
   if (k === "c") {
     const c = word.clozes.find((c) => `${word.lemma}|c${c.id}` === id);
@@ -163,8 +167,8 @@ function showBack() {
       <div class="tr" lang="${c.lang === "en" ? "en" : "he"}">${esc(c.tr)}</div>
       <div class="pos">${esc(word.lemma)} · ${esc(word.he)}</div><div class="src">Tatoeba #${c.id}</div>`;
   } else {
-    body = `<div class="es">${esc(word.lemma)}</div><div class="he">${esc(word.he)}</div>
-      <div class="note">${esc(word.note)}</div><button class="speak" id="say">🔊 השמע</button>${ex}${mn}
+    body = `<div class="es">${esc(word.lemma)}</div><div class="he">${esc(word.he)}</div>${enGloss}
+      <div class="note">${esc(word.note)}</div><button class="speak" id="say">🔊 השמע</button>${ex}${mn}${mnEn}
       <div class="src">Wiktionary · ${word.example ? `Tatoeba #${word.example.id}` : ""}</div>`;
   }
   const card = getCard(id);
@@ -240,6 +244,7 @@ function settings() {
       <div class="row"><label for="npd">מילים חדשות ביום</label><input id="npd" type="number" min="1" max="100" value="${s.newPerDay}"></div>
       <div class="row"><label for="ret">יעד זכירה (FSRS)</label><select id="ret">
         ${[0.8, 0.85, 0.9, 0.95].map((r) => `<option ${r === s.retention ? "selected" : ""}>${r}</option>`).join("")}</select></div>
+      <div class="row"><label for="en">להציג גם אנגלית</label><input id="en" type="checkbox" ${s.showEnglish !== false ? "checked" : ""}></div>
       <div class="row"><span>רמה נוכחית</span><b>${state.level ?? "-"}</b></div>
       <div class="row"><span>מילים שסימנת "כבר יודע"</span><b>${Object.keys(state.known).length}</b></div>
       <div class="row"><span>חזרות שבוצעו</span><b>${state.reviews}</b></div>
@@ -253,6 +258,7 @@ function settings() {
     <p class="muted center" style="font-size:12px">ההתקדמות נשמרת רק במכשיר הזה. נתונים: FrequencyWords (OpenSubtitles), Tatoeba (CC-BY 2.0 FR), Wiktionary (CC-BY-SA). תזמון: ts-fsrs.</p>`);
   $("#npd").onchange = (e) => { s.newPerDay = Math.max(1, Number(e.target.value) || 10); save(); };
   $("#ret").onchange = (e) => { s.retention = Number(e.target.value); f = core.scheduler(s.retention); save(); };
+  $("#en").onchange = (e) => { s.showEnglish = e.target.checked; save(); };
   $("#retake").onclick = startPlacement;
   $("#export").onclick = () => {
     const a = document.createElement("a");

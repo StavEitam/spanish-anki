@@ -44,6 +44,7 @@ class Config:
     deck_size: int = 50
     batch_size: int = 50
     reverse_cards: bool = True
+    show_english: bool = True
     max_clozes_per_word: int = 2
     sentence_min_words: int = 3
     sentence_max_words: int = 10
