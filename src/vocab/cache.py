@@ -9,7 +9,7 @@ data/cache/entries.json:
       "pos": "adj",                       # overrides the Wiktionary guess
       "he": "עייף",                        # short Hebrew meaning(s), comma separated
       "he_note": "...",                    # optional usage note (gender, register...)
-      "mnemonics": ["...", "...", "..."],  # 1-3, best first (only ones that pass the bar)
+      "mnemonics": ["...", "...", "..."],  # 0-3, best first (only ones that pass the bar)
       "en": "tired",                       # optional: overrides the Wiktionary English gloss
       "mnemonics_en": ["..."],             # optional 0-2 English sound links, only natural ones
       "example_id": 123,                   # optional: force this Tatoeba example
@@ -62,8 +62,8 @@ def validate(raw: dict) -> list[str]:
         if not HEBREW.search(e.get("he", "")):
             errors.append(f"{where}: 'he' must contain Hebrew")
         m = e.get("mnemonics", [])
-        if not 1 <= len(m) <= 3 or not all(isinstance(x, str) and HEBREW.search(x) for x in m):
-            errors.append(f"{where}: needs 1-3 Hebrew mnemonics")
+        if not 0 <= len(m) <= 3 or not all(isinstance(x, str) and HEBREW.search(x) for x in m):
+            errors.append(f"{where}: needs 0-3 Hebrew mnemonics")
         elif len(set(m)) != len(m):
             errors.append(f"{where}: mnemonics must differ")
         men = e.get("mnemonics_en", [])

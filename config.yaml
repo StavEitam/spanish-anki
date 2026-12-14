@@ -5,7 +5,7 @@
 start_rank: 1
 
 # How many lemmas (counted from start_rank, skipping known_words.txt) the deck covers.
-deck_size: 50
+deck_size: 1000
 
 # How many words one "fill pending" session adds. The worklist also shows this
 # many words beyond deck_size so the next batch can be prepared in advance.

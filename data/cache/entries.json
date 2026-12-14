@@ -9,6 +9,18 @@
     "אָה! – צועקים 'אָה!' וקופצים אל המים: a = אל, ל־"
    ]
   },
+  "ahora": {
+   "pos": "adv",
+   "he": "עכשיו",
+   "he_note": "ahora mismo = ממש עכשיו · ahorita (מקסיקו) = עוד רגע / עכשיו",
+   "mnemonics": [
+    "אָה, הוֹרָה! – המוזיקה התחילה, עכשיו רוקדים",
+    "אוֹרָה – האור נדלק עכשיו"
+   ],
+   "mnemonics_en": [
+    "a-HOUR-a: this very hour = NOW"
+   ]
+  },
   "al": {
    "pos": "contraction",
    "he": "אל ה־, ל־",
@@ -18,12 +30,47 @@
     "אֶל – al = אֶל ה־: voy al mar = הולך אל הים"
    ]
   },
+  "algo": {
+   "pos": "pron",
+   "he": "משהו",
+   "he_note": "¿algo más? = עוד משהו? · algo así = משהו כזה · alguien = מישהו",
+   "en": "something, anything",
+   "mnemonics": [
+    "אַלְגוֹרִיתְם – יש פה מֵשֶׁהוּ באלגוריתם שמחפש לך משהו"
+   ],
+   "mnemonics_en": [
+    "ALGOrithm: does SOMETHING with your data"
+   ]
+  },
+  "alguno": {
+   "pos": "det",
+   "he": "איזשהו, כמה",
+   "he_note": "לפני שם זכר: algún día = יום אחד · algunas veces = לפעמים · alguien = מישהו",
+   "en": "some, any",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ALGO = something → ALGUNO = some ONE / some"
+   ]
+  },
   "aquí": {
    "pos": "adv",
    "he": "כאן, פה",
    "he_note": "ven aquí = בוא הנה · ahí = שם (קרוב) · allí = שם (רחוק)",
    "mnemonics": [
     "הַקִּיר – כאן, צמוד לקיר"
+   ]
+  },
+  "así": {
+   "pos": "adv",
+   "he": "ככה, כך",
+   "he_note": "así que = אז, לכן · ¡así se hace! = ככה עושים את זה! · así así = ככה ככה",
+   "example_id": 853787,
+   "mnemonics": [
+    "עֲשִׂי! – 'עשי ככה!' אומרת המורה ומדגימה",
+    "עֲשִׂיתִי אותו ככה, בדיוק ככה"
+   ],
+   "mnemonics_en": [
+    "a-SEE: look, like THIS"
    ]
   },
   "bien": {
@@ -51,6 +98,19 @@
     "bueno ≈ bonus: a bonus is GOOD"
    ]
   },
+  "casa": {
+   "pos": "noun",
+   "he": "בית",
+   "he_note": "en casa = בבית · a casa = הביתה · mi casa es tu casa",
+   "en": "house, home",
+   "mnemonics": [
+    "כִּסֵּא – בכל בית יש כיסא",
+    "כִּסָּה – הבית מכסה עליך"
+   ],
+   "mnemonics_en": [
+    "CASA → CAStle, CASino (a little house)"
+   ]
+  },
   "como": {
    "pos": "conj",
    "he": "כמו, כ־",
@@ -74,6 +134,19 @@
     "chili con carne = chili WITH meat"
    ]
   },
+  "cosa": {
+   "pos": "noun",
+   "he": "דבר, חפץ",
+   "he_note": "una cosa = דבר אחד · otra cosa = משהו אחר · ¿qué cosa? = מה?",
+   "en": "thing",
+   "mnemonics": [
+    "כּוֹס – 'תביא לי את הדבר הזה... הכוס'",
+    "קוֹסֶם – הקוסם מעלים כל דבר"
+   ],
+   "mnemonics_en": [
+    "COSA Nostra = 'our THING'"
+   ]
+  },
   "creer": {
    "pos": "verb",
    "he": "להאמין; לחשוב (שנראה לי)",
@@ -84,6 +157,39 @@
    ],
    "mnemonics_en": [
     "creer ≈ creed / credible: what you BELIEVE"
+   ]
+  },
+  "cuando": {
+   "pos": "conj",
+   "he": "כאשר, כש־",
+   "he_note": "בלי ניקוד = כש־ · ¿cuándo? עם ניקוד = מתי? · cuando quieras = מתי שתרצה",
+   "en": "when",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "QUANDO: 'kwan-do' → wHEN-do? Italian and Latin 'quando' = when"
+   ]
+  },
+  "cómo": {
+   "pos": "adv",
+   "he": "איך? כמו מה?",
+   "he_note": "¿cómo estás? = מה שלומך? · ¿cómo te llamas? = איך קוראים לך? · בלי ניקוד = כמו",
+   "en": "how?",
+   "mnemonics": [
+    "כְּמוֹ – '¿cómo?' = איך? כְּמוֹ מה זה עובד?",
+    "קוֹמוֹדוֹ – איך הוא נכנס לחדר?"
+   ]
+  },
+  "dar": {
+   "pos": "verb",
+   "he": "לתת",
+   "he_note": "doy = אני נותן · dame = תן לי · dar las gracias = להודות",
+   "en": "to give",
+   "mnemonics": [
+    "דּוֹרוֹן – נוֹתְנִים דורון; dar = לתת",
+    "מִי שֶׁדָּר בבית נותן שכר דירה"
+   ],
+   "mnemonics_en": [
+    "DAR ≈ DOnor: a donor GIVES (dar, donate, data = 'things given')"
    ]
   },
   "de": {
@@ -100,6 +206,20 @@
     "de- like in depart / derive: moving away FROM something"
    ]
   },
+  "deber": {
+   "pos": "verb",
+   "he": "חייב (ל־); להיות חייב (כסף)",
+   "he_note": "debo irme = אני חייב ללכת · ¿cuánto te debo? = כמה אני חייב לך? · el deber = החובה",
+   "en": "must, should; to owe",
+   "example_id": 1116447,
+   "mnemonics": [
+    "דִּבַּרְתָּ? הבטחת? אז עכשיו אתה חַיָּב – deber",
+    "הַדּוֹבֵר חייב להופיע מול המצלמות כל בוקר"
+   ],
+   "mnemonics_en": [
+    "DEBt – deber: you OWE, you MUST pay"
+   ]
+  },
   "decir": {
    "pos": "verb",
    "he": "לומר, להגיד",
@@ -112,6 +232,16 @@
     "decir ≈ diction / dictate: the way you SAY things"
    ]
   },
+  "dejar": {
+   "pos": "verb",
+   "he": "לעזוב, להשאיר; לתת (להרשות)",
+   "he_note": "déjame = תן לי / עזוב אותי · dejar de + פועל = להפסיק ל־ (dejar de fumar)",
+   "en": "to leave; to let",
+   "mnemonics": [
+    "דָּחָה – היא דחתה אותו ועזבה, ומאז הוא משאיר הכל",
+    "דֶּה־זָ'ה – 'שמה פה בפעם שעברה עזבתי את המעיל'"
+   ]
+  },
   "del": {
    "pos": "contraction",
    "he": "של ה־, מה־",
@@ -122,6 +252,41 @@
     "דַּל – הבית של האיש הדל"
    ]
   },
+  "dos": {
+   "pos": "num",
+   "he": "שתיים, שניים",
+   "he_note": "dos cafés = שני קפה · los dos = שניהם · a las dos = בשתיים",
+   "en": "two",
+   "mnemonics": [
+    "דּוּ – דו־שיח, דו־קרב: שניים",
+    "שני דוֹסִים עם שתי כיפות"
+   ],
+   "mnemonics_en": [
+    "DOS ≈ DUO, DUal: two"
+   ]
+  },
+  "día": {
+   "pos": "noun",
+   "he": "יום",
+   "he_note": "el día (זכר!) · buenos días = בוקר טוב · todos los días = כל יום · hoy = היום",
+   "en": "day",
+   "example_id": 1333593,
+   "mnemonics": [
+    "דַּי! – יום שלם עבר, די כבר"
+   ],
+   "mnemonics_en": [
+    "DÍA → DIAry, DAIly: about the DAY"
+   ]
+  },
+  "dónde": {
+   "pos": "adv",
+   "he": "איפה?",
+   "he_note": "¿dónde está? = איפה זה? · ¿a dónde? / ¿adónde? = לאן? · ¿de dónde eres? = מאיפה אתה?",
+   "en": "where?",
+   "mnemonics": [
+    "בתוך d-ÓN-de מסתתר אָן – לְאָן? אֵיפֹה?"
+   ]
+  },
   "el": {
    "pos": "det",
    "he": "ה־ (זכר)",
@@ -130,6 +295,16 @@
    "example_id": 2780878,
    "mnemonics": [
     "אֵל – האל, הזכר הכי גדול בשמיים: el = ה־ לזכר"
+   ]
+  },
+  "ella": {
+   "pos": "pron",
+   "he": "היא",
+   "he_note": "ella es = היא · ellas = הן · LL נשמעת כמו י/ז'",
+   "en": "she, her",
+   "mnemonics": [
+    "אֵלָה – היא, אלה, האלה היוונייה",
+    "אֶלָּה – הנה היא"
    ]
   },
   "en": {
@@ -144,6 +319,23 @@
    "mnemonics_en": [
     "en ≈ in: en casa = in the house"
    ]
+  },
+  "encontrar": {
+   "pos": "verb",
+   "he": "למצוא; לפגוש",
+   "he_note": "no lo encuentro = אני לא מוצא אותו · encontrarse con = להיפגש עם",
+   "en": "to find; to meet",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ENCOUNTER: to meet, to find"
+   ]
+  },
+  "entonces": {
+   "pos": "adv",
+   "he": "אז",
+   "he_note": "¿y entonces? = ומה אז? · desde entonces = מאז · en aquel entonces = באותם ימים",
+   "en": "then, so",
+   "mnemonics": []
   },
   "ese": {
    "pos": "det",
@@ -194,6 +386,16 @@
     "זֶה טוֹב – '¿Qué es esto?' – 'זה טוב!'"
    ]
   },
+  "gracias": {
+   "pos": "intj",
+   "he": "תודה",
+   "he_note": "muchas gracias = תודה רבה · gracias por = תודה על · de nada = אין בעד מה",
+   "en": "thank you",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "GRACias ≈ saying GRACE (thanking before a meal)"
+   ]
+  },
   "haber": {
    "pos": "verb",
    "he": "פועל עזר לעבר (עשיתי); hay = יש",
@@ -207,6 +409,19 @@
     "haber ≈ have: he comido = I have eaten"
    ]
   },
+  "hablar": {
+   "pos": "verb",
+   "he": "לדבר",
+   "he_note": "hablo español = אני מדבר ספרדית · ¿hablas inglés? = אתה מדבר אנגלית?",
+   "en": "to speak, to talk",
+   "mnemonics": [
+    "הַבְּלָה־בְּלָה – מדברים ומדברים בלי סוף",
+    "הֶבֶל – מְדַבֵּר הֲבָלִים"
+   ],
+   "mnemonics_en": [
+    "HABLAR = 'blah-blah': talking"
+   ]
+  },
   "hacer": {
    "pos": "verb",
    "he": "לעשות",
@@ -215,6 +430,29 @@
    "mnemonics": [
     "אָסִיר – האסיר עושה עבודות כל היום: hacer = לעשות",
     "חָסֵר – עשה את מה שחסר"
+   ]
+  },
+  "hola": {
+   "pos": "intj",
+   "he": "שלום, היי",
+   "he_note": "ה-h שקטה: 'אוֹלָה' · hola, ¿qué tal? = היי, מה נשמע?",
+   "mnemonics": [
+    "חוֹלָה? – 'הוֹלָה! את חולה?'"
+   ],
+   "mnemonics_en": [
+    "HOLA ≈ HELLO"
+   ]
+  },
+  "hombre": {
+   "pos": "noun",
+   "he": "גבר, אדם",
+   "he_note": "¡hombre! = נו באמת / אחי (קריאה) · el hombre = האדם (האנושות)",
+   "en": "man",
+   "mnemonics": [
+    "הַמְבּוּרְגֶּר – הגבר מזמין עוד המבורגר"
+   ],
+   "mnemonics_en": [
+    "HOMBRE: the cowboy-movie word for a tough MAN (Latin homo)"
    ]
   },
   "ir": {
@@ -247,6 +485,29 @@
     "לְ־ – le הוא בדיוק לְ: le doy = נותן לְו"
    ]
   },
+  "llamar": {
+   "pos": "verb",
+   "he": "לקרוא (בשם); להתקשר",
+   "he_note": "me llamo = קוראים לי · ¿cómo te llamas? = איך קוראים לך? · te llamo = אתקשר אליך",
+   "en": "to call",
+   "example_id": 690172,
+   "mnemonics": [
+    "יֹאמַר – מה שהוא יֹאמַר, ככה יקראו לך",
+    "יָם – קורא לך מהים: יָמָר!"
+   ]
+  },
+  "llevar": {
+   "pos": "verb",
+   "he": "לקחת (איתך), לשאת; ללבוש",
+   "he_note": "llevo dos horas = אני כבר שעתיים · llevar gafas = להרכיב משקפיים · para llevar = טייק אווי",
+   "en": "to carry, to take; to wear",
+   "mnemonics": [
+    "יוֹבֵל – נשאו את הגביע בחגיגת היובל"
+   ],
+   "mnemonics_en": [
+    "LEVER: it CARRIES the weight"
+   ]
+  },
   "lo": {
    "pos": "pron",
    "he": "אותו, את זה; הַ־ (סתמי)",
@@ -271,6 +532,16 @@
     "me = me, same sound"
    ]
   },
+  "mejor": {
+   "pos": "adj",
+   "he": "טוב יותר; הכי טוב",
+   "he_note": "el mejor = הכי טוב · mejor que = טוב מ־ · es mejor = עדיף",
+   "en": "better; best",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "MEJOR ≈ MAJOR: the bigger, better one (meliorate = make better)"
+   ]
+  },
   "mi": {
    "pos": "det",
    "he": "שלי",
@@ -282,6 +553,40 @@
    ],
    "mnemonics_en": [
     "mi ≈ my: mi casa = my house"
+   ]
+  },
+  "mirar": {
+   "pos": "verb",
+   "he": "להסתכל, לצפות",
+   "he_note": "¡mira! = תסתכל! / תשמע · mirar la tele = לצפות בטלוויזיה · לראות = ver",
+   "en": "to look at, to watch",
+   "mnemonics": [
+    "מַרְאָה – מסתכלים במראה"
+   ],
+   "mnemonics_en": [
+    "MIRror: you LOOK into it"
+   ]
+  },
+  "mucho": {
+   "pos": "adv",
+   "he": "הרבה; מאוד",
+   "he_note": "mucho gusto = נעים מאוד · muchas gracias = תודה רבה · muchos amigos = הרבה חברים",
+   "en": "much, a lot, many",
+   "mnemonics": [
+    "מָאצ'וֹ – גבר מאצ'ו עם המון שרירים"
+   ],
+   "mnemonics_en": [
+    "MUCHo ≈ MUCH"
+   ]
+  },
+  "muy": {
+   "pos": "adv",
+   "he": "מאוד",
+   "he_note": "muy bien = טוב מאוד · לפני תואר/תואר הפועל; לפני שם עצם – mucho",
+   "en": "very",
+   "mnemonics": [
+    "מוּאַי תַּאי – אגרוף תאילנדי מאוד מאוד כואב",
+    "מוּ־אוֹד: muy ו'מאוד' מתחילות באותו 'מוּ'"
    ]
   },
   "más": {
@@ -297,6 +602,28 @@
     "más ≈ max: more and more, up to the max"
    ]
   },
+  "nada": {
+   "pos": "pron",
+   "he": "כלום, שום דבר",
+   "he_note": "de nada = אין בעד מה · no pasa nada = זה בסדר, לא קרה כלום",
+   "en": "nothing",
+   "mnemonics": [
+    "נָדַד – נדד כל היום ולא מצא כלום"
+   ],
+   "mnemonics_en": [
+    "NADA: used in English too – 'zip, zero, nada'"
+   ]
+  },
+  "necesitar": {
+   "pos": "verb",
+   "he": "צריך, להזדקק ל־",
+   "he_note": "necesito ayuda = אני צריך עזרה · ¿necesitas algo? = אתה צריך משהו?",
+   "en": "to need",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "NECESSary: what you NEED"
+   ]
+  },
   "no": {
    "pos": "adv",
    "he": "לא",
@@ -308,6 +635,59 @@
     "no = no, same word, same meaning"
    ]
   },
+  "nos": {
+   "pos": "pron",
+   "he": "אותנו, לנו",
+   "he_note": "nos vemos = נתראה · ¿nos vamos? = הולכים? · nosotros = אנחנו",
+   "en": "us, to us; ourselves",
+   "mnemonics": [
+    "נוֹסְעִים – אותנו לוקחים, אנחנו נוסעים",
+    "נוֹסָף – תוסיף גם אותנו"
+   ],
+   "mnemonics_en": [
+    "NOS → Cosa NOStra: 'our thing' (us)"
+   ]
+  },
+  "nuestro": {
+   "pos": "det",
+   "he": "שלנו",
+   "he_note": "nuestra casa = הבית שלנו · nuestros amigos = החברים שלנו",
+   "en": "our, ours",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "Cosa NOSTRA = 'OUR thing'"
+   ]
+  },
+  "nunca": {
+   "pos": "adv",
+   "he": "אף פעם, לעולם לא",
+   "he_note": "nunca más = אף פעם לא עוד · no... nunca: no fumo nunca = אני אף פעם לא מעשן",
+   "en": "never",
+   "example_id": 537740,
+   "mnemonics": []
+  },
+  "o": {
+   "pos": "conj",
+   "he": "או",
+   "he_note": "té o café = תה או קפה · לפני o/ho הופך ל-u",
+   "en": "or",
+   "mnemonics": [
+    "אוֹ – בדיוק כמו בעברית: זה אוֹ זה"
+   ]
+  },
+  "otro": {
+   "pos": "det",
+   "he": "אחר; עוד (אחד)",
+   "he_note": "otra vez = עוד פעם · el otro día = לפני כמה ימים · בלי un: otro café = עוד קפה",
+   "en": "other, another",
+   "mnemonics": [
+    "אוֹטוֹ־רוֹ – האוטו שלי התקלקל, תביא אוטו אחר",
+    "אוֹתוֹ? לא אותו – אחר!"
+   ],
+   "mnemonics_en": [
+    "OTRO ≈ OTheR"
+   ]
+  },
   "para": {
    "pos": "prep",
    "he": "בשביל, כדי, ל־",
@@ -316,6 +696,43 @@
    "mnemonics": [
     "פָּרָה – הפרה מייצרת חלב בשבילך",
     "פָּרַשׁוּט – קופצים עם מצנח כדי לנחות בשלום"
+   ]
+  },
+  "parecer": {
+   "pos": "verb",
+   "he": "להיראות (כמו), להיות דומה",
+   "he_note": "parece que = נראה ש־ · ¿qué te parece? = מה דעתך? · parecerse a = להיות דומה ל־",
+   "en": "to seem, to look like",
+   "mnemonics": [
+    "פַּרְצוּף – מהפרצוף שלו נראה ש..."
+   ],
+   "mnemonics_en": [
+    "apPEAR → PARECER: to seem"
+   ]
+  },
+  "pasar": {
+   "pos": "verb",
+   "he": "לעבור; לקרות",
+   "he_note": "¿qué pasa? = מה קורה? · pasa = תיכנס · pasarlo bien = לבלות",
+   "en": "to pass; to happen",
+   "mnemonics": [
+    "פֶּסַח – passover: המלאך פָּסַח ועבר על הבתים",
+    "פָּסָע – פוסע ועובר"
+   ],
+   "mnemonics_en": [
+    "PASAR ≈ PASS (and 'what's passing?' = what's happening)"
+   ]
+  },
+  "pensar": {
+   "pos": "verb",
+   "he": "לחשוב",
+   "he_note": "pienso = אני חושב · ¿qué piensas? = מה אתה חושב? · pensar en = לחשוב על",
+   "en": "to think",
+   "mnemonics": [
+    "פָּנָס – חושבים, ופנס נדלק מעל הראש"
+   ],
+   "mnemonics_en": [
+    "PENSive: lost in thought"
    ]
   },
   "pero": {
@@ -352,6 +769,19 @@
     "por ≈ per: por día = per day; also 'because of'"
    ]
   },
+  "porque": {
+   "pos": "conj",
+   "he": "כי, מפני ש־",
+   "he_note": "porque (מילה אחת, בלי ניקוד) = כי · ¿por qué? = למה? · el porqué = הסיבה",
+   "en": "because",
+   "mnemonics": [
+    "פּוֹרֵק – אני פורק את הארגזים כי הם כבדים",
+    "¿por qué? – למה? – porque! – כי! תשובה מוכנה בתוך השאלה"
+   ],
+   "mnemonics_en": [
+    "por qué? – porque! 'for what? – for THAT'"
+   ]
+  },
   "que": {
    "pos": "conj",
    "he": "ש־, כי",
@@ -368,6 +798,16 @@
    "en": "to want; to love",
    "mnemonics": [
     "מְקָרֵר – פותחים את המקרר ולוקחים מה שרוצים"
+   ]
+  },
+  "quién": {
+   "pos": "pron",
+   "he": "מי?",
+   "he_note": "¿quién es? = מי זה? · ¿de quién es? = של מי זה? · ברבים quiénes",
+   "en": "who?",
+   "mnemonics": [
+    "קַיִן – 'מי עשה את זה?' – קין!",
+    "קִיֶּם – מי קיים?"
    ]
   },
   "qué": {
@@ -399,6 +839,19 @@
    "en": "oneself, himself, herself; (impersonal 'one')",
    "mnemonics": [
     "שֶׂה – השה מלקק את עצמו: se = את עצמו"
+   ]
+  },
+  "sentir": {
+   "pos": "verb",
+   "he": "להרגיש; להצטער",
+   "he_note": "lo siento = אני מצטער · me siento bien = אני מרגיש טוב",
+   "en": "to feel; to be sorry",
+   "mnemonics": [
+    "סֶנְטִימֶנְטִים – מרגיש הכל",
+    "סַנְטִימֶטֶר – מרגיש כל סנטימטר בגוף"
+   ],
+   "mnemonics_en": [
+    "SENTIR ≈ SENTIment, SENse – to feel"
    ]
   },
   "ser": {
@@ -461,6 +914,18 @@
     "sí ≈ see? — 'See? YES, I told you!'"
    ]
   },
+  "tan": {
+   "pos": "adv",
+   "he": "כל כך; כמו (tan... como)",
+   "he_note": "¡tan bonito! = כל כך יפה! · tan alto como yo = גבוה כמוני",
+   "en": "so, as",
+   "mnemonics": [
+    "תֵּן – 'תן לי כל כך הרבה!'"
+   ],
+   "mnemonics_en": [
+    "You're SO TAN! – tan = so"
+   ]
+  },
   "te": {
    "pos": "pron",
    "he": "אותך, לך",
@@ -482,6 +947,18 @@
     "טֶנֶא – מה יש לי בטנא? סל מלא ביכורים: tener = שיש לי",
     "טַנְגּוֹ – tengo que bailar: יש לי חובה לרקוד טנגו",
     "טֶנוֹר – לטנור יש קול, והוא מחזיק את הצליל"
+   ]
+  },
+  "tiempo": {
+   "pos": "noun",
+   "he": "זמן; מזג אוויר",
+   "he_note": "no tengo tiempo = אין לי זמן · hace buen tiempo = מזג אוויר טוב · a tiempo = בזמן",
+   "en": "time; weather",
+   "mnemonics": [
+    "טֶמְפּוֹ – הזמן רץ בטמפו מהיר"
+   ],
+   "mnemonics_en": [
+    "TEMPO, TEMPorary: about TIME"
    ]
   },
   "todo": {
@@ -507,6 +984,19 @@
     "תּוּכִּי – התוכי שלך חוזר על כל מה שאתה אומר"
    ]
   },
+  "tú": {
+   "pos": "pron",
+   "he": "אתה, את",
+   "he_note": "עם ניקוד! tu בלי ניקוד = שלך · ¿y tú? = ואתה?",
+   "en": "you (informal)",
+   "mnemonics": [
+    "אַ־תּוּ: tú הוא סוף המילה 'אתה' בלי ה־אַ",
+    "תּוּ – התו המוזיקלי שלך: אתה"
+   ],
+   "mnemonics_en": [
+    "tú = THOU (old English 'you')"
+   ]
+  },
   "un": {
    "pos": "det",
    "he": "אחד, איזשהו (ללא יידוע)",
@@ -516,6 +1006,28 @@
    ],
    "mnemonics_en": [
     "un ≈ one: un libro = one (a) book"
+   ]
+  },
+  "usted": {
+   "pos": "pron",
+   "he": "אתה/את (בנימוס)",
+   "he_note": "פונים כך לזרים ומבוגרים; הפועל בגוף שלישי: ¿cómo está usted? · ustedes = אתם",
+   "en": "you (formal)",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "Usted came from 'vuestra merced' = 'Your Grace'"
+   ]
+  },
+  "venir": {
+   "pos": "verb",
+   "he": "לבוא",
+   "he_note": "vengo = אני בא · ven aquí = בוא הנה · ¿vienes? = אתה בא? · la semana que viene = שבוע הבא",
+   "en": "to come",
+   "mnemonics": [
+    "בַּנִּיר – 'בוא אליי, אני בַּנִּיר!' צועק החקלאי"
+   ],
+   "mnemonics_en": [
+    "VENue / conVENe: where people COME together"
    ]
   },
   "ver": {
@@ -535,6 +1047,39 @@
     "ver ≈ view / vision: to SEE"
    ]
   },
+  "verdad": {
+   "pos": "noun",
+   "he": "אמת; נכון",
+   "he_note": "¿verdad? = נכון? (בסוף משפט) · de verdad = באמת · es verdad = זה נכון",
+   "en": "truth; right?",
+   "mnemonics": [
+    "וֶרֶד – ורד אמיתי, לא מפלסטיק"
+   ],
+   "mnemonics_en": [
+    "VERDict, VERify: about the TRUTH"
+   ]
+  },
+  "vez": {
+   "pos": "noun",
+   "he": "פעם (מקרה)",
+   "he_note": "otra vez = שוב · a veces = לפעמים · una vez = פעם אחת · ברבים veces",
+   "en": "time (occasion)",
+   "mnemonics": [
+    "וֶסֶת – פַּעַם בחודש, כל פעם מחדש"
+   ]
+  },
+  "volver": {
+   "pos": "verb",
+   "he": "לחזור",
+   "he_note": "vuelvo = אני חוזר · volver a + פועל = לעשות שוב (volver a llamar = להתקשר שוב)",
+   "en": "to return, to come back",
+   "mnemonics": [
+    "בּוֹ לַבָּר – חוזרים בּוֹ לַבָּר כל ערב"
+   ],
+   "mnemonics_en": [
+    "reVOLVE / reVOLVER: it turns round and COMES BACK"
+   ]
+  },
   "y": {
    "pos": "conj",
    "he": "ו־",
@@ -542,6 +1087,19 @@
    "en": "and",
    "mnemonics": [
     "אִי – שניים על אִי בודד: אני ואתה"
+   ]
+  },
+  "ya": {
+   "pos": "adv",
+   "he": "כבר; עכשיו",
+   "he_note": "ya voy = אני כבר בא · ya no = כבר לא · ¡ya! = די! / מספיק!",
+   "en": "already; now",
+   "mnemonics": [
+    "יָאללה! – ya: כבר! עכשיו!",
+    "יָא – 'יא, כבר הגעת?'"
+   ],
+   "mnemonics_en": [
+    "YA? YEAH, already!"
    ]
   },
   "yo": {
@@ -558,6 +1116,16 @@
    ],
    "mnemonics_en": [
     "Yo! It's ME, I'm here"
+   ]
+  },
+  "él": {
+   "pos": "pron",
+   "he": "הוא",
+   "he_note": "עם ניקוד! el בלי ניקוד = ה־ · él es mi hermano = הוא אח שלי",
+   "en": "he; him",
+   "mnemonics": [
+    "אֵל – 'הוא' של המיתולוגיה; עם הכובע (ניקוד) זה הוא",
+    "אֵלִי – הוא, אלי, בא"
    ]
   }
  }

@@ -25,6 +25,36 @@
    "rejected": "הפוך במשמעות"
   }
  ],
+ "ahora": [
+  {
+   "score": 4,
+   "text": "אָה, הוֹרָה! – המוזיקה התחילה, עכשיו רוקדים"
+  },
+  {
+   "score": 3,
+   "text": "אוֹרָה – האור נדלק עכשיו"
+  },
+  {
+   "score": 2,
+   "text": "אַהֲרוֹן – אהרון עכשיו כאן",
+   "rejected": "שם פרטי, הצליל לא מדויק"
+  },
+  {
+   "score": 2,
+   "text": "הוֹרָאָה – הוראה לבצע עכשיו",
+   "rejected": "החיבור חלש"
+  },
+  {
+   "score": 1,
+   "text": "אֲהוּבָה עכשיו",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 4,
+   "text": "a-HOUR-a: this very hour = NOW",
+   "lang": "en"
+  }
+ ],
  "al": [
   {
    "score": 4,
@@ -49,6 +79,69 @@
    "score": 1,
    "text": "אַלְבּוֹם",
    "rejected": "לא קשור"
+  }
+ ],
+ "algo": [
+  {
+   "score": 4,
+   "text": "אַלְגוֹרִיתְם – יש פה מֵשֶׁהוּ באלגוריתם שמחפש לך משהו"
+  },
+  {
+   "score": 2,
+   "text": "אַלְגָּה – משהו ירוק במים",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 2,
+   "text": "אֶל גּוֹ – משהו בפנים",
+   "rejected": "ארמית"
+  },
+  {
+   "score": 1,
+   "text": "עַל גַּג – משהו על הגג",
+   "rejected": "צליל קרוב אבל התמונה ריקה"
+  },
+  {
+   "score": 1,
+   "text": "אַלְגוֹר",
+   "rejected": "שם, לא מילה"
+  },
+  {
+   "score": 3,
+   "text": "ALGOrithm: does SOMETHING with your data",
+   "lang": "en"
+  }
+ ],
+ "alguno": [
+  {
+   "score": 2,
+   "text": "אַל גּוּנוֹ",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אַלְגוּם",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אֶלְגָּנְטִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "עַל גּוּנִי",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אַלְגּוֹנְקִין",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 3,
+   "text": "ALGO = something → ALGUNO = some ONE / some",
+   "lang": "en"
   }
  ],
  "aquí": [
@@ -80,6 +173,36 @@
    "score": 2,
    "text": "aquí ≈ a key: 'here's the key'",
    "rejected": "only sound, no real image",
+   "lang": "en"
+  }
+ ],
+ "así": [
+  {
+   "score": 4,
+   "text": "עֲשִׂי! – 'עשי ככה!' אומרת המורה ומדגימה"
+  },
+  {
+   "score": 3,
+   "text": "עֲשִׂיתִי אותו ככה, בדיוק ככה"
+  },
+  {
+   "score": 2,
+   "text": "אָסִיר – ככה עם ידיים קשורות",
+   "rejected": "אסיר רק דומה לצליל ולא מוליך לכך"
+  },
+  {
+   "score": 2,
+   "text": "אַסִּי – אסי עשה את זה ככה",
+   "rejected": "שם פרטי, לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אַשְׂיר – ככה שרים",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 3,
+   "text": "a-SEE: look, like THIS",
    "lang": "en"
   }
  ],
@@ -143,6 +266,36 @@
    "lang": "en"
   }
  ],
+ "casa": [
+  {
+   "score": 3,
+   "text": "כִּסֵּא – בכל בית יש כיסא"
+  },
+  {
+   "score": 3,
+   "text": "כִּסָּה – הבית מכסה עליך"
+  },
+  {
+   "score": 2,
+   "text": "קֻפָּה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 2,
+   "text": "קָסָה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "קַסְטָה",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 4,
+   "text": "CASA → CAStle, CASino (a little house)",
+   "lang": "en"
+  }
+ ],
  "como": [
   {
    "score": 5,
@@ -200,6 +353,36 @@
    "lang": "en"
   }
  ],
+ "cosa": [
+  {
+   "score": 4,
+   "text": "כּוֹס – 'תביא לי את הדבר הזה... הכוס'"
+  },
+  {
+   "score": 3,
+   "text": "קוֹסֶם – הקוסם מעלים כל דבר"
+  },
+  {
+   "score": 2,
+   "text": "כּוֹסִית – דבר קטן",
+   "rejected": "סלנג"
+  },
+  {
+   "score": 2,
+   "text": "קוֹזָקִי",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "קוּסְקוּס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 3,
+   "text": "COSA Nostra = 'our THING'",
+   "lang": "en"
+  }
+ ],
  "creer": [
   {
    "score": 3,
@@ -231,6 +414,93 @@
    "lang": "en"
   }
  ],
+ "cuando": [
+  {
+   "score": 2,
+   "text": "קוֹוֶה – כשאתה קוֹוֶה, אתה שואל מתי",
+   "rejected": "הצליל רק חלקי"
+  },
+  {
+   "score": 2,
+   "text": "כְּוָנָה דוֹ – כשמכוונים לדו",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 1,
+   "text": "קוֹנְדוֹ",
+   "rejected": "לא עברית, ואין קשר לזמן"
+  },
+  {
+   "score": 1,
+   "text": "קוֹאֲלָה – כשהיא ישנה",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קְוָוָנְדָה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 4,
+   "text": "QUANDO: 'kwan-do' → wHEN-do? Italian and Latin 'quando' = when",
+   "lang": "en"
+  }
+ ],
+ "cómo": [
+  {
+   "score": 5,
+   "text": "כְּמוֹ – '¿cómo?' = איך? כְּמוֹ מה זה עובד?"
+  },
+  {
+   "score": 3,
+   "text": "קוֹמוֹדוֹ – איך הוא נכנס לחדר?"
+  },
+  {
+   "score": 2,
+   "text": "קוֹמָה – איך עולים לקומה?",
+   "rejected": "חלש"
+  },
+  {
+   "score": 2,
+   "text": "כּוֹמְתָּה – איך חובשים?",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 1,
+   "text": "קוֹמִיקְס",
+   "rejected": "אין קשר"
+  }
+ ],
+ "dar": [
+  {
+   "score": 4,
+   "text": "דּוֹרוֹן – נוֹתְנִים דורון; dar = לתת"
+  },
+  {
+   "score": 3,
+   "text": "מִי שֶׁדָּר בבית נותן שכר דירה"
+  },
+  {
+   "score": 2,
+   "text": "דַּרְדַּר – נותן דרדרים",
+   "rejected": "אין היגיון"
+  },
+  {
+   "score": 2,
+   "text": "דָּרוֹם – נותן חום",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 1,
+   "text": "אוֹדָר – נותן ריח",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 3,
+   "text": "DAR ≈ DOnor: a donor GIVES (dar, donate, data = 'things given')",
+   "lang": "en"
+  }
+ ],
  "de": [
   {
    "score": 4,
@@ -257,6 +527,36 @@
   {
    "score": 3,
    "text": "de- like in depart / derive: moving away FROM something",
+   "lang": "en"
+  }
+ ],
+ "deber": [
+  {
+   "score": 4,
+   "text": "דִּבַּרְתָּ? הבטחת? אז עכשיו אתה חַיָּב – deber"
+  },
+  {
+   "score": 3,
+   "text": "הַדּוֹבֵר חייב להופיע מול המצלמות כל בוקר"
+  },
+  {
+   "score": 2,
+   "text": "דֶּבֶר – מגפה שחייבים לברוח ממנה",
+   "rejected": "התמונה מפחידה ולא קשורה לחובה"
+  },
+  {
+   "score": 2,
+   "text": "דְּבַר ה' – דבר שחייבים לקיים",
+   "rejected": "דבר/דבר מבלבל עם 'לדבר'"
+  },
+  {
+   "score": 1,
+   "text": "דְּבוֹרָה חייבת לעבוד",
+   "rejected": "הצליל רחוק מדי"
+  },
+  {
+   "score": 5,
+   "text": "DEBt – deber: you OWE, you MUST pay",
    "lang": "en"
   }
  ],
@@ -291,6 +591,36 @@
    "lang": "en"
   }
  ],
+ "dejar": [
+  {
+   "score": 4,
+   "text": "דָּחָה – היא דחתה אותו ועזבה, ומאז הוא משאיר הכל"
+  },
+  {
+   "score": 3,
+   "text": "דֶּה־זָ'ה – 'שמה פה בפעם שעברה עזבתי את המעיל'"
+  },
+  {
+   "score": 2,
+   "text": "דַּחְקָה – עזב בדחקה",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 2,
+   "text": "דְּאָגָה – משאיר דאגות",
+   "rejected": "רק ה-ד משותפת"
+  },
+  {
+   "score": 1,
+   "text": "דֶּגֶל",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 2,
+   "text": "DÉJà vu: you LEFT something here before",
+   "lang": "en"
+  }
+ ],
  "del": [
   {
    "score": 3,
@@ -314,6 +644,98 @@
    "score": 1,
    "text": "דְּלִי",
    "rejected": "לא קשור"
+  }
+ ],
+ "dos": [
+  {
+   "score": 5,
+   "text": "דּוּ – דו־שיח, דו־קרב: שניים"
+  },
+  {
+   "score": 3,
+   "text": "שני דוֹסִים עם שתי כיפות"
+  },
+  {
+   "score": 2,
+   "text": "דּוֹשׁ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דּוֹס",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "דֹּאַר",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "DOS ≈ DUO, DUal: two",
+   "lang": "en"
+  }
+ ],
+ "día": [
+  {
+   "score": 3,
+   "text": "דַּי! – יום שלם עבר, די כבר"
+  },
+  {
+   "score": 2,
+   "text": "דַּיָּה – עפה כל היום",
+   "rejected": "חלש"
+  },
+  {
+   "score": 2,
+   "text": "דְּיוֹ – כותב יומן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דִּיאֵטָה",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "דָּיָג",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "DÍA → DIAry, DAIly: about the DAY",
+   "lang": "en"
+  }
+ ],
+ "dónde": [
+  {
+   "score": 3,
+   "text": "בתוך d-ÓN-de מסתתר אָן – לְאָן? אֵיפֹה?"
+  },
+  {
+   "score": 2,
+   "text": "דּוֹן – איפה הדון?",
+   "rejected": "שם"
+  },
+  {
+   "score": 1,
+   "text": "דוֹנָם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דּוֹנֶט",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דּוֹנְדוֹן",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 2,
+   "text": "DONDE? 'Don, where are you?'",
+   "lang": "en"
   }
  ],
  "el": [
@@ -340,6 +762,31 @@
    "score": 1,
    "text": "אֵילַת",
    "rejected": "שרירותי"
+  }
+ ],
+ "ella": [
+  {
+   "score": 5,
+   "text": "אֵלָה – היא, אלה, האלה היוונייה"
+  },
+  {
+   "score": 3,
+   "text": "אֶלָּה – הנה היא"
+  },
+  {
+   "score": 2,
+   "text": "אֵלּוּ",
+   "rejected": "רבים"
+  },
+  {
+   "score": 2,
+   "text": "אֵיָּה – איפה היא",
+   "rejected": "צליל קרוב (אֵיָה) אבל משמעות אחרת"
+  },
+  {
+   "score": 1,
+   "text": "עֵילָה",
+   "rejected": "אין קשר"
   }
  ],
  "en": [
@@ -370,6 +817,65 @@
    "score": 4,
    "text": "en ≈ in: en casa = in the house",
    "lang": "en"
+  }
+ ],
+ "encontrar": [
+  {
+   "score": 2,
+   "text": "אֵין קוֹנְטְרָה",
+   "rejected": "לא עברית"
+  },
+  {
+   "score": 1,
+   "text": "קוֹנְטְרַבָּס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֶנְקוֹר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוּנְטְרֵס",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אָן קוֹנְטְרָה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 5,
+   "text": "ENCOUNTER: to meet, to find",
+   "lang": "en"
+  }
+ ],
+ "entonces": [
+  {
+   "score": 2,
+   "text": "אַנְטוֹן, סֶס! – 'אז מה?'",
+   "rejected": "לא מילים"
+  },
+  {
+   "score": 1,
+   "text": "אֶנְטוּזְיָאזְם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אַנְטֶנָּה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "תְּנוֹעוֹת",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֶתְנוֹן",
+   "rejected": "אין קשר"
   }
  ],
  "ese": [
@@ -504,6 +1010,38 @@
    "rejected": "לא קשור"
   }
  ],
+ "gracias": [
+  {
+   "score": 2,
+   "text": "גָּרַסְתִּי – תודה שאמרת",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 2,
+   "text": "גְּרָסָה – תודה על הגרסה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "גְּרַצְיָה",
+   "rejected": "שם"
+  },
+  {
+   "score": 1,
+   "text": "גָּרִיס",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "גֵּרָשׁ",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 4,
+   "text": "GRACias ≈ saying GRACE (thanking before a meal)",
+   "lang": "en"
+  }
+ ],
  "haber": [
   {
    "score": 4,
@@ -534,6 +1072,36 @@
    "lang": "en"
   }
  ],
+ "hablar": [
+  {
+   "score": 5,
+   "text": "הַבְּלָה־בְּלָה – מדברים ומדברים בלי סוף"
+  },
+  {
+   "score": 4,
+   "text": "הֶבֶל – מְדַבֵּר הֲבָלִים"
+  },
+  {
+   "score": 2,
+   "text": "אַבְלָה – מדברת בשבעה",
+   "rejected": "עצוב ולא נחוץ"
+  },
+  {
+   "score": 2,
+   "text": "חַבְלָן – מדבר על פיצוץ",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 1,
+   "text": "הַבָּלוֹן מדבר",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "HABLAR = 'blah-blah': talking",
+   "lang": "en"
+  }
+ ],
  "hacer": [
   {
    "score": 4,
@@ -557,6 +1125,68 @@
    "score": 1,
    "text": "אוֹסְקָר",
    "rejected": "לא קשור"
+  }
+ ],
+ "hola": [
+  {
+   "score": 3,
+   "text": "חוֹלָה? – 'הוֹלָה! את חולה?'"
+  },
+  {
+   "score": 2,
+   "text": "הוֹלֵךְ – שלום ושלום",
+   "rejected": "חלש"
+  },
+  {
+   "score": 2,
+   "text": "אוֹלָה – גלשן קורא שלום לגל",
+   "rejected": "לא עברית"
+  },
+  {
+   "score": 1,
+   "text": "עוֹלָה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "חוּלָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 5,
+   "text": "HOLA ≈ HELLO",
+   "lang": "en"
+  }
+ ],
+ "hombre": [
+  {
+   "score": 3,
+   "text": "הַמְבּוּרְגֶּר – הגבר מזמין עוד המבורגר"
+  },
+  {
+   "score": 2,
+   "text": "הוֹמוֹ סַפְּיֶנְס",
+   "rejected": "רק ה'הומ' משותף"
+  },
+  {
+   "score": 2,
+   "text": "אַמְבַּר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "חוֹמֶר",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "הוֹמְבְּרֶה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 4,
+   "text": "HOMBRE: the cowboy-movie word for a tough MAN (Latin homo)",
+   "lang": "en"
   }
  ],
  "ir": [
@@ -635,6 +1265,67 @@
    "rejected": "לא קשור"
   }
  ],
+ "llamar": [
+  {
+   "score": 4,
+   "text": "יֹאמַר – מה שהוא יֹאמַר, ככה יקראו לך"
+  },
+  {
+   "score": 3,
+   "text": "יָם – קורא לך מהים: יָמָר!"
+  },
+  {
+   "score": 2,
+   "text": "לָמָּה? – קורא ושואל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "יַמְאָר",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "יָאמִי",
+   "rejected": "לא עברית"
+  },
+  {
+   "score": 2,
+   "text": "a LLAMA CALLs you",
+   "lang": "en"
+  }
+ ],
+ "llevar": [
+  {
+   "score": 3,
+   "text": "יוֹבֵל – נשאו את הגביע בחגיגת היובל"
+  },
+  {
+   "score": 2,
+   "text": "יְבוּא – לוקחים יבוא",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 2,
+   "text": "יַבֶּלֶת",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "יֵבֶא",
+   "rejected": "לא ברור"
+  },
+  {
+   "score": 1,
+   "text": "לֵבָב",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 4,
+   "text": "LEVER: it CARRIES the weight",
+   "lang": "en"
+  }
+ ],
  "lo": [
   {
    "score": 4,
@@ -689,6 +1380,38 @@
    "lang": "en"
   }
  ],
+ "mejor": [
+  {
+   "score": 2,
+   "text": "מְחוֹרָר – טוב יותר בלי חורים",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 2,
+   "text": "מַחֲזוֹר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מֶח וֹר",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "מֶחֶר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מָגוֹר",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 3,
+   "text": "MEJOR ≈ MAJOR: the bigger, better one (meliorate = make better)",
+   "lang": "en"
+  }
+ ],
  "mi": [
   {
    "score": 3,
@@ -719,6 +1442,93 @@
    "lang": "en"
   }
  ],
+ "mirar": [
+  {
+   "score": 4,
+   "text": "מַרְאָה – מסתכלים במראה"
+  },
+  {
+   "score": 2,
+   "text": "מִירָה – מירה מסתכלת מהחלון",
+   "rejected": "שם פרטי"
+  },
+  {
+   "score": 2,
+   "text": "מִירוֹן – מסתכלים מההר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 2,
+   "text": "מִירְפֶּסֶת – מסתכלים",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מָרָק",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "MIRror: you LOOK into it",
+   "lang": "en"
+  }
+ ],
+ "mucho": [
+  {
+   "score": 4,
+   "text": "מָאצ'וֹ – גבר מאצ'ו עם המון שרירים"
+  },
+  {
+   "score": 2,
+   "text": "מוּצָא – מצאתי הרבה",
+   "rejected": "צליל קרוב מדי לא"
+  },
+  {
+   "score": 2,
+   "text": "מְשׁוּחָה",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "מוּצְ'קָה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "מָחוֹק",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "MUCHo ≈ MUCH",
+   "lang": "en"
+  }
+ ],
+ "muy": [
+  {
+   "score": 4,
+   "text": "מוּאַי תַּאי – אגרוף תאילנדי מאוד מאוד כואב"
+  },
+  {
+   "score": 3,
+   "text": "מוּ־אוֹד: muy ו'מאוד' מתחילות באותו 'מוּ'"
+  },
+  {
+   "score": 2,
+   "text": "מוּאִי – פרה שמוּ־ת מאוד",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 2,
+   "text": "מוֹי – הים (ברוסית)",
+   "rejected": "לא עברית"
+  },
+  {
+   "score": 1,
+   "text": "מָוֶת מאוד",
+   "rejected": "שלילי ולא קשור"
+  }
+ ],
  "más": [
   {
    "score": 5,
@@ -746,6 +1556,69 @@
   {
    "score": 3,
    "text": "más ≈ max: more and more, up to the max",
+   "lang": "en"
+  }
+ ],
+ "nada": [
+  {
+   "score": 3,
+   "text": "נָדַד – נדד כל היום ולא מצא כלום"
+  },
+  {
+   "score": 2,
+   "text": "נִדָּה – אף אחד לא מדבר איתו, כלום",
+   "rejected": "שלילי וחלש"
+  },
+  {
+   "score": 2,
+   "text": "נַדְנֵדָה – ריקה, אין עליה כלום",
+   "rejected": "רק ה-נד משותף"
+  },
+  {
+   "score": 1,
+   "text": "נָדָא",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "נֶדֶר",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 5,
+   "text": "NADA: used in English too – 'zip, zero, nada'",
+   "lang": "en"
+  }
+ ],
+ "necesitar": [
+  {
+   "score": 2,
+   "text": "נֶצַח – צריך את זה לנצח",
+   "rejected": "רק ההתחלה"
+  },
+  {
+   "score": 2,
+   "text": "נְסִיסִים",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "נֵס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "נְסִיעָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "נְשִׂיא",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "NECESSary: what you NEED",
    "lang": "en"
   }
  ],
@@ -779,6 +1652,156 @@
    "lang": "en"
   }
  ],
+ "nos": [
+  {
+   "score": 4,
+   "text": "נוֹסְעִים – אותנו לוקחים, אנחנו נוסעים"
+  },
+  {
+   "score": 3,
+   "text": "נוֹסָף – תוסיף גם אותנו"
+  },
+  {
+   "score": 2,
+   "text": "נוֹס – נס קטן לנו",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 2,
+   "text": "נִסְנַס",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "נוֹזְלִים לנו",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 3,
+   "text": "NOS → Cosa NOStra: 'our thing' (us)",
+   "lang": "en"
+  }
+ ],
+ "nuestro": [
+  {
+   "score": 2,
+   "text": "נוּ, אֶסְטְרוֹ",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "נוּסָח שלנו",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֶסְטְרוֹגֶן",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "נוּ, סְטוֹרִי",
+   "rejected": "לא עברית"
+  },
+  {
+   "score": 1,
+   "text": "נֶסְטוֹר",
+   "rejected": "שם"
+  },
+  {
+   "score": 5,
+   "text": "Cosa NOSTRA = 'OUR thing'",
+   "lang": "en"
+  }
+ ],
+ "nunca": [
+  {
+   "score": 2,
+   "text": "נוּנְקָה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "נוּן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "נָקָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "נוּנֶּה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "נוּקְבָה",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 2,
+   "text": "NUNca ≈ NONE times",
+   "lang": "en"
+  }
+ ],
+ "o": [
+  {
+   "score": 5,
+   "text": "אוֹ – בדיוק כמו בעברית: זה אוֹ זה"
+  },
+  {
+   "score": 2,
+   "text": "אוֹר או חושך",
+   "rejected": "תוספת מיותרת"
+  },
+  {
+   "score": 1,
+   "text": "אוֹי",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "עוֹ",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אוֹב",
+   "rejected": "אין קשר"
+  }
+ ],
+ "otro": [
+  {
+   "score": 4,
+   "text": "אוֹטוֹ־רוֹ – האוטו שלי התקלקל, תביא אוטו אחר"
+  },
+  {
+   "score": 3,
+   "text": "אוֹתוֹ? לא אותו – אחר!"
+  },
+  {
+   "score": 2,
+   "text": "אוֹטְרִיָּה",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 2,
+   "text": "אוֹצָר אחר",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 1,
+   "text": "עוֹטֶרֶת",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "OTRO ≈ OTheR",
+   "lang": "en"
+  }
+ ],
  "para": [
   {
    "score": 4,
@@ -802,6 +1825,98 @@
    "score": 1,
    "text": "פַּרְמֶזָן",
    "rejected": "לא קשור"
+  }
+ ],
+ "parecer": [
+  {
+   "score": 3,
+   "text": "פַּרְצוּף – מהפרצוף שלו נראה ש..."
+  },
+  {
+   "score": 2,
+   "text": "פָּרָס – נראה פרס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 2,
+   "text": "פְּרֵסֶר",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "פַּרְסָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פָּרֹכֶת",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 4,
+   "text": "apPEAR → PARECER: to seem",
+   "lang": "en"
+  }
+ ],
+ "pasar": [
+  {
+   "score": 5,
+   "text": "פֶּסַח – passover: המלאך פָּסַח ועבר על הבתים"
+  },
+  {
+   "score": 3,
+   "text": "פָּסָע – פוסע ועובר"
+  },
+  {
+   "score": 2,
+   "text": "פָּסוּל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 2,
+   "text": "פָּסָג'",
+   "rejected": "לא מילה עברית"
+  },
+  {
+   "score": 1,
+   "text": "פַּסָּל",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "PASAR ≈ PASS (and 'what's passing?' = what's happening)",
+   "lang": "en"
+  }
+ ],
+ "pensar": [
+  {
+   "score": 4,
+   "text": "פָּנָס – חושבים, ופנס נדלק מעל הראש"
+  },
+  {
+   "score": 2,
+   "text": "פֶּנְסְיָה – חושב על הפנסיה",
+   "rejected": "צליל קרוב אבל לא מתאים לרמה"
+  },
+  {
+   "score": 2,
+   "text": "פִּינְצֶטָה",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "פַּנְסָר",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "פֶּנְס",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "PENSive: lost in thought",
+   "lang": "en"
   }
  ],
  "pero": [
@@ -890,6 +2005,36 @@
    "lang": "en"
   }
  ],
+ "porque": [
+  {
+   "score": 3,
+   "text": "פּוֹרֵק – אני פורק את הארגזים כי הם כבדים"
+  },
+  {
+   "score": 3,
+   "text": "¿por qué? – למה? – porque! – כי! תשובה מוכנה בתוך השאלה"
+  },
+  {
+   "score": 2,
+   "text": "פּוּרִים – כי מתחפשים",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 2,
+   "text": "פֶּרַח – כי אוהב",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פּוֹרְשֶׁה",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 3,
+   "text": "por qué? – porque! 'for what? – for THAT'",
+   "lang": "en"
+  }
+ ],
  "que": [
   {
    "score": 4,
@@ -940,6 +2085,31 @@
    "score": 1,
    "text": "כָּרִיךְ",
    "rejected": "לא קשור"
+  }
+ ],
+ "quién": [
+  {
+   "score": 4,
+   "text": "קַיִן – 'מי עשה את זה?' – קין!"
+  },
+  {
+   "score": 3,
+   "text": "קִיֶּם – מי קיים?"
+  },
+  {
+   "score": 2,
+   "text": "כִּי אֵין – מי?",
+   "rejected": "מאולץ"
+  },
+  {
+   "score": 1,
+   "text": "קְוִין",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 1,
+   "text": "קִינָה",
+   "rejected": "רחוק"
   }
  ],
  "qué": [
@@ -1022,6 +2192,36 @@
    "score": 1,
    "text": "סֶלַע",
    "rejected": "לא קשור"
+  }
+ ],
+ "sentir": [
+  {
+   "score": 4,
+   "text": "סֶנְטִימֶנְטִים – מרגיש הכל"
+  },
+  {
+   "score": 4,
+   "text": "סַנְטִימֶטֶר – מרגיש כל סנטימטר בגוף"
+  },
+  {
+   "score": 2,
+   "text": "סַנְטֵר – מרגיש בסנטר",
+   "rejected": "חלש"
+  },
+  {
+   "score": 2,
+   "text": "סֶנְטֶר – השחקן מרגיש לחץ",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "סַנְדָּל",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "SENTIR ≈ SENTIment, SENse – to feel",
+   "lang": "en"
   }
  ],
  "ser": [
@@ -1158,6 +2358,37 @@
    "lang": "en"
   }
  ],
+ "tan": [
+  {
+   "score": 3,
+   "text": "תֵּן – 'תן לי כל כך הרבה!'"
+  },
+  {
+   "score": 2,
+   "text": "טַן – שיזוף כל כך",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "תַּנִּין כל כך גדול",
+   "rejected": "תוספת"
+  },
+  {
+   "score": 1,
+   "text": "טַנְק",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "תָּן",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 3,
+   "text": "You're SO TAN! – tan = so",
+   "lang": "en"
+  }
+ ],
  "te": [
   {
    "score": 5,
@@ -1211,6 +2442,37 @@
    "score": 1,
    "text": "טֶנִיס",
    "rejected": "לא קשור"
+  }
+ ],
+ "tiempo": [
+  {
+   "score": 4,
+   "text": "טֶמְפּוֹ – הזמן רץ בטמפו מהיר"
+  },
+  {
+   "score": 2,
+   "text": "טִמְפּוֹן",
+   "rejected": "לא קשור"
+  },
+  {
+   "score": 2,
+   "text": "תִּיק פּוֹ",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "טֶמְפֶּרָטוּרָה",
+   "rejected": "מבלבל עם מזג אוויר"
+  },
+  {
+   "score": 1,
+   "text": "טַמְפּוֹן",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "TEMPO, TEMPorary: about TIME",
+   "lang": "en"
   }
  ],
  "todo": [
@@ -1268,6 +2530,36 @@
    "rejected": "לא קשור"
   }
  ],
+ "tú": [
+  {
+   "score": 4,
+   "text": "אַ־תּוּ: tú הוא סוף המילה 'אתה' בלי ה־אַ"
+  },
+  {
+   "score": 3,
+   "text": "תּוּ – התו המוזיקלי שלך: אתה"
+  },
+  {
+   "score": 2,
+   "text": "תּוּתִי – אתה תותי",
+   "rejected": "אין הגיון"
+  },
+  {
+   "score": 2,
+   "text": "טוּ־טוּ – אתה הרכבת",
+   "rejected": "ילדותי"
+  },
+  {
+   "score": 1,
+   "text": "תּוּגָה",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 5,
+   "text": "tú = THOU (old English 'you')",
+   "lang": "en"
+  }
+ ],
  "un": [
   {
    "score": 3,
@@ -1296,6 +2588,69 @@
   {
    "score": 3,
    "text": "un ≈ one: un libro = one (a) book",
+   "lang": "en"
+  }
+ ],
+ "usted": [
+  {
+   "score": 2,
+   "text": "אוּסְטָז",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אוּסְטְרָלִי",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "אוֹסְטֶד",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "עוּסְטֶת",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "אֲסְטִי",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 3,
+   "text": "Usted came from 'vuestra merced' = 'Your Grace'",
+   "lang": "en"
+  }
+ ],
+ "venir": [
+  {
+   "score": 3,
+   "text": "בַּנִּיר – 'בוא אליי, אני בַּנִּיר!' צועק החקלאי"
+  },
+  {
+   "score": 2,
+   "text": "בֵּן נִיר – בן, בוא",
+   "rejected": "שם"
+  },
+  {
+   "score": 2,
+   "text": "וֶנְטִילָטוֹר בא",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בֶּנְזִין",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 1,
+   "text": "וִינֶר",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 4,
+   "text": "VENue / conVENe: where people COME together",
    "lang": "en"
   }
  ],
@@ -1329,6 +2684,94 @@
    "lang": "en"
   }
  ],
+ "verdad": [
+  {
+   "score": 4,
+   "text": "וֶרֶד – ורד אמיתי, לא מפלסטיק"
+  },
+  {
+   "score": 2,
+   "text": "וַרְדָּה",
+   "rejected": "שם"
+  },
+  {
+   "score": 2,
+   "text": "בַּרְדָּס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "וֶרְדִּי",
+   "rejected": "שם"
+  },
+  {
+   "score": 1,
+   "text": "וְרָד",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 5,
+   "text": "VERDict, VERify: about the TRUTH",
+   "lang": "en"
+  }
+ ],
+ "vez": [
+  {
+   "score": 3,
+   "text": "וֶסֶת – פַּעַם בחודש, כל פעם מחדש"
+  },
+  {
+   "score": 2,
+   "text": "בֵּיצָה – פעם אחת, פעם שתיים",
+   "rejected": "צליל רחוק"
+  },
+  {
+   "score": 2,
+   "text": "וָוִים – כל פעם נתקע",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בֶּסֶס",
+   "rejected": "לא מילה"
+  },
+  {
+   "score": 1,
+   "text": "וֶזְ",
+   "rejected": "לא מילה"
+  }
+ ],
+ "volver": [
+  {
+   "score": 3,
+   "text": "בּוֹ לַבָּר – חוזרים בּוֹ לַבָּר כל ערב"
+  },
+  {
+   "score": 2,
+   "text": "וּלְבַר",
+   "rejected": "לא ברור"
+  },
+  {
+   "score": 2,
+   "text": "בּוֹלְבּוּל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "וּוֹלְבוֹ",
+   "rejected": "מותג"
+  },
+  {
+   "score": 1,
+   "text": "פֶּלֶפֶל",
+   "rejected": "אין קשר"
+  },
+  {
+   "score": 4,
+   "text": "reVOLVE / reVOLVER: it turns round and COMES BACK",
+   "lang": "en"
+  }
+ ],
  "y": [
   {
    "score": 4,
@@ -1353,6 +2796,36 @@
    "score": 1,
    "text": "יַיִן",
    "rejected": "אין קשר"
+  }
+ ],
+ "ya": [
+  {
+   "score": 5,
+   "text": "יָאללה! – ya: כבר! עכשיו!"
+  },
+  {
+   "score": 3,
+   "text": "יָא – 'יא, כבר הגעת?'"
+  },
+  {
+   "score": 2,
+   "text": "יָאנְקִי כבר בא",
+   "rejected": "תוספת מיותרת"
+  },
+  {
+   "score": 2,
+   "text": "יַעַן – כבר",
+   "rejected": "מילה ארכאית"
+  },
+  {
+   "score": 1,
+   "text": "יָיִן כבר נשפך",
+   "rejected": "צליל שונה"
+  },
+  {
+   "score": 3,
+   "text": "YA? YEAH, already!",
+   "lang": "en"
   }
  ],
  "yo": [
@@ -1383,6 +2856,31 @@
    "score": 3,
    "text": "Yo! It's ME, I'm here",
    "lang": "en"
+  }
+ ],
+ "él": [
+  {
+   "score": 4,
+   "text": "אֵל – 'הוא' של המיתולוגיה; עם הכובע (ניקוד) זה הוא"
+  },
+  {
+   "score": 3,
+   "text": "אֵלִי – הוא, אלי, בא"
+  },
+  {
+   "score": 2,
+   "text": "אֵלָה – אבל זו היא",
+   "rejected": "מבלבל עם ella"
+  },
+  {
+   "score": 2,
+   "text": "עַל – הוא על הגג",
+   "rejected": "תמונה ריקה"
+  },
+  {
+   "score": 1,
+   "text": "אֶל",
+   "rejected": "מילת יחס, מבלבל"
   }
  ]
 }

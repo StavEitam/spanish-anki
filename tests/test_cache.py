@@ -15,9 +15,9 @@ def test_committed_cache_is_valid():
 def test_validation_catches_problems():
     bad = {"entries": {
         "Casa": {"pos": "noun", "he": "בית", "mnemonics": ["א"]},
-        "perro": {"pos": "animal", "he": "dog", "mnemonics": []},
+        "perro": {"pos": "animal", "he": "dog", "mnemonics": ["a", "b", "c", "d"]},
         "gato": {"pos": "noun", "he": "חתול", "mnemonics": ["חתול", "חתול"]},
     }}
     errs = "\n".join(validate(bad))
     assert "lowercase" in errs and "pos" in errs and "Hebrew" in errs
-    assert "1-3" in errs and "differ" in errs
+    assert "0-3" in errs and "differ" in errs

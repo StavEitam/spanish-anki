@@ -27,7 +27,7 @@ def main(path: str) -> None:
     for lemma, b in batch.items():
         lemma = str(lemma)
         cands = [{"score": c[0], "text": c[1], **({"rejected": c[2]} if len(c) > 2 else {})}
-                 for c in b["candidates"]]
+                 for c in b.get("candidates", [])]
         keep = sorted((c for c in cands if c["score"] >= KEEP_MIN_SCORE and "rejected" not in c),
                       key=lambda c: -c["score"])[:3]
         old = entries["entries"].get(lemma, {})
@@ -53,7 +53,7 @@ def main(path: str) -> None:
                         encoding="utf-8")
     n = [len(e["mnemonics"]) for e in entries["entries"].values()]
     print(f"{len(entries['entries'])} entries; mnemonics per word: "
-          + ", ".join(f"{k}→{n.count(k)}" for k in (3, 2, 1)))
+          + ", ".join(f"{k}→{n.count(k)}" for k in (3, 2, 1, 0)))
 
 
 if __name__ == "__main__":
