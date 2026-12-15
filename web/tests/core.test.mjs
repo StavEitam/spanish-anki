@@ -201,3 +201,26 @@ test("search finds lemmas without accents, by conjugated form, Hebrew and Englis
   assert.equal(core.search(deck, "blanca")[0].lemma, "blanco");
   assert.deepEqual(core.search(deck, ""), []);
 });
+
+test("introduced word is checked after a gap, sooner when nothing else is left", () => {
+  const deck = { words: [
+    { lemma: "a", rank: 10, he: "א", clozes: [], pos: "noun" },
+    { lemma: "b", rank: 11, he: "ב", clozes: [], pos: "noun" },
+  ], coverage: [10, 11], lessons: [] };
+  const s = core.emptyState(); s.level = 1;
+  const t0 = new Date(2026, 0, 1, 10, 0, 0);
+  const first = core.nextItem(s, deck, t0);
+  assert.equal(first.kind, "new");
+  core.introduceWord(s, first.word.lemma, t0);
+  const second = core.nextItem(s, deck, new Date(t0.getTime() + 5000));
+  assert.equal(second.kind, "new");                     // check waits; next new word first
+  assert.notEqual(second.word.lemma, first.word.lemma);
+  core.introduceWord(s, second.word.lemma, new Date(t0.getTime() + 5000));
+  const third = core.nextItem(s, deck, new Date(t0.getTime() + 10000));
+  assert.equal(third.kind, "check");                    // nothing else left: check now
+  assert.equal(third.word.lemma, first.word.lemma);     // oldest first
+  const later = core.nextItem(s, deck, new Date(t0.getTime() + core.CHECK_GAP_MS + 1));
+  assert.equal(later.kind, "check");
+  const plan = core.todayPlan(s, t0);
+  assert.equal(plan.checks, 2);
+});

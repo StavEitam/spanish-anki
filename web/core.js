@@ -91,6 +91,27 @@ export function today(now = new Date()) {
 
 // Next thing to study: the most overdue card, else a new word (respecting the
 // daily limit and the user's level), else null.
+export const CHECK_GAP_MS = 45_000;
+
+// Introduce a new word: counts toward today's new words; its first test comes later.
+export function introduceWord(state, lemma, now = new Date()) {
+  if (state.introduced.includes(lemma)) return;
+  state.introduced.push(lemma);
+  (state.seenAt ??= {})[lemma] = now.getTime();
+  const t = today(now);
+  state.newLog = state.newLog.date === t ? { date: t, count: state.newLog.count + 1 } : { date: t, count: 1 };
+}
+
+// Today's progress: cards done today and what is left (due now + checks + new words).
+export function todayPlan(state, now = new Date()) {
+  const done = state.days?.[today(now)] || 0;
+  const due = Object.values(state.cards).filter((c) => new Date(c.due) <= now).length;
+  const checks = state.introduced.filter((l) => !state.cards[`${l}|r`] && state.seenAt?.[l]).length;
+  const newToday = state.newLog.date === today(now) ? state.newLog.count : 0;
+  const fresh = Math.max(0, state.settings.newPerDay - newToday);
+  return { done, left: due + checks + fresh, due, checks, fresh };
+}
+
 export function nextItem(state, deck, now = new Date()) {
   const byLemma = new Map(deck.words.map((w) => [w.lemma, w]));
   let best = null;
@@ -98,19 +119,30 @@ export function nextItem(state, deck, now = new Date()) {
     const due = new Date(c.due);
     if (due <= now && (!best || due < best.due)) best = { id, due };
   }
-  // newly unlocked cards of introduced words are due immediately
+  // A new word is first introduced (shown with its meaning, no test). Its first
+  // test ("check") comes a little later, after other cards, so it is a real recall.
+  // Cards unlocked later (production, cloze) are due immediately.
+  let check = null;
   for (const lemma of state.introduced) {
     const w = byLemma.get(lemma);
     if (!w) continue;
     for (const id of unlockedCardIds(w, state.cards)) {
-      if (!state.cards[id]) return { kind: "unlocked", id, word: w };
+      if (state.cards[id]) continue;
+      if (id.endsWith("|r")) {
+        const t = state.seenAt?.[lemma];
+        const item = { kind: "check", id, word: w };
+        if (t && now - t < CHECK_GAP_MS) { if (!check || t < check.t) check = { ...item, t }; continue; }
+        return item;
+      }
+      return { kind: "unlocked", id, word: w };
     }
   }
+  const strip = (c) => c && { kind: c.kind, id: c.id, word: c.word };
   if (best) return { kind: "review", id: best.id, word: byLemma.get(best.id.split("|")[0]) };
   const newToday = state.newLog.date === today(now) ? state.newLog.count : 0;
-  if (newToday >= state.settings.newPerDay) return { kind: "limit" };
+  if (newToday >= state.settings.newPerDay) return strip(check) || { kind: "limit" };
   const w = nextNewWord(state, deck);
-  if (!w) return { kind: "end", coverage: Math.max(0, ...deck.coverage) };
+  if (!w) return strip(check) || { kind: "end", coverage: Math.max(0, ...deck.coverage) };
   return { kind: "new", id: `${w.lemma}|r`, word: w };
 }
 
@@ -205,7 +237,7 @@ export function snapshot(state, id) {
   return JSON.parse(JSON.stringify({
     id, card: state.cards[id] ?? null, introduced: state.introduced.includes(lemma), lemma,
     known: !!state.known[lemma], newLog: state.newLog, fe: state.firstExposures.length,
-    reviews: state.reviews, days: state.days || {},
+    reviews: state.reviews, days: state.days || {}, seenAt: state.seenAt?.[lemma] ?? null,
   }));
 }
 export function restore(state, s) {
@@ -216,6 +248,8 @@ export function restore(state, s) {
   state.firstExposures = state.firstExposures.slice(0, s.fe);
   state.reviews = s.reviews;
   state.days = s.days;
+  state.seenAt ??= {};
+  if (s.seenAt == null) delete state.seenAt[s.lemma]; else state.seenAt[s.lemma] = s.seenAt;
 }
 
 // ---------------------------------------------------------------- dictionary
