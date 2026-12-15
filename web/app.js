@@ -11,7 +11,7 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderStats(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} renderStats(); }
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
