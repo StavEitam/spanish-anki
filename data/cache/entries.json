@@ -457,6 +457,20 @@
     "AERO-PUERTO = AIR-PORT"
    ]
   },
+  "afortunado": {
+   "pos": "adj",
+   "he": "בר מזל",
+   "he_note": "¡qué afortunado! = איזה מזל יש לך! · la fortuna = המזל, ההון · por fortuna = למרבה המזל",
+   "en": "lucky",
+   "example_id": 1296714,
+   "theme": "feelings",
+   "mnemonics": [
+    "פוֹרְטוּנָה – אלת המזל"
+   ],
+   "mnemonics_en": [
+    "AFORTUNADO ~ FORTUNATE"
+   ]
+  },
   "afuera": {
    "pos": "adv",
    "he": "בחוץ, החוצה",
@@ -619,6 +633,20 @@
    "theme": "wants",
    "mnemonics": []
   },
+  "alcohol": {
+   "pos": "noun",
+   "he": "אלכוהול",
+   "he_note": "no bebo alcohol = אני לא שותה אלכוהול · alcohólico = אלכוהוליסט",
+   "en": "alcohol",
+   "example_id": 478023,
+   "theme": "food",
+   "mnemonics": [
+    "אַלְכּוֹהוֹל – אותה מילה"
+   ],
+   "mnemonics_en": [
+    "ALCOHOL = ALCOHOL"
+   ]
+  },
   "alegrar": {
    "pos": "verb",
    "he": "לשמח; לשמוח (alegrarse)",
@@ -682,6 +710,20 @@
    "mnemonics": [],
    "mnemonics_en": [
     "ALGO = something → ALGUNO = some ONE / some"
+   ]
+  },
+  "alimentar": {
+   "pos": "verb",
+   "he": "להאכיל, להזין",
+   "he_note": "alimentar al perro = להאכיל את הכלב · el alimento = המזון · alimentación = תזונה",
+   "en": "to feed",
+   "example_id": 1337522,
+   "theme": "food",
+   "mnemonics": [
+    "אָלִימֶנְטִים – מזונות (לילדים)"
+   ],
+   "mnemonics_en": [
+    "ALIMENTAR ~ ALIMENTARY (canal), ALIMONY"
    ]
   },
   "allá": {
@@ -908,6 +950,18 @@
     "ANTE ~ ANTE-, ANTERIOR, ANTEchamber: BEFORE"
    ]
   },
+  "anterior": {
+   "pos": "adj",
+   "he": "קודם, הקודם",
+   "he_note": "la noche anterior = הלילה שלפני · el año anterior = השנה הקודמת · siguiente = הבא",
+   "en": "previous",
+   "example_id": 4317940,
+   "theme": "time",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ANTERIOR ~ ANTERIOR, ANTE (before)"
+   ]
+  },
   "antes": {
    "pos": "adv",
    "he": "לפני; קודם",
@@ -983,6 +1037,15 @@
    "en": "to bet",
    "example_id": 1267330,
    "theme": "fun",
+   "mnemonics": []
+  },
+  "apoyar": {
+   "pos": "verb",
+   "he": "לתמוך; להישען",
+   "he_note": "te apoyo = אני תומך בך · apoyarse en = להישען על · el apoyo = התמיכה",
+   "en": "to support; to lean",
+   "example_id": 7947377,
+   "theme": "people",
    "mnemonics": []
   },
   "apoyo": {
@@ -1070,6 +1133,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "a-REGLAR: make it REGULAR again = FIX"
+   ]
+  },
+  "arrestar": {
+   "pos": "verb",
+   "he": "לעצור (משטרה)",
+   "he_note": "está arrestado = אתה עצור · el arresto = המעצר · = detener",
+   "en": "to arrest",
+   "example_id": 358269,
+   "theme": "crime",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ARRESTAR = ARREST"
    ]
   },
   "arriba": {
@@ -1220,6 +1295,18 @@
    "theme": "feelings",
    "mnemonics": []
   },
+  "asumir": {
+   "pos": "verb",
+   "he": "לקחת על עצמו; להניח",
+   "he_note": "asumir la responsabilidad = לקחת אחריות · asumir el mando = לקבל פיקוד · asumo que = אני מניח ש־",
+   "en": "to take on; to assume",
+   "example_id": 8955321,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ASUMIR = ASSUME"
+   ]
+  },
   "asunto": {
    "pos": "noun",
    "he": "עניין, נושא",
@@ -1300,6 +1387,20 @@
    ],
    "mnemonics_en": [
     "ATENCIÓN = ATTENTION"
+   ]
+  },
+  "atractivo": {
+   "pos": "adj",
+   "he": "מושך, אטרקטיבי",
+   "he_note": "es muy atractiva = היא מאוד מושכת · el atractivo = הקסם, המשיכה · atraer = למשוך",
+   "en": "attractive",
+   "example_id": 632409,
+   "theme": "feelings",
+   "mnemonics": [
+    "אַטְרַקְטִיבִי – אותה מילה"
+   ],
+   "mnemonics_en": [
+    "ATRACTIVO = ATTRACTIVE"
    ]
   },
   "atrapar": {
@@ -1392,6 +1493,20 @@
    ],
    "mnemonics_en": [
     "AUTORIDAD ~ AUTHORITY"
+   ]
+  },
+  "avanzar": {
+   "pos": "verb",
+   "he": "להתקדם",
+   "he_note": "¡avanza! = תתקדם! · avanzado = מתקדם · el avance = ההתקדמות",
+   "en": "to advance",
+   "example_id": 329815,
+   "theme": "doing",
+   "mnemonics": [
+    "אַוַנְגָּרְד – מתקדם, חלוצי"
+   ],
+   "mnemonics_en": [
+    "AVANZAR ~ ADVANCE"
    ]
   },
   "aventura": {
@@ -1633,6 +1748,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "BARCO ~ BARGE, emBARK"
+   ]
+  },
+  "barrio": {
+   "pos": "noun",
+   "he": "שכונה",
+   "he_note": "mi barrio = השכונה שלי · el barrio judío = הרובע היהודי · vecino = שכן",
+   "en": "neighborhood",
+   "example_id": 2837917,
+   "theme": "places",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "BARRIO: Spanish Harlem's 'El Barrio' = the neighborhood"
    ]
   },
   "base": {
@@ -2592,6 +2719,18 @@
     "CARRETERA: road for a CART (CARRY)"
    ]
   },
+  "carro": {
+   "pos": "noun",
+   "he": "מכונית (אמ\"ל); עגלה",
+   "he_note": "= coche (ספרד) · carro de la compra = עגלת קניות · carrito = עגלה קטנה",
+   "en": "car; cart",
+   "example_id": 3463979,
+   "theme": "travel",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CARRO ~ CAR, CART"
+   ]
+  },
   "carta": {
    "pos": "noun",
    "he": "מכתב; תפריט; קלף",
@@ -2704,6 +2843,18 @@
     "CELEBRAR = CELEBRATE"
    ]
   },
+  "celoso": {
+   "pos": "adj",
+   "he": "קנאי, מקנא",
+   "he_note": "está celoso = הוא מקנא · los celos = הקנאה · tener celos = לקנא · ⚠ envidia = קנאה (בחפץ)",
+   "en": "jealous",
+   "example_id": 4548940,
+   "theme": "feelings",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CELOSO ~ ZEALOUS, JEALOUS (zelos)"
+   ]
+  },
   "cena": {
    "pos": "noun",
    "he": "ארוחת ערב",
@@ -2808,6 +2959,20 @@
    "theme": "food",
    "mnemonics": []
   },
+  "cheque": {
+   "pos": "noun",
+   "he": "צ'ק, המחאה",
+   "he_note": "pagar con cheque = לשלם בצ'ק · cobrar un cheque = לפדות צ'ק",
+   "en": "check (bank)",
+   "example_id": 437056,
+   "theme": "amounts",
+   "mnemonics": [
+    "צֶ'ק – אותה מילה"
+   ],
+   "mnemonics_en": [
+    "CHEQUE = CHECK, CHEQUE"
+   ]
+  },
   "chica": {
    "pos": "noun",
    "he": "ילדה, בחורה",
@@ -2827,6 +2992,18 @@
    "en": "boy, kid, guy",
    "mnemonics": [
     "צִ'יק־צָ'ק – הילד עושה הכל צ'יק צ'ק"
+   ]
+  },
+  "chino": {
+   "pos": "adj",
+   "he": "סיני; סינית",
+   "he_note": "habla chino = מדבר סינית · me suena a chino = זה סינית בשבילי · China = סין",
+   "en": "Chinese",
+   "example_id": 462395,
+   "theme": "people",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CHINO ~ CHINA, CHINESE"
    ]
   },
   "chocolate": {
@@ -2992,6 +3169,32 @@
     "CIUDAD → CITY, CIVic (ciudadano = citizen)"
    ]
   },
+  "civil": {
+   "pos": "adj",
+   "he": "אזרחי; אזרח",
+   "he_note": "guerra civil = מלחמת אזרחים · los civiles = האזרחים · estado civil = מצב משפחתי",
+   "en": "civil; civilian",
+   "example_id": 13695530,
+   "theme": "people",
+   "mnemonics": [
+    "צִיבִילִי – אזרחי"
+   ],
+   "mnemonics_en": [
+    "CIVIL = CIVIL, CIVILIAN"
+   ]
+  },
+  "claramente": {
+   "pos": "adv",
+   "he": "בבירור",
+   "he_note": "habla claramente = דבר ברור · claro = ברור · ¡claro! = בטח!",
+   "en": "clearly",
+   "example_id": 993134,
+   "theme": "replies",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CLARAMENTE ~ CLEARLY (CLARITY)"
+   ]
+  },
   "claro": {
    "pos": "adj",
    "he": "ברור; בהיר; כמובן",
@@ -3042,6 +3245,20 @@
    ],
    "mnemonics_en": [
     "CLUB = CLUB"
+   ]
+  },
+  "cobarde": {
+   "pos": "adj",
+   "he": "פחדן",
+   "he_note": "¡cobarde! = פחדן! · la cobardía = הפחדנות · valiente = אמיץ",
+   "en": "coward",
+   "example_id": 1208067,
+   "theme": "feelings",
+   "mnemonics": [
+    "קוֹבְּרָה – פחדן בורח מהקוברה"
+   ],
+   "mnemonics_en": [
+    "COBARDE ~ COWARD"
    ]
   },
   "cobrar": {
@@ -3824,6 +4041,18 @@
     "COURIER, CURRENT: things that RUN"
    ]
   },
+  "corriente": {
+   "pos": "adj",
+   "he": "זרם; רגיל, שגרתי",
+   "he_note": "la corriente = הזרם (מים, חשמל) · gente corriente = אנשים רגילים · estar al corriente = להיות מעודכן · cuenta corriente = חשבון עו\"ש",
+   "en": "current; ordinary",
+   "example_id": 2848575,
+   "theme": "nature",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CORRIENTE ~ CURRENT"
+   ]
+  },
   "cortar": {
    "pos": "verb",
    "he": "לחתוך; לנתק",
@@ -4243,6 +4472,20 @@
     "CUMPLIR ~ COMPLY, COMPLETE"
    ]
   },
+  "curso": {
+   "pos": "noun",
+   "he": "קורס; שנת לימודים; מהלך",
+   "he_note": "un curso de español = קורס ספרדית · el curso escolar = שנת הלימודים · en el curso de = במהלך",
+   "en": "course; school year",
+   "example_id": 1195374,
+   "theme": "work",
+   "mnemonics": [
+    "קוּרְס – אותה מילה"
+   ],
+   "mnemonics_en": [
+    "CURSO = COURSE"
+   ]
+  },
   "cuál": {
    "pos": "pron",
    "he": "איזה? איזו? מה?",
@@ -4571,6 +4814,20 @@
    "theme": "places",
    "mnemonics": []
   },
+  "delicioso": {
+   "pos": "adj",
+   "he": "טעים מאוד",
+   "he_note": "¡está delicioso! = זה טעים מאוד! · = riquísimo, rico · ⚠ sabroso = טעים",
+   "en": "delicious",
+   "example_id": 512406,
+   "theme": "food",
+   "mnemonics": [
+    "דֶּלִיקָטֶס – מעדן טעים"
+   ],
+   "mnemonics_en": [
+    "DELICIOSO ~ DELICIOUS"
+   ]
+  },
   "demasiado": {
    "pos": "adv",
    "he": "יותר מדי",
@@ -4653,6 +4910,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "DEPENDER = DEPEND"
+   ]
+  },
+  "deprisa": {
+   "pos": "adv",
+   "he": "מהר, בחיפזון",
+   "he_note": "¡deprisa! = מהר! · = rápido · la prisa = החיפזון · tengo prisa = אני ממהר",
+   "en": "quickly, in a hurry",
+   "example_id": 1881026,
+   "theme": "time",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "de-PRISA ~ PRESS on (hurry)"
    ]
   },
   "derecha": {
@@ -4932,6 +5201,18 @@
    "example_id": 1001478,
    "theme": "places",
    "mnemonics": []
+  },
+  "deuda": {
+   "pos": "noun",
+   "he": "חוב",
+   "he_note": "estoy en deuda contigo = אני חייב לך · pagar una deuda = לשלם חוב · deber = להיות חייב",
+   "en": "debt",
+   "example_id": 1614507,
+   "theme": "amounts",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "DEUDA ~ DEBT, DUE"
+   ]
   },
   "devolver": {
    "pos": "verb",
@@ -5252,6 +5533,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "DISTINTO ~ DISTINCT"
+   ]
+  },
+  "diversión": {
+   "pos": "noun",
+   "he": "כיף, בידור",
+   "he_note": "¡qué diversión! = איזה כיף! · por diversión = בשביל הכיף · divertido = מהנה · divertirse = להנות",
+   "en": "fun",
+   "example_id": 4301691,
+   "theme": "fun",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "DIVERSIÓN ~ DIVERSION (amusement)"
    ]
   },
   "divertido": {
@@ -5584,6 +5877,20 @@
     "EDIFICIO ~ EDIFICE"
    ]
   },
+  "efectivo": {
+   "pos": "noun",
+   "he": "מזומן; יעיל",
+   "he_note": "en efectivo = במזומן · ¿paga en efectivo o con tarjeta? = מזומן או כרטיס? · es muy efectivo = זה מאוד יעיל",
+   "en": "cash; effective",
+   "example_id": 3697654,
+   "theme": "amounts",
+   "mnemonics": [
+    "אֶפֶקְטִיבִי – יעיל"
+   ],
+   "mnemonics_en": [
+    "EFECTIVO ~ EFFECTIVE (and cash: effective money)"
+   ]
+  },
   "efecto": {
    "pos": "noun",
    "he": "השפעה, אפקט",
@@ -5766,6 +6073,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "EMPLEADO ~ EMPLOYEE"
+   ]
+  },
+  "empleo": {
+   "pos": "noun",
+   "he": "תעסוקה, משרה; שימוש",
+   "he_note": "buscar empleo = לחפש עבודה · oficina de empleo = לשכת תעסוקה · desempleo = אבטלה",
+   "en": "employment, job",
+   "example_id": 6690811,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "EMPLEO ~ EMPLOYMENT"
    ]
   },
   "empresa": {
@@ -6756,6 +7075,18 @@
     "EXCEPTO = EXCEPT"
    ]
   },
+  "excusa": {
+   "pos": "noun",
+   "he": "תירוץ",
+   "he_note": "no hay excusa = אין תירוץ · poner excusas = לתרץ · excusarse = להתנצל",
+   "en": "excuse",
+   "example_id": 855701,
+   "theme": "replies",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "EXCUSA = EXCUSE"
+   ]
+  },
   "existir": {
    "pos": "verb",
    "he": "להתקיים, להיות קיים",
@@ -7084,6 +7415,18 @@
     "FIESTA → FEAST, FESTival"
    ]
   },
+  "fijar": {
+   "pos": "verb",
+   "he": "לקבוע; לשים לב (fijarse)",
+   "he_note": "¡fíjate! = שים לב! / תראה! · fijar una fecha = לקבוע תאריך · fijo = קבוע",
+   "en": "to fix, to set; to notice",
+   "example_id": 6682455,
+   "theme": "mind",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "FIJAR ~ FIX (fijo = fixed)"
+   ]
+  },
   "fin": {
    "pos": "noun",
    "he": "סוף; מטרה",
@@ -7231,6 +7574,20 @@
     "FOTO = PHOTO"
    ]
   },
+  "fotografía": {
+   "pos": "noun",
+   "he": "תמונה, צילום",
+   "he_note": "una fotografía = תמונה · = foto · fotógrafo = צלם · sacar una foto = לצלם",
+   "en": "photograph",
+   "example_id": 1481616,
+   "theme": "fun",
+   "mnemonics": [
+    "פוֹטוֹגְרַפְיָה – אותה מילה"
+   ],
+   "mnemonics_en": [
+    "FOTOGRAFÍA = PHOTOGRAPHY, PHOTOGRAPH"
+   ]
+  },
   "francés": {
    "pos": "noun",
    "he": "צרפתית; צרפתי",
@@ -7364,6 +7721,18 @@
     "FUNCTION: to WORK"
    ]
   },
+  "funeral": {
+   "pos": "noun",
+   "he": "הלוויה",
+   "he_note": "el funeral = ההלוויה · ir al funeral = ללכת להלוויה · = entierro · ¡es tu funeral! = זו הבעיה שלך",
+   "en": "funeral",
+   "example_id": 1338663,
+   "theme": "life",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "FUNERAL = FUNERAL"
+   ]
+  },
   "futuro": {
    "pos": "noun",
    "he": "עתיד",
@@ -7402,6 +7771,18 @@
    ],
    "mnemonics_en": [
     "FÚTBOL = FOOTBALL"
+   ]
+  },
+  "ganador": {
+   "pos": "noun",
+   "he": "מנצח, זוכה",
+   "he_note": "el ganador = המנצח · ganar = לנצח / להרוויח · perdedor = מפסיד",
+   "en": "winner",
+   "example_id": 1526330,
+   "theme": "fun",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "GANADOR: GAIN (ganar) → the winner"
    ]
   },
   "ganar": {
@@ -7526,6 +7907,20 @@
     "GENTs, GENTry, GENeration: PEOPLE"
    ]
   },
+  "gloria": {
+   "pos": "noun",
+   "he": "תהילה; עדן",
+   "he_note": "estar en la gloria = להיות ברקיע השביעי · ¡gloria a Dios! = תהילה לאל · glorioso = מפואר",
+   "en": "glory",
+   "example_id": 1370202,
+   "theme": "fun",
+   "mnemonics": [
+    "גְּלוֹרְיָה – תהילה (גלוריה)"
+   ],
+   "mnemonics_en": [
+    "GLORIA = GLORY"
+   ]
+  },
   "gobierno": {
    "pos": "noun",
    "he": "ממשלה",
@@ -7588,6 +7983,20 @@
    "mnemonics": [],
    "mnemonics_en": [
     "GRABAR ~ ENGRAVE (record = engrave grooves)"
+   ]
+  },
+  "gracia": {
+   "pos": "noun",
+   "he": "חן; הומור, משהו מצחיק; חסד",
+   "he_note": "no tiene gracia = זה לא מצחיק · me hace gracia = זה מצחיק אותי · ¡gracias! = תודה! · tener gracia = להיות חינני",
+   "en": "grace; humor",
+   "example_id": 1394092,
+   "theme": "feelings",
+   "mnemonics": [
+    "גְּרַצְיָה – חן, גרציה"
+   ],
+   "mnemonics_en": [
+    "GRACIA ~ GRACE (GRACIAS = thanks)"
    ]
   },
   "gracias": {
@@ -8489,6 +8898,20 @@
     "INSPECTOR = INSPECTOR"
    ]
   },
+  "instituto": {
+   "pos": "noun",
+   "he": "תיכון (ספרד); מכון",
+   "he_note": "estudiante de instituto = תלמיד תיכון · el instituto de investigación = מכון המחקר · = secundaria",
+   "en": "high school; institute",
+   "example_id": 521078,
+   "theme": "work",
+   "mnemonics": [
+    "אִינְסְטִיטוּט – מכון"
+   ],
+   "mnemonics_en": [
+    "INSTITUTO ~ INSTITUTE"
+   ]
+  },
   "inteligente": {
    "pos": "adj",
    "he": "חכם, נבון",
@@ -8585,6 +9008,20 @@
    ],
    "mnemonics_en": [
     "INTERIOR = INTERIOR"
+   ]
+  },
+  "internet": {
+   "pos": "noun",
+   "he": "אינטרנט",
+   "he_note": "en Internet = באינטרנט · conexión a Internet = חיבור לאינטרנט · la red = הרשת",
+   "en": "internet",
+   "example_id": 437004,
+   "theme": "work",
+   "mnemonics": [
+    "אִינְטֶרְנֶט – אותה מילה"
+   ],
+   "mnemonics_en": [
+    "INTERNET = INTERNET"
    ]
   },
   "interés": {
@@ -8951,6 +9388,20 @@
     "LADRÓN ~ LARCENY (Latin latro = robber)"
    ]
   },
+  "lago": {
+   "pos": "noun",
+   "he": "אגם",
+   "he_note": "un lago = אגם · el lago de los cisnes = אגם הברבורים · laguna = לגונה",
+   "en": "lake",
+   "example_id": 1190842,
+   "theme": "nature",
+   "mnemonics": [
+    "לָגוּנָה – אגם קטן"
+   ],
+   "mnemonics_en": [
+    "LAGO ~ LAKE, LAGOON"
+   ]
+  },
   "lamentar": {
    "pos": "verb",
    "he": "להצטער; להתאבל",
@@ -9232,6 +9683,15 @@
     "לִינְדָּה – לינדה החמודה"
    ]
   },
+  "liso": {
+   "pos": "adj",
+   "he": "חלק (משטח); חלק (שיער)",
+   "he_note": "piel lisa = עור חלק · pelo liso = שיער חלק · rizado = מתולתל",
+   "en": "smooth; straight",
+   "example_id": 1728790,
+   "theme": "body",
+   "mnemonics": []
+  },
   "lista": {
    "pos": "noun",
    "he": "רשימה; (נקבה של listo) מוכנה / חכמה",
@@ -9336,6 +9796,15 @@
    "en": "to cry",
    "example_id": 3876752,
    "theme": "feelings",
+   "mnemonics": []
+  },
+  "lluvia": {
+   "pos": "noun",
+   "he": "גשם",
+   "he_note": "bajo la lluvia = בגשם · llover = לרדת גשם · está lloviendo = יורד גשם · lluvioso = גשום",
+   "en": "rain",
+   "example_id": 434605,
+   "theme": "nature",
    "mnemonics": []
   },
   "lo": {
@@ -9516,6 +9985,15 @@
    "mnemonics_en": [
     "LÍNEA = LINE (LINEAR)"
    ]
+  },
+  "lío": {
+   "pos": "noun",
+   "he": "בלגן, צרה, סבך; רומן",
+   "he_note": "¡qué lío! = איזה בלגן! · meterse en líos = להסתבך · hacerse un lío = להתבלבל · liarse = להסתבך",
+   "en": "mess, trouble",
+   "example_id": 5079530,
+   "theme": "life",
+   "mnemonics": []
   },
   "madre": {
    "pos": "noun",
@@ -9925,6 +10403,20 @@
    ],
    "mnemonics_en": [
     "MEDICINA = MEDICINE"
+   ]
+  },
+  "medida": {
+   "pos": "noun",
+   "he": "מידה; צעד, אמצעי",
+   "he_note": "a medida = בהתאמה אישית · a medida que = ככל ש־ · tomar medidas = לנקוט צעדים · medir = למדוד",
+   "en": "measure; measurement",
+   "example_id": 2881610,
+   "theme": "amounts",
+   "mnemonics": [
+    "מִדָּה – מידה"
+   ],
+   "mnemonics_en": [
+    "MEDIDA ~ MEASURE (METER)"
    ]
   },
   "medio": {
@@ -10614,6 +11106,20 @@
     "מוּכֶּרֶת – האישה המוכרת בשוק"
    ]
   },
+  "mundial": {
+   "pos": "adj",
+   "he": "עולמי; המונדיאל",
+   "he_note": "a nivel mundial = ברמה העולמית · Segunda Guerra Mundial = מלחמת העולם השנייה · el Mundial = המונדיאל",
+   "en": "worldwide; World Cup",
+   "example_id": 964991,
+   "theme": "places",
+   "mnemonics": [
+    "מוּנְדְּיָאל – מונדיאל: גביע העולם"
+   ],
+   "mnemonics_en": [
+    "MUNDIAL: MUNDO = world → worldwide (mundane)"
+   ]
+  },
   "mundo": {
    "pos": "noun",
    "he": "עולם",
@@ -10635,6 +11141,15 @@
     "מוּאַי תַּאי – אגרוף תאילנדי מאוד מאוד כואב",
     "מוּ־אוֹד: muy ו'מאוד' מתחילות באותו 'מוּ'"
    ]
+  },
+  "muñeca": {
+   "pos": "noun",
+   "he": "בובה; פרק כף היד",
+   "he_note": "una muñeca = בובה · me duele la muñeca = כואב לי פרק היד · muñeco = בובה (זכר) / איש שלג",
+   "en": "doll; wrist",
+   "example_id": 2214095,
+   "theme": "home",
+   "mnemonics": []
   },
   "máquina": {
    "pos": "noun",
@@ -10946,6 +11461,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "NI ≈ NEIther / NOR"
+   ]
+  },
+  "nieve": {
+   "pos": "noun",
+   "he": "שלג",
+   "he_note": "muñeco de nieve = איש שלג · nevar = לרדת שלג · Blancanieves = שלגייה · ⚠ nieve = גם גלידה (מקס')",
+   "en": "snow",
+   "example_id": 463466,
+   "theme": "nature",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "NIEVE ~ NIVEAN (Nivea = snow-white)"
    ]
   },
   "ninguno": {
@@ -11510,6 +12037,18 @@
     "OLER ~ OLfactory, ODOR"
    ]
   },
+  "olor": {
+   "pos": "noun",
+   "he": "ריח",
+   "he_note": "mal olor = ריח רע · ¿qué es ese olor? = מה הריח הזה? · oler = להריח",
+   "en": "smell",
+   "example_id": 1342170,
+   "theme": "body",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "OLOR ~ ODOR, OLFACTORY"
+   ]
+  },
   "olvidar": {
    "pos": "verb",
    "he": "לשכוח",
@@ -11547,6 +12086,18 @@
    ],
    "mnemonics_en": [
     "OPERACIÓN = OPERATION"
+   ]
+  },
+  "opinar": {
+   "pos": "verb",
+   "he": "לחשוב, להביע דעה",
+   "he_note": "¿qué opinas? = מה דעתך? · opino que = לדעתי · la opinión = הדעה",
+   "en": "to think, to give an opinion",
+   "example_id": 1400763,
+   "theme": "mind",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "OPINAR ~ OPINE, OPINION"
    ]
   },
   "opinión": {
@@ -13062,6 +13613,18 @@
    "theme": "people",
    "mnemonics": []
   },
+  "pretender": {
+   "pos": "verb",
+   "he": "להתכוון, לשאוף",
+   "he_note": "⚠ pretender ≠ pretend (fingir) · ¿qué pretendes? = מה אתה מנסה לעשות? · no pretendo ofenderte = אני לא מתכוון להעליב",
+   "en": "to intend, to aim (false friend)",
+   "example_id": 456975,
+   "theme": "wants",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "PRETENDER ~ PRETENSION (aim high) — false friend of pretend"
+   ]
+  },
   "primero": {
    "pos": "adj",
    "he": "ראשון; קודם",
@@ -13300,6 +13863,18 @@
     "PROMETER ≈ PROMISE"
    ]
   },
+  "prometido": {
+   "pos": "noun",
+   "he": "ארוס, ארוסה; מובטח",
+   "he_note": "mi prometida = הארוסה שלי · lo prometido es deuda = הבטחה היא חוב · prometer = להבטיח",
+   "en": "fiancé; promised",
+   "example_id": 2444412,
+   "theme": "family",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "PROMETIDO ~ PROMISED (engaged)"
+   ]
+  },
   "pronto": {
    "pos": "adv",
    "he": "בקרוב; מוקדם (ספרד)",
@@ -13347,6 +13922,20 @@
    "mnemonics": [],
    "mnemonics_en": [
     "PROPÓSITO ~ PURPOSE (a propósito = on purpose)"
+   ]
+  },
+  "protección": {
+   "pos": "noun",
+   "he": "הגנה",
+   "he_note": "protección de testigos = הגנת עדים · protección solar = קרם הגנה · proteger = להגן",
+   "en": "protection",
+   "example_id": 4392195,
+   "theme": "crime",
+   "mnemonics": [
+    "פְּרוֹטֶקְצְיָה – הגנה, 'פרוטקציה'"
+   ],
+   "mnemonics_en": [
+    "PROTECCIÓN = PROTECTION"
    ]
   },
   "proteger": {
@@ -13612,6 +14201,20 @@
     "QUERER = to love/want → QUERIDO = loved, DEAR"
    ]
   },
+  "queso": {
+   "pos": "noun",
+   "he": "גבינה",
+   "he_note": "queso rallado = גבינה מגוררת · pan con queso = לחם עם גבינה · quesadilla = קסדייה",
+   "en": "cheese",
+   "example_id": 338883,
+   "theme": "food",
+   "mnemonics": [
+    "קֵסָדִיָּה – טורטייה עם גבינה"
+   ],
+   "mnemonics_en": [
+    "QUESO ~ CASEIN (milk protein), Latin caseus"
+   ]
+  },
   "quien": {
    "pos": "pron",
    "he": "ש־, אשר (מי ש־)",
@@ -13701,6 +14304,18 @@
     "RARO ~ RARE"
    ]
   },
+  "rastro": {
+   "pos": "noun",
+   "he": "עקבה, סימן; שוק פשפשים",
+   "he_note": "sin dejar rastro = בלי להשאיר עקבות · seguir el rastro = לעקוב אחרי העקבות · El Rastro = שוק הפשפשים במדריד · rastrear = לעקוב",
+   "en": "trace, trail",
+   "example_id": 457480,
+   "theme": "crime",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "RASTRO ~ RASTER (trace lines), RAKE (rastrillo)"
+   ]
+  },
   "rata": {
    "pos": "noun",
    "he": "חולדה; קמצן, מנוול",
@@ -13787,6 +14402,15 @@
    "mnemonics_en": [
     "REAL-mente = REAL-ly"
    ]
+  },
+  "rechazar": {
+   "pos": "verb",
+   "he": "לדחות, לסרב",
+   "he_note": "rechazó la oferta = דחה את ההצעה · el rechazo = הדחייה · = negarse a",
+   "en": "to reject",
+   "example_id": 512329,
+   "theme": "replies",
+   "mnemonics": []
   },
   "recibir": {
    "pos": "verb",
@@ -14355,6 +14979,15 @@
     "ROCA = ROCK"
    ]
   },
+  "rodilla": {
+   "pos": "noun",
+   "he": "ברך",
+   "he_note": "de rodillas = על הברכיים · me duele la rodilla = כואבת לי הברך · arrodillarse = לכרוע ברך",
+   "en": "knee",
+   "example_id": 1832107,
+   "theme": "body",
+   "mnemonics": []
+  },
   "rojo": {
    "pos": "adj",
    "he": "אדום",
@@ -14493,6 +15126,18 @@
     "saber ≈ savvy: a savvy person KNOWS"
    ]
   },
+  "sabio": {
+   "pos": "adj",
+   "he": "חכם; חכם (שם עצם)",
+   "he_note": "una decisión sabia = החלטה נבונה · un sabio = חכם · saber = לדעת · la sabiduría = החוכמה",
+   "en": "wise; sage",
+   "example_id": 1386564,
+   "theme": "mind",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "SABIO ~ SAVVY, SAGE"
+   ]
+  },
   "sacar": {
    "pos": "verb",
    "he": "להוציא; לקבל (ציון, תמונה)",
@@ -14603,6 +15248,20 @@
     "SALVO ~ SAFE, SALVAGE, SAVE"
    ]
   },
+  "salón": {
+   "pos": "noun",
+   "he": "סלון; אולם",
+   "he_note": "en el salón = בסלון · salón de belleza = מכון יופי · salón de clases = כיתה (אמ\"ל)",
+   "en": "living room; hall",
+   "example_id": 1302215,
+   "theme": "home",
+   "mnemonics": [
+    "סָלוֹן – אותה מילה"
+   ],
+   "mnemonics_en": [
+    "SALÓN ~ SALON, SALOON"
+   ]
+  },
   "sangre": {
    "pos": "noun",
    "he": "דם",
@@ -14650,6 +15309,20 @@
    "en": "oneself, himself, herself; (impersonal 'one')",
    "mnemonics": [
     "שֶׂה – השה מלקק את עצמו: se = את עצמו"
+   ]
+  },
+  "secretario": {
+   "pos": "noun",
+   "he": "מזכיר, מזכירה",
+   "he_note": "la secretaria = המזכירה · secretario de Estado = מזכיר המדינה · ⚠ secreto = סוד",
+   "en": "secretary",
+   "example_id": 850380,
+   "theme": "work",
+   "mnemonics": [
+    "סֶקְרֶטָר – מזכיר (סקרטר)"
+   ],
+   "mnemonics_en": [
+    "SECRETARIO = SECRETARY"
    ]
   },
   "secreto": {
@@ -15365,6 +16038,18 @@
     "סוּלְטָן – הסולטן משחרר אסיר"
    ]
   },
+  "soltero": {
+   "pos": "adj",
+   "he": "רווק",
+   "he_note": "estoy soltero = אני רווק · soltera = רווקה · despedida de soltero = מסיבת רווקים · casado = נשוי",
+   "en": "single",
+   "example_id": 1400481,
+   "theme": "family",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "SOLTERO ~ SOLITARY (SOLO)"
+   ]
+  },
   "sombra": {
    "pos": "noun",
    "he": "צל",
@@ -15730,6 +16415,15 @@
     "TALENTO = TALENT"
    ]
   },
+  "tamaño": {
+   "pos": "noun",
+   "he": "גודל, מידה",
+   "he_note": "¿de qué tamaño? = באיזה גודל? · el tamaño no importa = הגודל לא משנה · ⚠ talla = מידה (בגדים)",
+   "en": "size",
+   "example_id": 599180,
+   "theme": "amounts",
+   "mnemonics": []
+  },
   "también": {
    "pos": "adv",
    "he": "גם",
@@ -16027,6 +16721,20 @@
     "TERRIBLE = TERRIBLE"
    ]
   },
+  "tesoro": {
+   "pos": "noun",
+   "he": "אוצר; מותק",
+   "he_note": "buscar el tesoro = לחפש אוצר · ¡mi tesoro! = מותק שלי! · tesorero = גזבר",
+   "en": "treasure; darling",
+   "example_id": 1178518,
+   "theme": "fun",
+   "mnemonics": [
+    "תֵּזָאוּרוּס – אוצר מילים"
+   ],
+   "mnemonics_en": [
+    "TESORO ~ TREASURE, THESAURUS"
+   ]
+  },
   "testigo": {
    "pos": "noun",
    "he": "עד (במשפט)",
@@ -16193,6 +16901,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "TORMENTA ~ TORMENT (a storm torments)"
+   ]
+  },
+  "torre": {
+   "pos": "noun",
+   "he": "מגדל; צריח (שחמט)",
+   "he_note": "la Torre Eiffel = מגדל אייפל · torre de control = מגדל פיקוח",
+   "en": "tower",
+   "example_id": 1597109,
+   "theme": "places",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "TORRE ~ TOWER, TURRET"
    ]
   },
   "total": {
@@ -16759,6 +17479,20 @@
    "mnemonics": [],
    "mnemonics_en": [
     "VENDOR, VENDING machine: SELLS"
+   ]
+  },
+  "venganza": {
+   "pos": "noun",
+   "he": "נקמה",
+   "he_note": "la venganza es dulce = הנקמה מתוקה · vengarse = לנקום · vengador = נוקם",
+   "en": "revenge",
+   "example_id": 1717225,
+   "theme": "crime",
+   "mnemonics": [
+    "וֶנְדֶטָה – נקמת דם"
+   ],
+   "mnemonics_en": [
+    "VENGANZA ~ VENGEANCE, AVENGERS"
    ]
   },
   "venir": {
@@ -17403,6 +18137,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "ÚNICO ≈ UNIQUE"
+   ]
+  },
+  "útil": {
+   "pos": "adj",
+   "he": "שימושי, מועיל",
+   "he_note": "es muy útil = זה מאוד שימושי · inútil = חסר תועלת · los útiles escolares = ציוד לבית ספר",
+   "en": "useful",
+   "example_id": 1689420,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ÚTIL ~ UTILITY, UTILE (useful)"
    ]
   }
  }
