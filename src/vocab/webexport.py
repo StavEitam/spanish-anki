@@ -28,7 +28,7 @@ def _cloze_parts(text: str) -> tuple[str, str]:
 
 
 def export(out_dir: Path, words: list[dict], lemmas, known_real: set[str], deck_hash: str,
-           lessons: list[dict] | None = None) -> None:
+           lessons: list[dict] | None = None, conj: dict | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     for w in words:
         for c in w.get("clozes", []):
@@ -37,6 +37,9 @@ def export(out_dir: Path, words: list[dict], lemmas, known_real: set[str], deck_
             "lessons": lessons or []}
     (out_dir / "deck.json").write_text(json.dumps(deck, ensure_ascii=False, separators=(",", ":")),
                                        encoding="utf-8")
+    # Conjugation tables are big and only needed on demand: separate file, loaded lazily.
+    (out_dir / "conj.json").write_text(json.dumps(conj or {}, ensure_ascii=False, sort_keys=True,
+                                                  separators=(",", ":")), encoding="utf-8")
     total = sum(l.count for l in lemmas) or 1
     placement = {
         "lemmas": [l.lemma for l in lemmas[:6000]],

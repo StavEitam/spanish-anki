@@ -155,3 +155,49 @@ test("backup reminder: after first reviews, then weekly", () => {
   s.lastBackup = "2026-12-15T00:00:00Z"; assert.equal(core.backupDue(s, now), false);
   s.lastBackup = "2026-12-12T00:00:00Z"; assert.equal(core.backupDue(s, now), true);
 });
+
+test("streak counts consecutive local days, tolerating a not-yet-studied today", () => {
+  const s = core.emptyState();
+  const d = (y, m, day) => new Date(y, m - 1, day, 12);
+  core.recordStudy(s, d(2026, 3, 1));
+  core.recordStudy(s, d(2026, 3, 2));
+  core.recordStudy(s, d(2026, 3, 3));
+  assert.equal(core.streak(s, d(2026, 3, 3)), 3);
+  assert.equal(core.streak(s, d(2026, 3, 4)), 3);   // today not studied yet
+  assert.equal(core.streak(s, d(2026, 3, 5)), 0);   // a day was missed
+});
+
+test("undo snapshot restores card, introduction and counters", () => {
+  const s = core.emptyState();
+  s.newLog = { date: core.today(), count: 2 };
+  const snap = core.snapshot(s, "casa|r");
+  s.cards["casa|r"] = { due: new Date().toISOString() };
+  s.introduced.push("casa");
+  s.newLog = { date: core.today(), count: 3 };
+  core.recordFirstExposure(s, "casa", "good");
+  core.recordStudy(s);
+  s.reviews++;
+  core.restore(s, snap);
+  assert.equal(s.cards["casa|r"], undefined);
+  assert.deepEqual(s.introduced, []);
+  assert.equal(s.newLog.count, 2);
+  assert.equal(s.firstExposures.length, 0);
+  assert.equal(s.reviews, 0);
+  assert.deepEqual(s.days, {});
+});
+
+test("search finds lemmas without accents, by conjugated form, Hebrew and English", () => {
+  const deck = { words: [
+    { lemma: "árbol", rank: 900, he: "עץ", en: "tree" },
+    { lemma: "tener", rank: 20, he: "יש ל-, להחזיק", en: "to have" },
+    { lemma: "blanco", rank: 500, he: "לבן", en: "white", fem: "blanca" },
+  ] };
+  const conj = { tener: { pres: ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"] } };
+  assert.equal(core.search(deck, "arbol")[0].lemma, "árbol");
+  assert.equal(core.search(deck, "tienes", conj)[0].lemma, "tener");
+  assert.equal(core.search(deck, "עץ")[0].lemma, "árbol");
+  assert.equal(core.search(deck, "להחזיק")[0].lemma, "tener");
+  assert.equal(core.search(deck, "white")[0].lemma, "blanco");
+  assert.equal(core.search(deck, "blanca")[0].lemma, "blanco");
+  assert.deepEqual(core.search(deck, ""), []);
+});

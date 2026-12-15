@@ -80,3 +80,32 @@ details > summary { cursor: pointer; list-style: none; padding: 4px 0; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::before { content: "◂ "; color: #888; }
 details[open] > summary::before { content: "▾ "; }
+
+/* word details */
+.art { font-weight: 400; color: var(--muted); }
+.fem { font-weight: 400; font-size: .7em; color: var(--muted); }
+.speak.mini { border: 0; padding: 0 4px; font-size: 15px; vertical-align: middle; }
+hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: 4px 0; }
+details.conj, details.more { text-align: start; }
+.tense { margin: 10px 0; }
+.tense-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.tense table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tense td { padding: 3px 6px; border-bottom: 1px solid var(--line); }
+.tense td:first-child { width: 48%; font-size: 14px; }
+details.more .example { text-align: center; }
+/* session */
+.sessionbar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.sessionbar .link { background: none; border: 0; color: var(--accent); font-size: 14px; padding: 0; }
+.actions.sticky { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: var(--bg); margin-top: 10px; }
+.tiles:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
+/* quiz accent keys */
+.accents { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.key { min-width: 40px; padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 18px; }
+/* dictionary */
+.link-row { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: start; }
+.link-row span { flex: 1; font-size: 15px; unicode-bidi: plaintext; }
+.st { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); white-space: nowrap; }
+.st.learned, .st.known { color: var(--good); } .st.learning { color: var(--hard); }
+.tenses { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.tense td:first-child { width: 40%; font-size: 13px; }
+.small { font-size: 13px; margin: 4px 0; }

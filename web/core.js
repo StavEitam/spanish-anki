@@ -83,8 +83,10 @@ export function unlockedCardIds(word, cards) {
   return ids;
 }
 
+// Local calendar day (the learner's midnight, not UTC's).
 export function today(now = new Date()) {
-  return now.toISOString().slice(0, 10);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
 }
 
 // Next thing to study: the most overdue card, else a new word (respecting the
@@ -174,7 +176,79 @@ export function emptyState() {
     v: 1, level: null, placement: null, known: {}, introduced: [], cards: {},
     newLog: { date: "", count: 0 }, firstExposures: [], advice: null,
     settings: { newPerDay: 8, retention: 0.9, showEnglish: true }, reviews: 0,
+    days: {},  // "YYYY-MM-DD" -> reviews done that day (streak + history)
   };
+}
+
+// ---------------------------------------------------------------- streak
+export function recordStudy(state, now = new Date()) {
+  state.days ??= {};
+  const t = today(now);
+  state.days[t] = (state.days[t] || 0) + 1;
+}
+
+// Consecutive days with at least one review, ending today (or yesterday, so the
+// streak isn't shown as broken before today's session).
+export function streak(state, now = new Date()) {
+  const days = state.days || {};
+  const d = new Date(now);
+  if (!days[today(d)]) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (days[today(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+// ---------------------------------------------------------------- undo
+// A snapshot of exactly what one rating changes, so it can be put back.
+export function snapshot(state, id) {
+  const lemma = id.split("|")[0];
+  return JSON.parse(JSON.stringify({
+    id, card: state.cards[id] ?? null, introduced: state.introduced.includes(lemma), lemma,
+    known: !!state.known[lemma], newLog: state.newLog, fe: state.firstExposures.length,
+    reviews: state.reviews, days: state.days || {},
+  }));
+}
+export function restore(state, s) {
+  if (s.card) state.cards[s.id] = s.card; else delete state.cards[s.id];
+  if (!s.introduced) state.introduced = state.introduced.filter((l) => l !== s.lemma);
+  if (!s.known) delete state.known[s.lemma];
+  state.newLog = s.newLog;
+  state.firstExposures = state.firstExposures.slice(0, s.fe);
+  state.reviews = s.reviews;
+  state.days = s.days;
+}
+
+// ---------------------------------------------------------------- dictionary
+// Search Spanish (accents optional, conjugated forms too), Hebrew or English.
+export function search(deck, query, conj = {}, limit = 30) {
+  const q = normalize(query || "");
+  if (!q) return [];
+  const heb = /[\u0590-\u05FF]/.test(q);
+  const scored = [];
+  for (const w of deck.words) {
+    let s = 0;
+    if (heb) {
+      const he = w.he.split(/[,;()]/).map((x) => x.trim());
+      if (he.includes(q)) s = 3; else if (w.he.includes(q)) s = 2;
+    } else {
+      const l = normalize(w.lemma);
+      if (l === q) s = 4;
+      else if (l.startsWith(q)) s = 3;
+      else if (Object.values(conj[w.lemma] || {}).flat().some((f) => f && normalize(f) === q)) s = 3;
+      else if (w.fem && normalize(w.fem) === q) s = 3;
+      else if (q.length > 2 && (w.en || "").toLowerCase().split(/[,;()]\s*|\s+/).includes(q)) s = 2;
+      else if (q.length > 2 && l.includes(q)) s = 1;
+    }
+    if (s) scored.push([s, w]);
+  }
+  return scored.sort((a, b) => b[0] - a[0] || a[1].rank - b[1].rank).slice(0, limit).map((x) => x[1]);
+}
+
+export function wordStatus(state, lemma) {
+  if (state.known[lemma]) return "known";
+  const r = state.cards[`${lemma}|r`];
+  if (!r) return state.introduced.includes(lemma) ? "learning" : "new";
+  return r.state === State.Review ? "learned" : "learning";
 }
 
 // ---------------------------------------------------------------- utils

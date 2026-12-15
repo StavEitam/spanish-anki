@@ -23,7 +23,7 @@ from . import cache as cache_mod
 from .config import Config
 from .deck import Manifest, NoteSpec, guid_cloze, guid_vocab, write_package, TEMPLATE_VERSION_TS
 from .lemmatize import Lemma, lemmatize, load_overrides, read_frequency
-from .lexicon import Lexicon
+from .lexicon import Lexicon, article
 from .sentences import Sentence, SentenceIndex, cloze_text
 
 POS_HE = {"noun": "noun · שם עצם", "verb": "verb · פועל", "adj": "adj · תואר", "adv": "adv · תואר פועל",
@@ -140,6 +140,7 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
     # content for, because each web user starts at their own level.
     notes: list[NoteSpec] = []
     web_words: list[dict] = []
+    conj: dict[str, dict] = {}
     deck_names_set = {l.lemma for l in in_deck}
     # small related lessons (frequency-first stages of 50, themed lessons of ~8)
     from .lessons import Topics, build_lessons
@@ -182,6 +183,14 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
                "en": en, "mnemonics_en": e.mnemonics_en,
                "mnemonics": e.mnemonics, "example": None, "clozes": [],
                "lesson": lesson_of[l.lemma][1].id if l.lemma in lesson_of else None}
+        info = lex.get(l.lemma)
+        if info and e.pos == "noun" and info.gender:
+            web["gender"] = info.gender
+            web["art"] = article(l.lemma, info.gender)
+        if info and e.pos == "adj" and info.feminine and info.feminine != l.lemma:
+            web["fem"] = info.feminine
+        if info and e.pos == "verb" and info.conj:
+            conj[l.lemma] = info.conj
         if ch["example"]:
             s_ = idx.sentences[ch["example"]]
             tr, trsrc = _translation(s_, e)
@@ -229,7 +238,8 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
     from .webexport import export as web_export
     web_export(P.root / "web" / "data", web_words, lem.lemmas,
                {w for w, _ in freq}, deck_hash,
-               [{"id": L.id, "stage": L.stage, "title": L.title, "words": L.words} for L in lessons])
+               [{"id": L.id, "stage": L.stage, "title": L.title, "words": L.words} for L in lessons],
+               conj)
 
     P.build.mkdir(parents=True, exist_ok=True)
     (P.build / "worklist.json").write_text(json.dumps(worklist, ensure_ascii=False, indent=1) + "\n")

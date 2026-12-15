@@ -26,6 +26,8 @@ class WordInfo:
     is_name: bool = False
     audio: list[str] = field(default_factory=list)              # mp3 urls
     gender: str | None = None
+    conj: dict | None = None        # verbs: tense -> 6 persons, plus gerund/participle
+    feminine: str | None = None     # adjectives: feminine singular form
 
     @property
     def is_lemma(self) -> bool:
@@ -39,6 +41,66 @@ class WordInfo:
 
 
 _FORM_TAGS = {"form-of", "alt-of"}
+
+# Conjugation tables from the Wiktionary "forms" list (source == "conjugation").
+# Each tense needs these tags; persons are matched by person + number tags.
+TENSES = {
+    "pres": {"indicative", "present"},
+    "pret": {"indicative", "preterite"},
+    "impf": {"indicative", "imperfect"},
+    "fut": {"indicative", "future"},
+    "cond": {"conditional"},
+    "subj": {"subjunctive", "present"},
+    "imp": {"imperative"},
+}
+PERSONS = [("first-person", "singular"), ("second-person", "singular"), ("third-person", "singular"),
+           ("first-person", "plural"), ("second-person", "plural"), ("third-person", "plural")]
+_CONJ_SKIP = {"vos-form", "combined-form", "imperfect-se", "negative"}
+
+
+# Feminine nouns that start with a stressed a- take "el" in the singular (el agua).
+_EL_FEM = {"agua", "alma", "arma", "ala", "área", "aula", "ave", "hambre", "hada", "hacha",
+           "águila", "ancla", "arpa", "asma", "haba", "habla", "ama", "alba", "álgebra", "aria"}
+
+
+def article(lemma: str, gender: str | None) -> str:
+    """Definite article to show with a noun: el / la / el, la / los / las."""
+    if gender in ("m or f", "mf"):
+        return "el, la"
+    if gender == "m":
+        return "el"
+    if gender == "f":
+        return "el" if lemma in _EL_FEM or lemma.startswith(("á", "há")) else "la"
+    if gender == "m pl":
+        return "los"
+    if gender == "f pl":
+        return "las"
+    return ""
+
+
+def conjugation(forms: list[dict]) -> dict | None:
+    rows = [(f.get("form", ""), set(f.get("tags", []))) for f in forms
+            if f.get("source") == "conjugation" and f.get("form")]
+    rows = [(w, t) for w, t in rows if not t & _CONJ_SKIP]
+    if not rows:
+        return None
+    out: dict = {}
+    for name, need in TENSES.items():
+        cells = []
+        for person, number in PERSONS:
+            hit = next((w for w, t in rows if need <= t and person in t and number in t), "")
+            if name == "imp" and person == "first-person" and number == "singular":
+                hit = ""  # no 1st-person-singular imperative
+            cells.append(hit)
+        if any(cells):
+            out[name] = cells
+    ger = next((w for w, t in rows if t == {"gerund"}), "")
+    part = next((w for w, t in rows if {"participle", "past", "masculine", "singular"} <= t), "")
+    if ger:
+        out["ger"] = ger
+    if part:
+        out["part"] = part
+    return out if "pres" in out else None
 _CLEAN = re.compile(r"\s+")
 
 
@@ -98,10 +160,16 @@ class Lexicon:
         if label == "noun" and info.gender is None:
             for t in e.get("head_templates", []):
                 exp = t.get("expansion", "")
-                m = re.search(r"\b(m|f|m or f|mf|m pl|f pl)\b", exp)
+                m = re.search(r"\b(m or f|mf|m pl|f pl|m|f)\b", exp)
                 if m:
                     info.gender = m.group(1)
                     break
+        if label == "verb" and info.conj is None:
+            info.conj = conjugation(e.get("forms", []))
+        if label == "adj" and info.feminine is None:
+            info.feminine = next((f["form"] for f in e.get("forms", [])
+                                  if set(f.get("tags", [])) == {"feminine"} or
+                                  set(f.get("tags", [])) == {"feminine", "singular"}), None)
         for snd in e.get("sounds", []):
             url = snd.get("mp3_url")
             if url and url not in info.audio:
