@@ -262,3 +262,16 @@ test("placement level skips gates of stages below it", () => {
   assert.equal(core.currentGate(s, deck).id, "gate3");
   assert.equal(core.nextNewWord(s, deck).lemma, "w20");
 });
+
+test("typed answers accept a leading article and same-meaning words", () => {
+  const deck = { words: [
+    { lemma: "ir", rank: 5, he: "ללכת; לנסוע", pos: "verb", clozes: [] },
+    { lemma: "caminar", rank: 300, he: "ללכת (ברגל)", pos: "verb", clozes: [] },
+    { lemma: "casa", rank: 50, he: "בית", pos: "noun", clozes: [] },
+  ] };
+  assert.deepEqual(core.synonyms(deck, deck.words[0]), ["caminar"]);
+  const q = { kind: "type", answer: "ir", alts: core.synonyms(deck, deck.words[0]) };
+  assert.equal(core.check(q, "caminar"), "synonym");
+  assert.equal(core.check({ kind: "type", answer: "casa" }, "la casa"), "exact");
+  assert.equal(core.check({ kind: "type", answer: "casa" }, "cosa"), "wrong");
+});

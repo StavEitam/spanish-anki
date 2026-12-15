@@ -29,11 +29,23 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
+// Highlight the word in a sentence, irregular forms included (puedo, has, fue).
+let conjMap = null;
+const CLITIC = /^(me|te|se|lo|la|le|nos|os|los|las|les){1,2}$/;
 function bold(sentence, lemma) {
-  // bold the word itself or any token starting like it (good enough for display)
-  const stem = lemma.slice(0, Math.max(2, lemma.length - 2)).toLowerCase();
-  return esc(sentence).replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g, (t) =>
-    t.toLowerCase() === lemma || (lemma.length > 3 && t.toLowerCase().startsWith(stem)) ? `<b>${t}</b>` : t);
+  const n = core.normalize;
+  const L = n(lemma);
+  const forms = new Set([L, ...Object.values(conjMap?.[lemma] || {}).flat().filter(Boolean).map(n)]);
+  const w = deck?.words.find((x) => x.lemma === lemma);
+  if (w?.fem) forms.add(n(w.fem));
+  for (const c of w?.clozes || []) forms.add(n(c.answer));
+  const stem = L.slice(0, Math.max(2, L.length - 2));
+  return esc(sentence).replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g, (t) => {
+    const x = n(t);
+    const hit = forms.has(x) || [...forms].some((f) => f.length > 1 && x.startsWith(f) && CLITIC.test(x.slice(f.length)))  // dime, déjame
+      || (L.length > 3 && x.startsWith(stem));
+    return hit ? `<b>${t}</b>` : t;
+  });
 }
 
 // "el agua", "la casa", "blanco / blanca"
@@ -50,7 +62,7 @@ function posLine(word) {
 }
 
 function loadConj() {
-  conjData ??= fetch("data/conj.json").then((r) => r.json()).catch(() => { conjData = null; return {}; });
+  conjData ??= fetch("data/conj.json").then((r) => r.json()).then((c) => (conjMap = c)).catch(() => { conjData = null; return {}; });
   return conjData;
 }
 
@@ -207,7 +219,11 @@ const KIND_TAG = { new: "✨ מילה חדשה", check: "🧠 בוא נראה א
 function frontFace() {
   const { id, word } = current;
   const k = cardKind(id);
-  if (k === "p") return `<div class="he xl">${esc(word.he)}</div>${posLine(word)}<div class="ask">איך אומרים בספרדית?</div>`;
+  if (k === "p") {
+    const alts = core.synonyms(deck, word);
+    const hint = alts.length ? `<div class="note">יש כמה מילים כאלה. רמז: מתחילה ב-<b dir="ltr">${esc(word.lemma[0])}…</b> (${word.lemma.length} אותיות)</div>` : "";
+    return `<div class="he xl">${esc(word.he)}</div>${posLine(word)}${hint}<div class="ask">איך אומרים בספרדית?</div>`;
+  }
   if (k === "c") {
     const c = clozeOf(word, id);
     return `<div class="es-sentence">${esc(c.text)}</div><div class="note">(${esc(word.he.split(/[,;]/)[0])})</div>`;
@@ -264,10 +280,18 @@ function showCard() {
     : `<button class="round undo" id="undo" ${lastUndo ? "" : "disabled"} aria-label="בטל">↶</button>
        <button class="btn primary flipbtn" id="flip">הפוך</button>`;
   const hint = intro ? "ימינה = ללמוד · שמאלה = כבר יודע" : canSwipe ? "ימינה = זכרתי · שמאלה = שוב · ★ = קל מאוד" : "";
+  // first time only: a short coach line for each kind of card
+  const tipKey = intro ? "intro" : canSwipe ? "rate" : "flip";
+  const TIPS = {
+    intro: "👋 זו מילה חדשה: קרא, הקשב ותסתכל על הדוגמה. אחר כך החלק <b>ימינה</b> כדי ללמוד אותה, או <b>שמאלה</b> אם אתה כבר מכיר אותה.",
+    flip: "🧠 עכשיו נסה להיזכר מה זה אומר, ורק אז הקש על הכרטיס כדי לבדוק.",
+    rate: "היית צודק? החלק <b>ימינה</b> אם זכרת, <b>שמאלה</b> אם לא (הוא יחזור בקרוב). ★ אם זה היה קל מאוד.",
+  };
+  const tip = !state.tips?.[tipKey] ? `<div class="coach">${TIPS[tipKey]}</div>` : "";
   h(`<div class="study">
       <div class="topline"><div class="progress"><div style="width:${total ? plan.done / total * 100 : 0}%"></div></div>
         <span class="count">${plan.done}/${total}</span>${combo}</div>
-      <div class="stack">
+      ${tip}<div class="stack">
         <div class="swipe-card ghost-card"></div>
         <div class="swipe-card ${intro ? "intro" : ""}" id="sc">
           <div class="stamp like">${yes}</div><div class="stamp nope">${no}</div>
@@ -284,7 +308,7 @@ function showCard() {
   if (intro) speakAuto(current.word.lemma);
   $("#undo").onclick = undo;
   if (!canSwipe) {
-    const flip = () => { revealed = true; sc.classList.add("flipping"); setTimeout(showCard, 160); };
+    const flip = () => { state.tips = { ...state.tips, flip: true }; revealed = true; sc.classList.add("flipping"); setTimeout(showCard, 160); };
     $("#flip").onclick = flip;
     sc.addEventListener("click", (e) => { if (!e.target.closest("button,details,summary")) flip(); });
     return;
@@ -349,6 +373,7 @@ function remember() {
 
 function answer(dir) {
   const { id, word, kind } = current;
+  state.tips = { ...state.tips, [kind === "new" ? "intro" : "rate"]: true };
   remember();
   session.done++;
   if (kind === "new") {
@@ -655,6 +680,7 @@ function quizAnswer(given, btn) {
   });
   if (btn && !ok) btn.classList.add("wrong");
   const msg = verdict === "exact" ? "נכון! ✓" : verdict === "accent" ? `נכון, רק שים לב לניקוד: <b dir="ltr">${esc(q.answer)}</b>`
+    : verdict === "synonym" ? `נכון גם! ✓ כאן חיפשנו את <b dir="ltr">${esc(q.answer)}</b>`
     : `התשובה: <b dir="ltr">${esc(q.answer)}</b>`;
   $app.insertAdjacentHTML("beforeend", `<div class="banner ${ok ? "ok" : "bad"}">${msg}</div>
     <div class="actions"><button class="btn primary" id="nextq">${quiz.i + 1 < quiz.qs.length ? "הבא" : "לתוצאות"}</button></div>`);
@@ -738,6 +764,7 @@ async function boot() {
     fetch("data/deck.json").then((r) => r.json()),
     fetch("data/placement.json").then((r) => r.json()),
   ]);
+  loadConj();  // in the background: tables + highlighting of irregular forms
   document.getElementById("nav-home").onclick = home;
   document.getElementById("nav-settings").onclick = settings;
   document.getElementById("nav-search").onclick = () => dictionary();

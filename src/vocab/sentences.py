@@ -134,6 +134,18 @@ class SentenceIndex:
                    if any(form_to_lemma.get(t) in BLOCK_LEMMAS for t in s.tokens)]
         for i in blocked:
             del self.sentences[i]
+        # An inflected form that is mostly capitalized mid-sentence is a name
+        # ("Lisa" for liso): a sentence using it capitalized is no example of the
+        # word. Capitalized lemmas themselves (Dios, Navidad, Internet) are kept.
+        caps: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+        mid_caps: dict[int, set[str]] = {}
+        for s in self.sentences.values():
+            raw = WORD_RE.findall(s.text)
+            mc = {t.lower() for t in raw if t[:1].isupper()}
+            for t in raw[1:]:
+                caps[t.lower()][0 if t[:1].isupper() else 1] += 1
+            mid_caps[s.id] = mc
+        name_like = {t for t, (up, low) in caps.items() if up >= 3 and up > 2 * low}
         for s in self.sentences.values():
             worst = 0
             seen = set()
@@ -141,6 +153,8 @@ class SentenceIndex:
                 lem = form_to_lemma.get(t)
                 r = lemma_rank.get(lem, UNKNOWN_RANK) if lem else UNKNOWN_RANK
                 worst = max(worst, r)
+                if t in name_like and t != lem and t in mid_caps[s.id]:
+                    continue
                 if lem and lem not in seen and t not in ambiguous:
                     seen.add(lem)
                     self.by_lemma[lem].append(s.id)

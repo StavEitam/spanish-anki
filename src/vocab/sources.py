@@ -86,6 +86,28 @@ def fetch(cfg: Config, name: str, url: str, filename: str, transform=None) -> tu
     return dest, changed
 
 
+def _deck_lemmas(cfg: Config) -> set[str]:
+    """Lemmas we write content for, and lemma targets of overrides: an infinitive
+    such as "preferir" can be rare as a bare form, yet its entry holds the
+    conjugation table."""
+    out: set[str] = set()
+    root = cfg.paths.root
+    entries = root / "data" / "cache" / "entries.json"
+    if entries.exists():
+        data = json.loads(entries.read_text(encoding="utf-8"))
+        out |= set(data.get("entries", data))
+    overrides = root / "data" / "lemma_overrides.yaml"
+    if overrides.exists():
+        import yaml
+        out |= {v for v in (yaml.safe_load(overrides.read_text(encoding="utf-8")) or {}).values() if isinstance(v, str)}
+    return out
+
+
+def _filter_key(cfg: Config, freq_path: Path) -> str:
+    return hashlib.sha256("\n".join(sorted(_deck_lemmas(cfg))).encode()).hexdigest()[:16] + \
+        hashlib.sha256(freq_path.read_bytes()).hexdigest()[:16]
+
+
 def _wiktionary_filter(cfg: Config, freq_path: Path):
     """Return a transform that keeps only dump lines for words in the frequency list."""
     words = set()
@@ -94,6 +116,7 @@ def _wiktionary_filter(cfg: Config, freq_path: Path):
             if i >= cfg.frequency_top_n:
                 break
             words.add(line.split(" ")[0])
+    words |= _deck_lemmas(cfg)
 
     def transform(resp, tmp: Path):
         kept = 0
@@ -116,14 +139,19 @@ def fetch_all(cfg: Config) -> dict[str, bool]:
     freq, changed["frequency"] = fetch(cfg, "frequency", cfg.sources["frequency"], "es_50k.txt")
     for name, rel in TATOEBA_FILES.items():
         _, changed[name] = fetch(cfg, name, f"{cfg.sources['tatoeba_base']}/{rel}", Path(rel).name)
-    if changed["frequency"]:  # word filter changed -> force a fresh Wiktionary pass
-        meta = _load_meta(cfg)
+    # the word filter changed (new frequency list or new deck lemmas) -> fresh Wiktionary pass
+    key = _filter_key(cfg, freq)
+    meta = _load_meta(cfg)
+    if meta.get("wiktionary", {}).get("filter") != key:
         meta.pop("wiktionary", None)
         _save_meta(cfg, meta)
     _, changed["wiktionary"] = fetch(
         cfg, "wiktionary", cfg.sources["wiktionary"], "wiktionary_es.jsonl.gz",
         transform=_wiktionary_filter(cfg, freq),
     )
+    meta = _load_meta(cfg)
+    meta.setdefault("wiktionary", {})["filter"] = key
+    _save_meta(cfg, meta)
     return changed
 
 

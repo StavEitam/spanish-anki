@@ -32,6 +32,11 @@ short image carrying the *meaning*. Score honestly; keep only scores >= 3; zero
 Hebrew mnemonics is fine when nothing natural exists. Swearing is fine in moderation.
 Avoid example sentences that are sexual, hateful, or gratuitously violent.
 
+Sentence-level fixes go in `data/cache/sentences.yaml` (applies to every word):
+`avoid` for Tatoeba ids that are a wrong sense / a name / unsuitable, `he` for Hebrew
+translations of sentences Tatoeba has only in English. After a build, every example
+and cloze in `web/data/deck.json` should have a Hebrew translation (`lang != "en"`).
+
 ## Layout
 
 - `src/vocab/` pipeline (sources, lemmatize, sentences, cache, lessons, deck, build,

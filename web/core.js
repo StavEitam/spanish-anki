@@ -480,18 +480,28 @@ export function buildQuiz(unit, deck, n = unit.n ?? Math.min(12, unit.words.leng
       return { kind, lemma: w.lemma, prompt: c.text, hint: c.tr, answer: c.answer,
         options: shuffle([c.answer, ...forms.filter((f) => normalize(f) !== normalize(c.answer))].slice(0, 4), rng) };
     }
-    return { kind: "type", lemma: w.lemma, prompt: w.he, answer: w.lemma };
+    return { kind: "type", lemma: w.lemma, prompt: w.he, answer: w.lemma, alts: synonyms(deck, w) };
   });
 }
 
 // "exact" | "accent" (right word, missing/wrong accent: counts as correct) | "wrong"
+// "exact" | "accent" (right word, accent off) | "synonym" (another word with the
+// same meaning: counts as right) | "wrong". A leading article is ignored.
 export function check(q, given) {
   if (given === q.answer) return "exact";
   if (q.kind === "type" || q.kind === "he2es") {
-    if (given.trim().toLowerCase() === q.answer.toLowerCase()) return "exact";
-    if (normalize(given) === normalize(q.answer)) return "accent";
+    const g = given.trim().toLowerCase().replace(/^(el|la|los|las|un|una)\s+/, "");
+    if (g === q.answer.toLowerCase()) return "exact";
+    if (normalize(g) === normalize(q.answer)) return "accent";
+    if ((q.alts || []).some((a) => normalize(a) === normalize(g))) return "synonym";
   }
   return "wrong";
+}
+
+// Other words of the deck whose main Hebrew meaning is the same (ir / andar / caminar).
+export function synonyms(deck, word) {
+  const f = first(word.he);
+  return deck.words.filter((o) => o !== word && first(o.he) === f).map((o) => o.lemma);
 }
 
 // Record a finished quiz. Missed words that you are already studying come due

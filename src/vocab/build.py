@@ -43,10 +43,25 @@ def select_range(lemmas: list[Lemma], start_rank: int, known: set[str], n: int) 
     return [l for l in lemmas if l.rank >= start_rank and l.lemma not in known][:n]
 
 
+SENTENCE_HE: dict[int, str] = {}   # data/cache/sentences.yaml "he", loaded in run()
+
+
+def _load_sentence_fixes(path: Path) -> tuple[set[int], dict[int, str]]:
+    """Sentence-level corrections, independent of any one word: ids never to use
+    (wrong sense, a name, unsuitable) and Hebrew translations Claude wrote."""
+    if not path.exists():
+        return set(), {}
+    import yaml
+    d = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {int(i) for i in d.get("avoid") or []}, {int(k): str(v) for k, v in (d.get("he") or {}).items()}
+
+
 def _translation(s: Sentence, entry) -> tuple[str, str]:
     """(text, source-label) — Claude's Hebrew wins, then Tatoeba Hebrew, then English."""
     if entry and s.id in entry.sentence_he:
         return entry.sentence_he[s.id], "he-claude"
+    if s.id in SENTENCE_HE:
+        return SENTENCE_HE[s.id], "he-claude"
     if s.he_direct:
         return s.he_direct[0], "he"
     if s.he_indirect:
@@ -109,6 +124,9 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
     forms_of = {l.lemma: {f for f in l.forms if f not in lem.ambiguous} | {l.lemma} for l in lem.lemmas}
 
     entries = cache_mod.load(P.cache_dir / "entries.json")
+    avoid_all, he_fix = _load_sentence_fixes(P.cache_dir / "sentences.yaml")
+    SENTENCE_HE.clear()
+    SENTENCE_HE.update(he_fix)
     known = _read_known(P.data / "known_words.txt")
     in_deck = select_range(lem.lemmas, cfg.start_rank, known, cfg.deck_size)
     lookahead = select_range(lem.lemmas, cfg.start_rank, known, cfg.deck_size + cfg.batch_size)
@@ -159,7 +177,7 @@ def run(cfg: Config, fetch: bool = False, now: int | None = None, use_spacy: boo
         if not e:
             continue
         ch = idx.choose(l.lemma, l.rank, cfg.max_clozes_per_word, sticky.get(l.lemma),
-                        avoid=set(e.avoid_sentences), forced_example=e.example_id)
+                        avoid=set(e.avoid_sentences) | avoid_all, forced_example=e.example_id)
         sticky[l.lemma] = ch
         band = (l.rank - 1) // 100 * 100 + 1
         tags = [f"freq::{band:05d}-{band + 99:05d}", f"pos::{e.pos}"]

@@ -1,6 +1,6 @@
 // Offline cache: app shell is cache-first, data is network-first (so new
 // releases arrive as soon as you're online, and the app still works offline).
-const CACHE = "palabras-v6";
+const CACHE = "palabras-v7";
 const SHELL = ["./", "index.html", "style.css", "app.js", "core.js", "vendor/ts-fsrs.mjs",
                "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png"];
 

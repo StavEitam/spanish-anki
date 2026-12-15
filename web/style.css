@@ -111,16 +111,17 @@ details.more .example { text-align: center; }
 .small { font-size: 13px; margin: 4px 0; }
 
 /* ---------- swipe study ---------- */
-.study { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+/* the study screen fits the viewport: header ~52px, the card takes what is left */
+.study { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 .topline { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
 .topline .progress { flex: 1; height: 8px; border-radius: 4px; }
 .topline .progress > div { background: linear-gradient(90deg, var(--good), #34c3ff); }
 .combo { color: #ff7a00; font-weight: 700; animation: pop .35s ease; }
 @keyframes pop { 0% { transform: scale(.6); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
-.stack { position: relative; flex: 1; min-height: 58dvh; display: grid; }
+.stack { position: relative; flex: 1; min-height: 0; display: grid; }
 .swipe-card { grid-area: 1 / 1; background: var(--card); border-radius: 26px; padding: 26px 20px 20px;
   box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column;
-  gap: 12px; text-align: center; overflow-y: auto; max-height: 64dvh; touch-action: pan-y; user-select: none;
+  gap: 12px; text-align: center; overflow-y: auto; min-height: 0; max-height: 100%; touch-action: pan-y; user-select: none;
   -webkit-user-select: none; position: relative; will-change: transform; }
 .swipe-card.ghost-card { transform: scale(.94) translateY(14px); opacity: .55; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
 .swipe-card.intro { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, var(--card)), var(--card) 45%); }
@@ -137,6 +138,7 @@ details.more .example { text-align: center; }
 .hint { text-align: center; font-size: 12px; color: var(--muted); min-height: 16px; }
 .roundbtns { direction: ltr; display: flex; justify-content: center; align-items: center; gap: 18px;
   padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+.topline, .hint, .roundbtns { flex: none; }
 .round { width: 66px; height: 66px; border-radius: 50%; border: 0; background: var(--card); font-size: 30px; font-weight: 700;
   box-shadow: 0 4px 14px rgba(0,0,0,.12); transition: transform .12s; }
 .round:active { transform: scale(.88); }
@@ -189,3 +191,5 @@ details.stage.locked > summary { color: var(--muted); }
 .gate-banner { border: 2px solid var(--accent); }
 .gate-card h1 { margin: 0; }
 #final { width: 100%; margin: 6px 0 10px; }
+.coach { background: color-mix(in srgb, #ffb400 20%, var(--card)); border-radius: 14px; padding: 8px 12px; font-size: 14px; line-height: 1.45; animation: fadein .4s ease; flex: none; }
+@keyframes fadein { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
