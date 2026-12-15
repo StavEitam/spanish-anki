@@ -38,6 +38,19 @@ Sentence-level fixes go in `data/cache/sentences.yaml` (applies to every word):
 translations of sentences Tatoeba has only in English. After a build, every example
 and cloze in `web/data/deck.json` should have a Hebrew translation (`lang != "en"`).
 
+## Open items with the owner (raise them, in Hebrew)
+
+- **Per-user backup:** the owner asked to be reminded, once the current work is done
+  (deck at `deck_size`, or when they say we are done), to stop and design how each
+  user's progress is backed up. Today progress lives only in the phone's localStorage,
+  with a manual export file in Settings. Bring options (e.g. export/import as now,
+  a sync code, a free backend) and let them choose. Until then, mention it at the end
+  of each session's report.
+- **Going live:** the repo is private; GitHub Pages needs it public (Settings → Change
+  visibility) plus Settings → Pages → Source: GitHub Actions. The owner decides when;
+  the workflow deploys by itself once Pages is on. Offer to verify
+  https://staveitam.github.io/spanish-anki/ after.
+
 ## Layout
 
 - `src/vocab/` pipeline (sources, lemmatize, sentences, cache, lessons, deck, build,
