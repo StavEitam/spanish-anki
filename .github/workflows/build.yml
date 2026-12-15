@@ -22,8 +22,17 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       released: ${{ steps.release.outputs.released }}
+      pages: ${{ steps.pages.outputs.on }}
     steps:
       - uses: actions/checkout@v4
+      # deploy the web app whenever GitHub Pages is switched on for the repo
+      # (Settings -> Pages -> Source: GitHub Actions); PAGES_ENABLED=true still forces it
+      - id: pages
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          on=$(gh api "repos/${{ github.repository }}" --jq '.has_pages' 2>/dev/null || echo false)
+          [ "${{ vars.PAGES_ENABLED }}" = "true" ] && on=true
+          echo "on=$on" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - uses: actions/setup-node@v4
@@ -94,12 +103,12 @@ jobs:
           if [ -n "$NUM" ]; then gh issue edit "$NUM" --body "$BODY"; else gh issue create --title "$N words pending" --label pending-words --body "$BODY"; fi
 
       - uses: actions/upload-pages-artifact@v3
-        if: vars.PAGES_ENABLED == 'true'
+        if: steps.pages.outputs.on == 'true'
         with: { path: web }
 
   pages:
     needs: build
-    if: vars.PAGES_ENABLED == 'true'
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
