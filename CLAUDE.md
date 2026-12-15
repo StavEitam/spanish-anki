@@ -6,8 +6,8 @@ Talk to them in Hebrew. No paid APIs: Claude writes the Hebrew content itself.
 ## Standing task: keep adding words
 
 The owner asked for this to continue across sessions until the deck reaches
-`deck_size` (config.yaml, 1000), without being asked again. Status: reached 1000
-words (batches 001-019). Continue only if the owner raises `deck_size`. Each session: pull,
+`deck_size` (config.yaml), without being asked again. Reached 1000 words with
+batches 001-019; the owner then said to continue, so `deck_size` is now 2000. Each session: pull,
 then write batches until the session runs out.
 
 1. `git pull --rebase origin main` (CI commits state files).
