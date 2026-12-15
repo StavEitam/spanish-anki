@@ -1,0 +1,777 @@
+# Batch 036: ranks 2001-2051, written by Claude. First batch toward 3000.
+
+asalto:
+  pos: noun
+  theme: crime
+  he: "תקיפה; שוד; סיבוב (באגרוף)"
+  he_note: "un asalto a mano armada = שוד מזוין · rifle de asalto = רובה סער · en el primer asalto = בסיבוב הראשון · asaltar = לתקוף, לשדוד"
+  en: "assault; robbery; round (boxing)"
+  example_id: 1267247
+  candidates:
+    - [3, "אַסָּלְטוֹ – 'אַ-סַלְט!': קפיצת סלטה פתאומית על הקורבן – תקיפה", ""]
+    - [2, "אָסוֹן – תקיפה היא אסון", "חלש"]
+    - [1, "סָלָט", "רחוק"]
+    - [1, "אַסְלָה", "רחוק"]
+    - [1, "שַׁלְטוֹ", "רחוק"]
+  candidates_en:
+    - [5, "ASALTO = ASSAULT"]
+
+patético:
+  pos: adj
+  theme: feelings
+  he: "פתטי; עלוב; נורא"
+  he_note: "¡qué patético! = כמה פתטי! · mi francés es patético = הצרפתית שלי עלובה · כמו בעברית, לרוב עלבון"
+  en: "pathetic"
+  example_id: 5755819
+  candidates:
+    - [4, "פָּתֶטִי – בדיוק כמו בעברית: פתטי", ""]
+    - [2, "פְּתִיתִים – פתיתים זה פתטי", "חלש"]
+    - [1, "פֶּתַח", "רחוק"]
+    - [1, "פָּטֶה", "רחוק"]
+    - [1, "פִּתָּה", "רחוק"]
+
+sensible:
+  pos: adj
+  theme: feelings
+  he: "רגיש"
+  he_note: "מלכודת! sensible = רגיש, לא 'הגיוני' (sensible באנגלית = sensato) · piel sensible = עור רגיש · ser sensible a = להיות רגיש ל-"
+  en: "sensitive (false friend: not 'sensible')"
+  example_id: 1584714
+  candidates:
+    - [3, "סֶנְסוֹר – כמו סנסור: רגיש לכל מגע", ""]
+    - [2, "סֶנְסִיבִי – רגיש (sensitive)", "לועזי"]
+    - [1, "סֵנָה", "רחוק"]
+    - [1, "סְנִיף", "רחוק"]
+    - [1, "סַנְסָן", "רחוק"]
+  candidates_en:
+    - [3, "SENSIBLE ~ SENSitive (NOT sensible!)"]
+
+prohibido:
+  pos: adj
+  theme: life
+  he: "אסור"
+  he_note: "prohibido fumar = אסור לעשן · está prohibido = זה אסור · prohibir = לאסור · prohibido el paso = אין כניסה"
+  en: "forbidden, prohibited"
+  example_id: 2742228
+  candidates:
+    - [2, "פְּרוֹהִיבִּישְׁן – תקופת האיסור", "אנגלית"]
+    - [1, "רוֹהִיט", "רחוק"]
+    - [1, "פְּרִי", "רחוק"]
+    - [1, "חוֹבָה", "הפוך"]
+    - [1, "הִיבּוּד", "לא מילה"]
+  candidates_en:
+    - [5, "PROHIBIDO = PROHIBITED"]
+
+sándwich:
+  pos: noun
+  theme: food
+  he: "כריך, סנדוויץ'"
+  he_note: "un sándwich de queso = כריך גבינה · ברבים: sándwiches · בספרד גם bocadillo (בלחם באגט)"
+  en: "sandwich"
+  example_id: 3195894
+  candidates:
+    - [4, "סֶנְדְוִויץ' – בדיוק כמו בעברית", ""]
+    - [1, "סַנְדָּל", "רחוק"]
+    - [1, "וִויץ", "רחוק"]
+    - [1, "סַנְדָּק", "רחוק"]
+    - [1, "דּוּכְסִית", "רחוק"]
+
+piano:
+  pos: noun
+  theme: fun
+  he: "פסנתר"
+  he_note: "tocar el piano = לנגן בפסנתר (tocar, לא jugar) · un pianista = פסנתרן"
+  en: "piano"
+  example_id: 549357
+  candidates:
+    - [4, "פְּיָאנוֹ – פסנתר, כמו בעברית הישנה", ""]
+    - [1, "פִּיָּה", "רחוק"]
+    - [1, "פַּנָּס", "רחוק"]
+    - [1, "פִּינָה", "רחוק"]
+    - [1, "אָנוֹ", "לא מילה"]
+
+dedicar:
+  pos: verb
+  theme: work
+  he: "להקדיש; לעסוק ב-"
+  he_note: "¿a qué te dedicas? = במה אתה עוסק? (שאלת מקצוע נפוצה) · dedicarse a = לעסוק ב- · le dedico este libro = אני מקדיש לו את הספר"
+  en: "to dedicate; to devote oneself to"
+  example_id: 512390
+  candidates:
+    - [2, "דֶּדִּיקֵייט – להקדיש", "אנגלית"]
+    - [1, "דָּדִי", "רחוק"]
+    - [1, "דִּיקָן", "רחוק"]
+    - [1, "קָרָה", "רחוק"]
+    - [1, "דְּקִירָה", "רחוק"]
+  candidates_en:
+    - [5, "DEDICAR = DEDICATE"]
+
+amén:
+  pos: intj
+  theme: replies
+  he: "אמן"
+  he_note: "כמו בעברית (המילה הגיעה מהעברית) · decir amén a todo = להסכים לכל דבר"
+  en: "amen"
+  example_id: 2258594
+  candidates:
+    - [5, "אָמֵן – אותה מילה, מהעברית", ""]
+    - [1, "אָמָן", "דומה מדי"]
+    - [1, "מֶנִי", "רחוק"]
+    - [1, "אִמָּא", "רחוק"]
+    - [1, "אָמוֹן", "רחוק"]
+
+acusación:
+  pos: noun
+  theme: crime
+  he: "האשמה; כתב אישום; התביעה"
+  he_note: "una acusación falsa = האשמת שווא · la acusación = התביעה (בבית משפט) · acusar = להאשים"
+  en: "accusation; prosecution"
+  example_id: 1709171
+  candidates:
+    - [2, "אַקְיוּזֵיישְׁן – האשמה", "אנגלית"]
+    - [2, "אָכוּס – 'אכוס אותו!': האשמה בלי רחמים", "חלש"]
+    - [1, "כּוּס", "גס/רחוק"]
+    - [1, "סִיסְמָה", "רחוק"]
+    - [1, "קוּשְׁיָה", "רחוק"]
+  candidates_en:
+    - [5, "ACUSACIÓN = ACCUSATION"]
+
+gasolina:
+  pos: noun
+  theme: travel
+  he: "בנזין, דלק"
+  he_note: "gasolinera = תחנת דלק · quedarse sin gasolina = להיגמר הדלק · בארגנטינה: nafta"
+  en: "petrol, gasoline"
+  example_id: 1341416
+  candidates:
+    - [4, "גָּזוֹלִין – גז + לינה: ממלאים גז (בנזין) לפני הלינה בדרך", ""]
+    - [3, "גָּז – בנזין זה 'גז' באמריקאית", ""]
+    - [1, "גָּזִית", "רחוק"]
+    - [1, "לִינָה", "חלקי"]
+    - [1, "גּוּזָל", "רחוק"]
+  candidates_en:
+    - [4, "GASOLINA = GASOLINE"]
+
+miserable:
+  pos: adj
+  theme: feelings
+  he: "אומלל; עלוב; קמצן"
+  he_note: "גם 'קמצן' (¡qué miserable eres! = איזה קמצן אתה!) · un sueldo miserable = משכורת עלובה · la miseria = עוני"
+  en: "miserable; wretched; stingy"
+  example_id: 5640095
+  candidates:
+    - [2, "מִיזֶרַבְּל – 'מיזרי' (מסכנות): אומלל", ""]
+    - [2, "מִזְרָן – אומלל שישן על מזרן", "חלש"]
+    - [1, "מִזְרָח", "רחוק"]
+    - [1, "רָבָּה", "רחוק"]
+    - [1, "זְרָבוּבִית", "רחוק"]
+  candidates_en:
+    - [5, "MISERABLE = MISERABLE (and also: stingy)"]
+
+industria:
+  pos: noun
+  theme: work
+  he: "תעשייה"
+  he_note: "la industria del cine = תעשיית הקולנוע · industrial = תעשייתי"
+  en: "industry"
+  example_id: 1273721
+  candidates:
+    - [4, "אִינְדוּסְטְרִיָה – כמו 'אינדוסטריאלי' בעברית: תעשייה", ""]
+    - [1, "אִינְדִּי", "רחוק"]
+    - [1, "דּוּסִים", "רחוק"]
+    - [1, "סְטְרִיפ", "רחוק"]
+    - [1, "אִינְדִּיגוֹ", "רחוק"]
+  candidates_en:
+    - [5, "INDUSTRIA = INDUSTRY"]
+
+champán:
+  pos: noun
+  theme: food
+  he: "שמפניה"
+  he_note: "גם champaña · brindar con champán = להרים כוסית שמפניה · una copa de champán = כוס שמפניה"
+  en: "champagne"
+  example_id: 13358415
+  candidates:
+    - [4, "שַׁמְפַּנְיָה – כמעט אותה מילה", ""]
+    - [3, "שַׁמְפּוֹ – שמפו מקציף כמו שמפניה", ""]
+    - [1, "שַׁמְפִּינְיוֹן", "רחוק"]
+    - [1, "פַּן", "רחוק"]
+    - [1, "שַׁם", "חלקי"]
+
+tripulación:
+  pos: noun
+  theme: travel
+  he: "צוות (ספינה, מטוס)"
+  he_note: "la tripulación del avión = צוות המטוס · un tripulante = איש צוות"
+  en: "crew"
+  example_id: 1585273
+  candidates:
+    - [3, "טְרִיפּ – הצוות שלוקח אותך לטריפ", ""]
+    - [2, "טְרִיפּוֹלִי – צוות הספינה הפליג לטריפולי", "חלש"]
+    - [1, "טְרִיפָּה", "רחוק"]
+    - [1, "פּוּלָה", "רחוק"]
+    - [1, "טִרְפּוּל", "לא מילה"]
+
+ola:
+  pos: noun
+  theme: nature
+  he: "גל"
+  he_note: "una ola de calor = גל חום · hacer la ola = לעשות 'גל' באצטדיון · ¡hola! (שלום) נשמע אותו דבר"
+  en: "wave"
+  example_id: 1594603
+  candidates:
+    - [2, "¡הוֹלָה! – הגל אומר 'שלום' לגולש", "קשר ספרדי"]
+    - [4, "עוֹלָה – הגל עולה ועולה", ""]
+    - [1, "אוֹלָם", "רחוק"]
+    - [1, "עוֹלָם", "רחוק"]
+    - [1, "אוּלַי", "רחוק"]
+
+corona:
+  pos: noun
+  theme: life
+  he: "כתר; זר"
+  he_note: "la corona del rey = כתר המלך · una corona de flores = זר פרחים · coronar = להכתיר"
+  en: "crown; wreath"
+  example_id: 1912213
+  candidates:
+    - [3, "קוֹרוֹנָה – הנגיף קיבל את שמו מהכתר שלו", ""]
+    - [2, "קוֹרָה – כתר על קורת הגג", "חלש"]
+    - [1, "קַרְנַיִם", "רחוק"]
+    - [1, "רוֹנָה", "רחוק"]
+    - [1, "קוֹרֵא", "רחוק"]
+  candidates_en:
+    - [4, "CORONA ~ CROWN (coronation)"]
+
+sospecha:
+  pos: noun
+  theme: crime
+  he: "חשד"
+  he_note: "bajo sospecha = בחשד · fuera de toda sospecha = מעל לכל חשד · sospechar = לחשוד · sospechoso = חשוד"
+  en: "suspicion"
+  example_id: 5044271
+  candidates:
+    - [2, "סָפֵק – חשד הוא ספק", "חלש"]
+    - [2, "סַסְפֶּנְס – מותחן מלא חשד", "לועזי"]
+    - [1, "סוֹס", "רחוק"]
+    - [1, "פֶּצַע", "רחוק"]
+    - [1, "שְׁפַּצְלָר", "רחוק"]
+  candidates_en:
+    - [3, "SOSPECHA ~ SUSPICION (sospechoso = suspect)"]
+
+femenino:
+  pos: adj
+  theme: people
+  he: "נשי; (דקדוק) נקבה"
+  he_note: "un nombre femenino = שם נקבה · el fútbol femenino = כדורגל נשים · masculino = גברי, זכר"
+  en: "feminine; female"
+  example_id: 2718127
+  candidates:
+    - [4, "פֶמִינִיסְטִית – הכול נשי", ""]
+    - [1, "פֶּה", "רחוק"]
+    - [1, "מִין", "חלקי"]
+    - [1, "נִינוֹ", "רחוק"]
+    - [1, "פָנִי", "רחוק"]
+  candidates_en:
+    - [5, "FEMENINO = FEMININE"]
+
+guía:
+  pos: noun
+  theme: travel
+  he: "מדריך; מדריכה; ספר הדרכה"
+  he_note: "el guía / la guía = המדריך / המדריכה · una guía turística = מדריך תיירים (ספר) · guiar = להדריך"
+  en: "guide; guidebook"
+  example_id: 2503196
+  candidates:
+    - [3, "גַּיְא – המדריך מוביל אותך בגיא", ""]
+    - [2, "גַּיְד – guide", "אנגלית"]
+    - [1, "גִּיא", "שם"]
+    - [1, "גִּיהוּק", "רחוק"]
+    - [1, "אָגִיָה", "רחוק"]
+  candidates_en:
+    - [4, "GUÍA ~ GUIDE"]
+
+batería:
+  pos: noun
+  theme: home
+  he: "סוללה, מצבר; תופים (מערכת)"
+  he_note: "me he quedado sin batería = נגמרה לי הסוללה · tocar la batería = לנגן בתופים · el batería = המתופף"
+  en: "battery; drum kit"
+  example_id: 1342961
+  candidates:
+    - [4, "בָּטֶרְיָה – בדיוק כמו בעברית", ""]
+    - [2, "בָּתִים – סוללה לכל הבית", "חלש"]
+    - [1, "בָּטָר", "רחוק"]
+    - [1, "תְּרִיס", "רחוק"]
+    - [1, "בַּטָּרִי", "לא מילה"]
+
+mancha:
+  pos: noun
+  theme: home
+  he: "כתם"
+  he_note: "una mancha de café = כתם קפה · esta mancha no sale = הכתם לא יורד · manchar = ללכלך, להכתים · La Mancha = אזור דון קיחוטה"
+  en: "stain, spot"
+  example_id: 1080375
+  candidates:
+    - [2, "מַנְצֵ'ה – כתם עם 'מנצ'' אחד: מלקקים את הכתם", "חלש"]
+    - [2, "מַנְשֶׁה – כתם על החולצה של מנשה", "שם"]
+    - [1, "מַנָּה", "רחוק"]
+    - [1, "שְׁכִינָה", "רחוק"]
+    - [1, "מַנְעוּל", "רחוק"]
+
+procedimiento:
+  pos: noun
+  theme: work
+  he: "נוהל; הליך"
+  he_note: "es un procedimiento de rutina = זה הליך שגרתי · proceder = לפעול, להמשיך"
+  en: "procedure"
+  example_id: 2414102
+  candidates:
+    - [3, "פְּרוֹצֶדוּרָה – נוהל", ""]
+    - [1, "פְּרוֹצֶה", "רחוק"]
+    - [1, "מִנְטָה", "רחוק"]
+    - [1, "דִּימוּי", "רחוק"]
+    - [1, "פְּרָצָה", "רחוק"]
+  candidates_en:
+    - [5, "PROCEDIMIENTO = PROCEDure"]
+
+basado:
+  pos: adj
+  theme: point
+  he: "מבוסס"
+  he_note: "basado en hechos reales = מבוסס על סיפור אמיתי · basarse en = להתבסס על"
+  en: "based"
+  example_id: 1176818
+  candidates:
+    - [4, "בָּסִיס – מבוסס על בסיס", ""]
+    - [2, "בָּסָדָר – מבוסס, בסדר", "חלש"]
+    - [1, "בָּס", "רחוק"]
+    - [1, "סַדָּא", "רחוק"]
+    - [1, "בַּדָּא", "רחוק"]
+  candidates_en:
+    - [5, "BASADO = BASED"]
+
+disparo:
+  pos: noun
+  theme: crime
+  he: "ירייה"
+  he_note: "se oyeron disparos = נשמעו יריות · disparar = לירות · ¡no dispares! = אל תירה!"
+  en: "shot"
+  example_id: 745706
+  candidates:
+    - [2, "דִּיסְפָּרָה – אחרי הירייה כולם נפוצים לכל עבר", "חלש"]
+    - [1, "סְפָרָה", "רחוק"]
+    - [1, "פָּרָה", "רחוק"]
+    - [1, "דִּיסְק", "רחוק"]
+    - [1, "פְּרָא", "רחוק"]
+
+pariente:
+  pos: noun
+  theme: family
+  he: "קרוב משפחה"
+  he_note: "מלכודת! pariente = קרוב משפחה, לא הורה (הורים = padres) · un pariente lejano = קרוב רחוק"
+  en: "relative (false friend: not 'parent')"
+  example_id: 1457909
+  candidates:
+    - [2, "פָּרֶנְט – לא הורה! סתם קרוב", "אנגלית/מלכודת"]
+    - [1, "פַּרְיָה", "רחוק"]
+    - [1, "רַעְיָן", "רחוק"]
+    - [1, "פְּרִי", "רחוק"]
+    - [1, "פַּרְאִי", "רחוק"]
+  candidates_en:
+    - [3, "PARIENTE ~ PARENT? No: any RELATIVE"]
+
+recientemente:
+  pos: adv
+  theme: time
+  he: "לאחרונה"
+  he_note: "reciente = חדש, טרי · recién = הרגע, זה עתה (recién llegado = שזה עתה הגיע)"
+  en: "recently"
+  example_id: 13713604
+  candidates:
+    - [2, "רִיסֶנְטְלִי – לאחרונה", "אנגלית"]
+    - [1, "רֶסֶן", "רחוק"]
+    - [1, "סֶנְט", "רחוק"]
+    - [1, "מֶנְטָה", "רחוק"]
+    - [1, "רִיסִים", "רחוק"]
+  candidates_en:
+    - [5, "RECIENTEMENTE = RECENTLY"]
+
+boleto:
+  pos: noun
+  theme: travel
+  he: "כרטיס (נסיעה, הופעה)"
+  he_note: "בעיקר באמריקה הלטינית · בספרד: billete (נסיעה) / entrada (הופעה) · un boleto de ida y vuelta = כרטיס הלוך-חזור"
+  en: "ticket (Latin America)"
+  example_id: 4058779
+  candidates:
+    - [3, "בּוֹלֶט – כרטיס בולט מהכיס", ""]
+    - [2, "בּוּל – כרטיס קטן כמו בול", "חלש"]
+    - [1, "בָּלוֹן", "רחוק"]
+    - [1, "לֶטוֹ", "רחוק"]
+    - [1, "בּוּלְדוֹג", "רחוק"]
+
+tina:
+  pos: noun
+  theme: home
+  he: "אמבטיה (אמבט); גיגית"
+  he_note: "בעיקר באמריקה הלטינית · בספרד: la bañera · darse un baño en la tina = לעשות אמבטיה"
+  en: "bathtub; tub"
+  example_id: 6171032
+  candidates:
+    - [3, "טִינָה – יושבים באמבטיה ושוטפים את הטינה", ""]
+    - [2, "טִיט – האמבטיה מלאה טיט", "חלש"]
+    - [1, "תִּינוֹק", "רחוק"]
+    - [1, "טַנְק", "רחוק"]
+    - [1, "תְּאֵנָה", "רחוק"]
+
+onda:
+  pos: noun
+  theme: nature
+  he: "גל (קול, רדיו); 'וייב'"
+  he_note: "¿qué onda? = מה העניינים? (סלנג, מקסיקו וארגנטינה) · buena onda = אחלה, זורם · onda de radio = גל רדיו · ola = גל בים"
+  en: "wave; vibe"
+  example_id: 3836204
+  candidates:
+    - [2, "אוֹנְדָה – 'הוֹנְדָּה' – נוסעים בהונדה עם בּוּאֶנָה אוֹנְדָה ברדיו", "חלש"]
+    - [2, "הוֹדוּ – גלים בהודו", "חלש"]
+    - [1, "אוֹן", "רחוק"]
+    - [1, "עוֹנָה", "רחוק"]
+    - [1, "דָּה", "רחוק"]
+
+alegre:
+  pos: adj
+  theme: feelings
+  he: "שמח, עליז"
+  he_note: "ser alegre = אדם שמח (אופי) · estar alegre = שמח עכשיו · la alegría = השמחה · alegrar = לשמח"
+  en: "cheerful, happy"
+  example_id: 1402209
+  candidates:
+    - [3, "אַלֶגְרוֹ – קצב מוזיקלי מהיר ועליז", ""]
+    - [2, "אָלֶה – 'אלה גרה פה?' היא תמיד שמחה", "שם"]
+    - [1, "לֶגֶר", "רחוק"]
+    - [1, "אֶלְגְּרָה", "לא מילה"]
+    - [1, "גְּרָבַיִם", "רחוק"]
+
+hamburguesa:
+  pos: noun
+  theme: food
+  he: "המבורגר"
+  he_note: "una hamburguesa con queso = צ'יזבורגר · שימו לב: מילה בנקבה (la hamburguesa)"
+  en: "hamburger"
+  example_id: 1263650
+  candidates:
+    - [4, "הַמְבּוּרְגֶּר – אותה מילה, רק בנקבה", ""]
+    - [1, "בּוּרְגָּנִי", "רחוק"]
+    - [1, "הַמְבּוּרְג", "חלקי"]
+    - [1, "גֵּזָה", "רחוק"]
+    - [1, "בּוּרְגָּר", "דומה מדי"]
+
+personalidad:
+  pos: noun
+  theme: people
+  he: "אישיות"
+  he_note: "una personalidad fuerte = אישיות חזקה · personal = אישי"
+  en: "personality"
+  example_id: 2144528
+  candidates:
+    - [4, "פֶּרְסוֹנָה – הפרסונה שלך היא האישיות", ""]
+    - [2, "פֶּרְסוֹנָלִי – אישי", "לועזי"]
+    - [1, "פַּרְסָה", "רחוק"]
+    - [1, "סוֹנָר", "רחוק"]
+    - [1, "דַּד", "רחוק"]
+  candidates_en:
+    - [5, "PERSONALIDAD = PERSONALITY"]
+
+ascensor:
+  pos: noun
+  theme: home
+  he: "מעלית"
+  he_note: "coger/tomar el ascensor = לעלות במעלית · el ascensor está averiado = המעלית מקולקלת · באמריקה הלטינית גם elevador"
+  en: "elevator, lift"
+  example_id: 355012
+  candidates:
+    - [3, "סֶנְסוֹר – מעלית עם סנסור בדלת", ""]
+    - [2, "אַסְכְּנָזִי – מעלית לבניין של אשכנזים", "חלש"]
+    - [1, "סוֹר", "רחוק"]
+    - [1, "אַסֵּם", "רחוק"]
+    - [1, "סְנוֹר", "רחוק"]
+  candidates_en:
+    - [4, "ASCENSOR ~ ASCEND (it goes up)"]
+
+arder:
+  pos: verb
+  theme: nature
+  he: "לבעור; לשרוף (כאב)"
+  he_note: "la casa está ardiendo = הבית בוער · me arden los ojos = שורפות לי העיניים · el ardor = הצריבה, הלהט"
+  en: "to burn"
+  example_id: 5115257
+  candidates:
+    - [2, "אַרְדֵּר – 'אור דר' – אור הבוער שדר בבית", "חלש"]
+    - [2, "הֲדַר – האש בוערת בהדר", "חלש"]
+    - [1, "אֶרֶז", "רחוק"]
+    - [1, "דֶּרֶך", "רחוק"]
+    - [1, "רָדַר", "רחוק"]
+  candidates_en:
+    - [4, "ARDER ~ ARDOR, ARDent (burning)"]
+
+dispositivo:
+  pos: noun
+  theme: home
+  he: "מכשיר; התקן"
+  he_note: "dispositivo móvil = מכשיר נייד · también: un dispositivo policial = פריסת כוחות משטרה"
+  en: "device"
+  example_id: 11623207
+  candidates:
+    - [2, "דִּיסְפּוֹזִיטִיב – פוזיטיב: מכשיר חיובי", "חלש"]
+    - [1, "דִּיסְק", "רחוק"]
+    - [1, "פּוֹזִיטִיב", "חלקי"]
+    - [1, "סִיבִּית", "רחוק"]
+    - [1, "פּוֹזָה", "רחוק"]
+
+elemento:
+  pos: noun
+  theme: nature
+  he: "יסוד; רכיב; חלק"
+  he_note: "los elementos químicos = היסודות הכימיים · estar en su elemento = להיות בשטח שלו"
+  en: "element"
+  example_id: 1323132
+  candidates:
+    - [4, "אֶלֶמֶנְט – בדיוק כמו בעברית", ""]
+    - [1, "אֶלֶם", "רחוק"]
+    - [1, "מֶנְטָה", "רחוק"]
+    - [1, "אֲלוּמִינְיוּם", "רחוק"]
+    - [1, "לֶמֶד", "רחוק"]
+  candidates_en:
+    - [5, "ELEMENTO = ELEMENT"]
+
+nacimiento:
+  pos: noun
+  theme: life
+  he: "לידה; מקור (נהר); מולד (תפאורת חג)"
+  he_note: "fecha de nacimiento = תאריך לידה · es italiano de nacimiento = איטלקי מלידה · nacer = להיוולד"
+  en: "birth"
+  example_id: 1157985
+  candidates:
+    - [2, "נָסִים – לידה זה נס", "חלש"]
+    - [1, "נָסִיךְ", "רחוק"]
+    - [1, "מִנְטָה", "רחוק"]
+    - [1, "נַחַת", "רחוק"]
+    - [1, "סִימָן", "רחוק"]
+  candidates_en:
+    - [3, "NACIMIENTO ~ NATIvity, NAtal (nacer = to be born)"]
+
+candidato:
+  pos: noun
+  theme: work
+  he: "מועמד"
+  he_note: "la candidata = המועמדת · el candidato a presidente = המועמד לנשיאות · la candidatura = המועמדות"
+  en: "candidate"
+  example_id: 9990737
+  candidates:
+    - [4, "קַנְדִּידָט – אותה מילה בעברית", ""]
+    - [1, "קַנְדִּי", "רחוק"]
+    - [1, "דָּתִי", "רחוק"]
+    - [1, "כַּד", "רחוק"]
+    - [1, "קָנָדָה", "רחוק"]
+  candidates_en:
+    - [5, "CANDIDATO = CANDIDATE"]
+
+pasajero:
+  pos: noun
+  theme: travel
+  he: "נוסע; (תואר) חולף"
+  he_note: "los pasajeros del avión = נוסעי המטוס · un amor pasajero = אהבה חולפת · pasar = לעבור"
+  en: "passenger; passing"
+  example_id: 721766
+  candidates:
+    - [3, "פָּסַאזְ'ר – הנוסע עובר בפסאז'", ""]
+    - [2, "פַּס – הנוסע על הפס", "חלש"]
+    - [1, "פָּסֵחַ", "רחוק"]
+    - [1, "סֶרֶט", "רחוק"]
+    - [1, "פָּסוּק", "רחוק"]
+  candidates_en:
+    - [4, "PASAJERO ~ PASSENGER"]
+
+alcance:
+  pos: noun
+  theme: point
+  he: "טווח; השגה"
+  he_note: "al alcance de la mano = בהישג יד · fuera del alcance de los niños = הרחק מהישג ידם של ילדים · alcanzar = להשיג, להגיע"
+  en: "reach, range"
+  example_id: 520863
+  candidates:
+    - [2, "אַל-קַנְס – בטווח בלי קנס", "חלש"]
+    - [1, "קַנְס", "חלקי"]
+    - [1, "אַלְקוֹהוֹל", "רחוק"]
+    - [1, "כֵּן", "רחוק"]
+    - [1, "קַנְסֶר", "רחוק"]
+
+brillar:
+  pos: verb
+  theme: nature
+  he: "לזרוח, לנצוץ, לבהוק"
+  he_note: "el sol brilla = השמש זורחת · brillante = מבריק, נוצץ · el brillo = הברק"
+  en: "to shine"
+  example_id: 591200
+  candidates:
+    - [3, "בְּרִילְיַנְט – יהלום שנוצץ", ""]
+    - [2, "בְּרִיל – מבריק", "לא מילה"]
+    - [1, "בְּרִית", "רחוק"]
+    - [1, "רִיל", "רחוק"]
+    - [1, "בָּרִיא", "רחוק"]
+  candidates_en:
+    - [5, "BRILLAR ~ BRILLIANT"]
+
+alquiler:
+  pos: noun
+  theme: home
+  he: "שכירות; שכר דירה"
+  he_note: "pagar el alquiler = לשלם שכר דירה · coche de alquiler = רכב שכור · alquilar = לשכור/להשכיר · se alquila = להשכרה"
+  en: "rent"
+  example_id: 2002649
+  candidates:
+    - [2, "אַלְקִילֶר – 'אל קילר': השכר דירה הוא הרוצח", "חלש"]
+    - [1, "קִילוֹ", "רחוק"]
+    - [1, "אַלְכּוֹהוֹל", "רחוק"]
+    - [1, "קִיר", "רחוק"]
+    - [1, "קַל", "רחוק"]
+  candidates_en:
+    - [3, "ALQUILER ~ 'all-KILLER' rent: it kills your salary"]
+
+nieto:
+  pos: noun
+  theme: family
+  he: "נכד"
+  he_note: "la nieta = הנכדה · los nietos = הנכדים · los abuelos = סבא וסבתא"
+  en: "grandson; grandchild"
+  example_id: 1048208
+  candidates:
+    - [2, "נְייֶטוֹ – נכד שאומר 'ני-ט!' (לא!) לכל דבר", "חלש"]
+    - [2, "נֶטוֹ – הנכד: סבא בנטו", "חלש"]
+    - [1, "נֵיטְרָלִי", "רחוק"]
+    - [1, "אֶתְמוֹל", "רחוק"]
+    - [1, "נִיטָה", "רחוק"]
+
+tatuaje:
+  pos: noun
+  theme: body
+  he: "קעקוע"
+  he_note: "hacerse un tatuaje = לעשות קעקוע · un tatuador = מקעקע"
+  en: "tattoo"
+  example_id: 1383029
+  candidates:
+    - [2, "טָטוּ – tattoo", "אנגלית"]
+    - [2, "תַּתְּ – קעקוע בתת-עור", "חלש"]
+    - [1, "טָטָה", "רחוק"]
+    - [1, "טוּאָלֶט", "רחוק"]
+    - [1, "אָז'", "רחוק"]
+  candidates_en:
+    - [5, "TATUAJE = TATTOO"]
+
+figura:
+  pos: noun
+  theme: body
+  he: "דמות; גזרה; צורה"
+  he_note: "tener buena figura = גזרה טובה · una figura histórica = דמות היסטורית · figurar = להופיע (ברשימה)"
+  en: "figure"
+  example_id: 6128102
+  candidates:
+    - [4, "פִיגּוּרָה – דמות, כמו בעברית", ""]
+    - [1, "פִיג'וֹת", "רחוק"]
+    - [1, "גּוּרָה", "רחוק"]
+    - [1, "פִיגָה", "רחוק"]
+    - [1, "פִיגּוּעַ", "רחוק"]
+  candidates_en:
+    - [5, "FIGURA = FIGURE"]
+
+garantizar:
+  pos: verb
+  theme: work
+  he: "להבטיח; לערוב"
+  he_note: "te lo garantizo = אני מבטיח לך · la garantía = האחריות (למוצר), הערובה"
+  en: "to guarantee"
+  example_id: 1218337
+  candidates:
+    - [4, "גָּרַנְטְיָה – אחריות למוצר: מבטיחים", ""]
+    - [1, "גָּרָן", "רחוק"]
+    - [1, "טִיזָר", "רחוק"]
+    - [1, "גַּר", "רחוק"]
+    - [1, "רָנָן", "רחוק"]
+  candidates_en:
+    - [5, "GARANTIZAR = GUARANTEE"]
+
+lidiar:
+  pos: verb
+  theme: doing
+  he: "להתמודד (עם); להיאבק"
+  he_note: "lidiar con = להתמודד עם (lidiar con un problema) · במקור: להילחם בשור"
+  en: "to deal with, to cope with"
+  example_id: 10616057
+  candidates:
+    - [2, "לִידְיָה – לידיה מתמודדת עם הכול", "שם"]
+    - [2, "לִידֵי – לקחת את העניין לידיים", "חלש"]
+    - [1, "לִידָה", "רחוק"]
+    - [1, "דִּיָּר", "רחוק"]
+    - [1, "לַיְלָה", "רחוק"]
+
+describir:
+  pos: verb
+  theme: mind
+  he: "לתאר"
+  he_note: "describir lo que pasó = לתאר מה קרה · no hay palabras para describirlo = אין מילים לתאר · la descripción = התיאור"
+  en: "to describe"
+  example_id: 1719194
+  candidates:
+    - [2, "דִּיסְקְרַייבּ – לתאר", "אנגלית"]
+    - [1, "דִּיסְק", "רחוק"]
+    - [1, "בִּירָה", "רחוק"]
+    - [1, "סְקִיר", "רחוק"]
+    - [1, "כְּרִיבִּי", "רחוק"]
+  candidates_en:
+    - [5, "DESCRIBIR = DESCRIBE"]
+
+condado:
+  pos: noun
+  theme: places
+  he: "מחוז (county); רוזנות"
+  he_note: "el condado de Los Ángeles = מחוז לוס אנג'לס · el conde = הרוזן"
+  en: "county"
+  example_id: 10277320
+  candidates:
+    - [2, "קוֹנְדּוֹ – בניין קונדו בכל מחוז", "לועזי"]
+    - [1, "קוֹנְדוֹר", "רחוק"]
+    - [1, "דָּדוֹ", "רחוק"]
+    - [1, "קוֹן", "רחוק"]
+    - [1, "קוֹנְדִּיטוֹרְיָה", "רחוק"]
+  candidates_en:
+    - [3, "CONDADO = land of a CONDE (count): a county"]
+
+nervio:
+  pos: noun
+  theme: body
+  he: "עצב; (ברבים) עצבים, לחץ"
+  he_note: "estar de los nervios = להיות עצבני/לחוץ · me pone de los nervios = זה מעצבן אותי · perder los nervios = לאבד את העשתונות · nervioso = לחוץ, עצבני"
+  en: "nerve; (pl.) nerves"
+  example_id: 2137081
+  candidates:
+    - [2, "נֶרְבִים – עצבים", "לועזי"]
+    - [2, "נֵר – העצב רועד כמו להבת נר", "חלש"]
+    - [1, "נִירָוָונָה", "רחוק"]
+    - [1, "בִּיוֹ", "רחוק"]
+    - [1, "נָרְבֶּס", "רחוק"]
+  candidates_en:
+    - [5, "NERVIO = NERVE"]
+
+callado:
+  pos: adj
+  theme: people
+  he: "שקט, שותק"
+  he_note: "quedarse callado = לשתוק · ¡estate callado! = שקט! · callar = לשתוק · מהפועל callar"
+  en: "quiet, silent"
+  example_id: 1318205
+  candidates:
+    - [2, "קַיָּאדוֹ – 'כַּי אַדּוֹ' – הוא שותק כמו אדון", "חלש"]
+    - [2, "קַלָּה – שקט כמו כלה", "חלש"]
+    - [1, "כַּד", "רחוק"]
+    - [1, "קָדוֹשׁ", "רחוק"]
+    - [1, "יָדוֹ", "רחוק"]
