@@ -4499,6 +4499,38 @@
    "lang": "en"
   }
  ],
+ "ambición": [
+  {
+   "score": 4,
+   "text": "אַמְבִּיצְיָה – אמביציה",
+   "rejected": "מוכר בעברית!"
+  },
+  {
+   "score": 1,
+   "text": "אַמְבְּטְיָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בִּיסִיוֹן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אַם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בִּיצָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "AMBICIÓN = AMBITION",
+   "lang": "en"
+  }
+ ],
  "ambiente": [
   {
    "score": 4,
@@ -6605,6 +6637,38 @@
   {
    "score": 5,
    "text": "ARMADO ~ ARMED, ARMADA",
+   "lang": "en"
+  }
+ ],
+ "armar": [
+  {
+   "score": 3,
+   "text": "אַרְמִי – הצבא (army) מחמש",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "עָרֵם – מרכיבים ערימת חלקים",
+   "rejected": "בינוני"
+  },
+  {
+   "score": 1,
+   "text": "אַרְמוֹן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מָר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "רָם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "ARMAR = ARM (weapons)",
    "lang": "en"
   }
  ],
@@ -8816,6 +8880,38 @@
    "lang": "en"
   }
  ],
+ "avenida": [
+  {
+   "score": 4,
+   "text": "אָוֶנְיוּ – avenue",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "אָבֵן + נִידָה – אבנים בשדרה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "נִידָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בֵּינָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אַוָּה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "AVENIDA = AVENUE",
+   "lang": "en"
+  }
+ ],
  "aventura": [
   {
    "score": 4,
@@ -10944,6 +11040,38 @@
   {
    "score": 4,
    "text": "BILLETE ~ BILL, BILLET (ticket)",
+   "lang": "en"
+  }
+ ],
+ "biológico": [
+  {
+   "score": 4,
+   "text": "בְּיוֹלוֹגִי – אותה מילה",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "בִּיּוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "לוֹגִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "לוֹגוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בְּיוֹב",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "BIOLÓGICO = BIOLOGICAL",
    "lang": "en"
   }
  ],
@@ -13738,6 +13866,33 @@
    "score": 5,
    "text": "CANAL ~ CANAL, CHANNEL",
    "lang": "en"
+  }
+ ],
+ "canalla": [
+  {
+   "score": 2,
+   "text": "קָנָאִי – מנוול קנאי",
+   "rejected": "חלש-בינוני"
+  },
+  {
+   "score": 2,
+   "text": "קָנָל – נבל ביוב בתעלה (canal)",
+   "rejected": "בינוני"
+  },
+  {
+   "score": 1,
+   "text": "כָּלָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קַנְיָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "נָעָה",
+   "rejected": "רחוק"
   }
  ],
  "cancelar": [
@@ -18900,6 +19055,38 @@
    "lang": "en"
   }
  ],
+ "comedia": [
+  {
+   "score": 4,
+   "text": "קוֹמֶדְיָה – אותה מילה",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "מֶדְיָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוֹמָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דְּיָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוֹמֶט",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "COMEDIA = COMEDY",
+   "lang": "en"
+  }
+ ],
  "comedor": [
   {
    "score": 3,
@@ -22418,6 +22605,38 @@
   {
    "score": 3,
    "text": "CORBATA ~ CRAVAT (Croatian tie)",
+   "lang": "en"
+  }
+ ],
+ "coro": [
+  {
+   "score": 4,
+   "text": "כּוֹר – קוֹרָל / chorus, מקהלה",
+   "rejected": "שאולה"
+  },
+  {
+   "score": 2,
+   "text": "קוֹרָה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "כּוֹרוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוֹר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "חוֹר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "CORO = CHORUS / CHOIR",
    "lang": "en"
   }
  ],
@@ -29709,6 +29928,38 @@
    "lang": "en"
   }
  ],
+ "distracción": [
+  {
+   "score": 3,
+   "text": "דִּיסְטְרַקְשְׁן – distraction",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 1,
+   "text": "טְרַקְטוֹר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דִּיס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אַטְרַקְצְיָה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "סִיוֹן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "DISTRACCIÓN = DISTRACTION",
+   "lang": "en"
+  }
+ ],
  "distrito": [
   {
    "score": 3,
@@ -31645,6 +31896,38 @@
    "lang": "en"
   }
  ],
+ "ejecutar": [
+  {
+   "score": 3,
+   "text": "אֶקְסֶקְיוּט – execute",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 1,
+   "text": "אֶחָד",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוּטָר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "חֶקֶר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "כּוּתָר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "EJECUTAR = EXECUTE",
+   "lang": "en"
+  }
+ ],
  "ejecutivo": [
   {
    "score": 4,
@@ -33168,6 +33451,38 @@
   {
    "score": 5,
    "text": "ENCOUNTER: to meet, to find",
+   "lang": "en"
+  }
+ ],
+ "encubierto": [
+  {
+   "score": 3,
+   "text": "en + cubierto = מכוסה – סוכן מכוסה, סמוי",
+   "rejected": "דרך cubrir"
+  },
+  {
+   "score": 2,
+   "text": "קוּבְּיָה – הסוכן מסתתר בקוביה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "אֶן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוֹבִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בְּיֵרְטוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 3,
+   "text": "ENCUBIERTO = UNDER COVER",
    "lang": "en"
   }
  ],
@@ -36059,6 +36374,38 @@
    "rejected": "רחוק"
   }
  ],
+ "estelar": [
+  {
+   "score": 3,
+   "text": "אִינְטֶרְסְטֶלָר – הסרט על הכוכבים",
+   "rejected": "שאולה"
+  },
+  {
+   "score": 2,
+   "text": "אֶסְתֵּר – אסתר = כוכב (בפרסית!)",
+   "rejected": "בינוני"
+  },
+  {
+   "score": 1,
+   "text": "סְטֵלָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "תֵּל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֶשְׁתָּל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "ESTELAR = STELLAR",
+   "lang": "en"
+  }
+ ],
  "estilo": [
   {
    "score": 4,
@@ -36558,6 +36905,38 @@
   {
    "score": 4,
    "text": "ETIQUETA ~ ETIQUETTE / TICKET (label)",
+   "lang": "en"
+  }
+ ],
+ "euro": [
+  {
+   "score": 4,
+   "text": "אֵירוֹ – אותה מילה",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "יוֹרוֹ",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "אוֹר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "רוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֵרוֹס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "EURO = EURO",
    "lang": "en"
   }
  ],
@@ -37097,6 +37476,38 @@
    "lang": "en"
   }
  ],
+ "exitoso": [
+  {
+   "score": 4,
+   "text": "אֶקְזִיט – עשה אקזיט, עכשיו הוא מצליחן",
+   "rejected": "צליל ומשמעות מעולים"
+  },
+  {
+   "score": 2,
+   "text": "אֶקְסִיט",
+   "rejected": "חלקי"
+  },
+  {
+   "score": 1,
+   "text": "סוֹסוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אִיטִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "תּוֹסוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 3,
+   "text": "EXITOSO – EXIT (סטארטאפ מצליח)",
+   "lang": "en"
+  }
+ ],
  "expediente": [
   {
    "score": 2,
@@ -37505,6 +37916,38 @@
   {
    "score": 5,
    "text": "EXPRESIÓN = EXPRESSION",
+   "lang": "en"
+  }
+ ],
+ "expuesto": [
+  {
+   "score": 3,
+   "text": "אֶקְסְפּוֹזִיצְיָה / exposed",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "אֶקְסְפּוֹ – תערוכה",
+   "rejected": "קרוב"
+  },
+  {
+   "score": 1,
+   "text": "פּוּסְטוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֶקְס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פּוּסְטָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "EXPUESTO = EXPOSED",
    "lang": "en"
   }
  ],
@@ -42536,6 +42979,38 @@
    "lang": "en"
   }
  ],
+ "granada": [
+  {
+   "score": 4,
+   "text": "גְּרָנָט – grenade, ובעברית רימון = גם פרי וגם נשק",
+   "rejected": "צליל ומשמעות כפולה"
+  },
+  {
+   "score": 2,
+   "text": "גְּרָנִיט",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "נָדָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "גְּרָנָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "רָנָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "GRANADA = GRENADE",
+   "lang": "en"
+  }
+ ],
  "grande": [
   {
    "score": 4,
@@ -44026,6 +44501,33 @@
    "score": 5,
    "text": "HELICÓPTERO = HELICOPTER",
    "lang": "en"
+  }
+ ],
+ "hembra": [
+  {
+   "score": 2,
+   "text": "חֶמְבְּרָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֶמְבְּרִיוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "חֶם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "בְּרָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "חֶמְדָּה",
+   "rejected": "רחוק"
   }
  ],
  "heredero": [
@@ -47465,6 +47967,38 @@
    "lang": "en"
   }
  ],
+ "inicio": [
+  {
+   "score": 3,
+   "text": "אִינִיצְיָאטִיבָה – יוזמה = התחלה",
+   "rejected": "שאולה"
+  },
+  {
+   "score": 2,
+   "text": "אִינִישְׁיֵאט",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 1,
+   "text": "נִיסּוּי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אִין",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "סִיוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "INICIO = INITIATION / INITIAL",
+   "lang": "en"
+  }
+ ],
  "injusto": [
   {
    "score": 4,
@@ -48534,6 +49068,38 @@
   {
    "score": 3,
    "text": "INVERSIÓN ~ INVESTment (not 'inversion')",
+   "lang": "en"
+  }
+ ],
+ "invertir": [
+  {
+   "score": 3,
+   "text": "אִינְוֶסְט – invest",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "אִין + וֶרְטִיר – השקעה הפוכה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "טִיר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "וֶרֶד",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אִינְבֶּר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "INVERTIR = INVEST / INVERT",
    "lang": "en"
   }
  ],
@@ -53449,6 +54015,33 @@
    "lang": "en"
   }
  ],
+ "malentendido": [
+  {
+   "score": 3,
+   "text": "mal + entendido = הובן רע",
+   "rejected": "דרך הרכיבים"
+  },
+  {
+   "score": 1,
+   "text": "מָל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אֶנְטֶן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דִּידוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טַנְדּוּ",
+   "rejected": "רחוק"
+  }
+ ],
  "maleta": [
   {
    "score": 2,
@@ -53479,6 +54072,33 @@
    "score": 1,
    "text": "MALETA ~ MAIL (old: a travel bag)",
    "lang": "en"
+  }
+ ],
+ "maletín": [
+  {
+   "score": 3,
+   "text": "מָלֵא + טִין – התיק מלא טיוטות",
+   "rejected": "צליל ותמונה"
+  },
+  {
+   "score": 2,
+   "text": "מַלְטָה – תיק מסמכים במלטה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "טִין",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מֶלֶט",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מַלְטִין",
+   "rejected": "רחוק"
   }
  ],
  "malo": [
@@ -53874,6 +54494,38 @@
    "score": 1,
    "text": "מָן",
    "rejected": "רחוק"
+  }
+ ],
+ "manual": [
+  {
+   "score": 4,
+   "text": "מָנוּאָל – ידני (מ-mano)",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "מָנוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אוּאָל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מָנוּל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מַנְעוּל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "MANUAL = MANUAL",
+   "lang": "en"
   }
  ],
  "manzana": [
@@ -54457,6 +55109,33 @@
    "score": 4,
    "text": "MARTES ~ MARS (Mars' day), MARTIAL",
    "lang": "en"
+  }
+ ],
+ "martillo": [
+  {
+   "score": 2,
+   "text": "מַרְטִין – מרטין מחזיק פטיש",
+   "rejected": "שם, בינוני"
+  },
+  {
+   "score": 2,
+   "text": "מַרְטִיל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טִיל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מָרָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "מַרְטִיר",
+   "rejected": "רחוק"
   }
  ],
  "marzo": [
@@ -59668,6 +60347,33 @@
    "lang": "en"
   }
  ],
+ "nido": [
+  {
+   "score": 3,
+   "text": "נִידָּח – קן נידח על ענף",
+   "rejected": "צליל קרוב"
+  },
+  {
+   "score": 2,
+   "text": "נוֹד – ציפור נודדת חוזרת לקן",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "נִיר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דּוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "נֵידָה",
+   "rejected": "רחוק"
+  }
+ ],
  "nieto": [
   {
    "score": 2,
@@ -63981,6 +64687,38 @@
    "lang": "en"
   }
  ],
+ "partícula": [
+  {
+   "score": 4,
+   "text": "פַּרְטִיקְל – particle",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "פְּרָט – פרט קטנטן",
+   "rejected": "בינוני"
+  },
+  {
+   "score": 1,
+   "text": "קוּלָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פַּרְטִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוּלָּה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "PARTÍCULA = PARTICLE",
+   "lang": "en"
+  }
+ ],
  "pasado": [
   {
    "score": 3,
@@ -65253,6 +65991,33 @@
    "lang": "en"
   }
  ],
+ "pendejo": [
+  {
+   "score": 3,
+   "text": "פֶּנְדֶּל – פספס פנדל, איזה פנדחו!",
+   "rejected": "צליל ותמונה"
+  },
+  {
+   "score": 2,
+   "text": "פֶּנְדֶּה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דֶּחִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פֵּן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פֶּנְדָּה",
+   "rejected": "רחוק"
+  }
+ ],
  "pendiente": [
   {
    "score": 4,
@@ -65780,6 +66545,38 @@
   {
    "score": 4,
    "text": "PERIÓDICO ~ PERIODICAL (a regular publication)",
+   "lang": "en"
+  }
+ ],
+ "perla": [
+  {
+   "score": 4,
+   "text": "פֶּרְל – pearl, וגם 'פרלה' = פנינה ביידיש",
+   "rejected": "צליל ומשמעות"
+  },
+  {
+   "score": 2,
+   "text": "פֶּרַח",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פֶּלֶא",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פְּרִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פַּרְלָמֶנְט",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "PERLA = PEARL",
    "lang": "en"
   }
  ],
@@ -69896,6 +70693,38 @@
    "lang": "en"
   }
  ],
+ "privacidad": [
+  {
+   "score": 4,
+   "text": "פְּרַיְבָסִי – privacy",
+   "rejected": "אנגלית שאולה"
+  },
+  {
+   "score": 2,
+   "text": "פְּרָטִיּוּת",
+   "rejected": "קרוב משמעות"
+  },
+  {
+   "score": 1,
+   "text": "דָּד",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "סִידָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פְּרִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "PRIVACIDAD = PRIVACY",
+   "lang": "en"
+  }
+ ],
  "privado": [
   {
    "score": 4,
@@ -73951,6 +74780,38 @@
    "lang": "en"
   }
  ],
+ "recuperación": [
+  {
+   "score": 3,
+   "text": "רִיקַבֶרִי – recovery / recuperate",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "רֶה + קוּפָּה – החזרת הכסף לקופה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "קוּפֶּר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "רָצִיוֹן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "קוּפָּה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "RECUPERACIÓN = RECUPERATION",
+   "lang": "en"
+  }
+ ],
  "recuperar": [
   {
    "score": 2,
@@ -75076,6 +75937,38 @@
   {
    "score": 5,
    "text": "REPRESENTAR = REPRESENT",
+   "lang": "en"
+  }
+ ],
+ "repugnante": [
+  {
+   "score": 3,
+   "text": "רִיפַּגְנַנְט – repugnant",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 2,
+   "text": "רֶה + פּוּגְנַנְטֶה – פגע מגעיל",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "נַנְטֶה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פּוּג",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "רוּפּ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "REPUGNANTE = REPUGNANT",
    "lang": "en"
   }
  ],
@@ -78951,6 +79844,33 @@
    "score": 5,
    "text": "SECUNDARIA = SECONDARY (school)",
    "lang": "en"
+  }
+ ],
+ "seda": [
+  {
+   "score": 3,
+   "text": "סָדִין – סדין משי",
+   "rejected": "צליל ותמונה"
+  },
+  {
+   "score": 2,
+   "text": "שָׂדֶה – שדה של תולעי משי",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "סֵדֶר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "צֵידָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "שֵׁדָה",
+   "rejected": "רחוק"
   }
  ],
  "seguir": [
@@ -83727,6 +84647,33 @@
    "lang": "en"
   }
  ],
+ "taco": [
+  {
+   "score": 4,
+   "text": "טָאקוֹ – אותה מילה, המאכל",
+   "rejected": "זהה"
+  },
+  {
+   "score": 2,
+   "text": "טַק – פקק תנועה",
+   "rejected": "חלש"
+  },
+  {
+   "score": 1,
+   "text": "תָּקוּעַ – תקוע בפקק",
+   "rejected": "בינוני-חלש"
+  },
+  {
+   "score": 1,
+   "text": "קוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טַאקִי",
+   "rejected": "רחוק"
+  }
+ ],
  "tal": [
   {
    "score": 2,
@@ -84447,6 +85394,33 @@
    "score": 3,
    "text": "TEJIDO ~ TEXTILE / TEXTURE (tejer = to weave)",
    "lang": "en"
+  }
+ ],
+ "tela": [
+  {
+   "score": 2,
+   "text": "תֵּל – תל של בדים בשוק",
+   "rejected": "צליל, חלש-בינוני"
+  },
+  {
+   "score": 2,
+   "text": "טֵלָה – בד מצמר של טלה",
+   "rejected": "בינוני"
+  },
+  {
+   "score": 1,
+   "text": "תְּלָא",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טֵל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "תְּלִיָּה",
+   "rejected": "רחוק"
   }
  ],
  "tele": [
@@ -86280,6 +87254,38 @@
    "lang": "en"
   }
  ],
+ "torta": [
+  {
+   "score": 4,
+   "text": "טוֹרְט – טורט (עוגה)",
+   "rejected": "מוכר בעברית!"
+  },
+  {
+   "score": 2,
+   "text": "טוֹרָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "תּוֹר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טַרְטָה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טוֹרְטִיָּה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 3,
+   "text": "TORTA = TART / TORTE",
+   "lang": "en"
+  }
+ ],
  "tortuga": [
   {
    "score": 2,
@@ -87764,6 +88770,38 @@
    "lang": "en"
   }
  ],
+ "trágico": [
+  {
+   "score": 4,
+   "text": "טְרָגִי – אותה מילה",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "רָגִיל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טְרָק",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "גִּיקוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "טְרִיקוֹ",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "TRÁGICO = TRAGIC",
+   "lang": "en"
+  }
+ ],
  "tu": [
   {
    "score": 3,
@@ -88625,6 +89663,38 @@
   {
    "score": 5,
    "text": "UNO card game, UNIt, UNIque: ONE",
+   "lang": "en"
+  }
+ ],
+ "urgencias": [
+  {
+   "score": 3,
+   "text": "אוּרְגֶ'נְט – urgent, דחוף למיון",
+   "rejected": "אנגלית"
+  },
+  {
+   "score": 1,
+   "text": "גֶ'נְסִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אוּר",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "חֶנְסִי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אוּרְגָּן",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "URGENCIAS = URGENT / EMERGENCY",
    "lang": "en"
   }
  ],
@@ -90261,6 +91331,38 @@
    "lang": "en"
   }
  ],
+ "vicepresidente": [
+  {
+   "score": 4,
+   "text": "וִייס־פְּרֶזִידֶנְט – אותה מילה",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "וִייס",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "דֶּנְטֶה",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "פְּרֶזִידְיוּם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "סִיד",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "VICEPRESIDENTE = VICE PRESIDENT",
+   "lang": "en"
+  }
+ ],
  "victoria": [
   {
    "score": 4,
@@ -91816,6 +92918,38 @@
   {
    "score": 3,
    "text": "ÁGUILA ~ AQUILINE (eagle-like)",
+   "lang": "en"
+  }
+ ],
+ "álbum": [
+  {
+   "score": 4,
+   "text": "אַלְבּוֹם – אותה מילה",
+   "rejected": "זהה"
+  },
+  {
+   "score": 1,
+   "text": "בּוּם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אַל",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "לְבּוּם",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 1,
+   "text": "אַלְבִּי",
+   "rejected": "רחוק"
+  },
+  {
+   "score": 4,
+   "text": "ÁLBUM = ALBUM",
    "lang": "en"
   }
  ],
