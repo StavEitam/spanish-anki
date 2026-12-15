@@ -224,3 +224,41 @@ test("introduced word is checked after a gap, sooner when nothing else is left",
   const plan = core.todayPlan(s, t0);
   assert.equal(plan.checks, 2);
 });
+
+test("stage gates lock later stages until passed; summary every 5 stages", () => {
+  const words = Array.from({ length: 60 }, (_, i) => ({ lemma: `w${i}`, rank: i + 1, he: `ע${i}`, pos: "noun", clozes: [] }));
+  // 6 stages of 10 words, one lesson each
+  const lessons = Array.from({ length: 6 }, (_, k) => ({ id: `L${k}`, stage: k + 1, title: `L${k}`, words: words.slice(k * 10, k * 10 + 10).map((w) => w.lemma) }));
+  const deck = { words, lessons, coverage: words.map((w) => w.rank) };
+  const g = core.gates(deck);
+  assert.deepEqual(g.map((x) => x.kind), ["stage", "stage", "stage", "stage", "stage", "summary", "stage"]);
+  const s = core.emptyState(); s.level = 1; s.settings.newPerDay = 100;
+  for (let i = 0; i < 10; i++) core.introduceWord(s, core.nextNewWord(s, deck).lemma);
+  assert.equal(core.nextNewWord(s, deck), null);                    // stage 2 locked
+  assert.equal(core.currentGate(s, deck).id, "gate1");
+  for (const l of s.introduced) s.cards[`${l}|r`] = { due: new Date(Date.now() + 864e5).toISOString(), state: 1 };
+  assert.equal(core.nextItem(s, deck).kind, "gate");
+  const q = core.gateQuiz(s, g[0]);
+  assert.equal(q.id, "gate1"); assert.equal(q.words.length, 10);
+  core.finishQuiz(s, q, q.words.map((w, i) => ({ lemma: w.lemma, ok: i < 7 })));   // 70%: fail
+  assert.equal(core.currentGate(s, deck).id, "gate1");
+  core.finishQuiz(s, q, q.words.map((w, i) => ({ lemma: w.lemma, ok: i < 8 })));   // 80%: pass
+  assert.equal(core.currentGate(s, deck).id, "gate2");
+  assert.equal(core.nextNewWord(s, deck).lemma, "w10");             // stage 2 open
+  // a skip-ahead attempt on stage 2 does not pass the gate by itself
+  const sk = core.gateQuiz(s, g[1]);
+  assert.equal(sk.skip, true);
+  core.finishQuiz(s, sk, sk.words.map((w) => ({ lemma: w.lemma, ok: true })));
+  assert.equal(core.currentGate(s, deck).id, "gate2");
+  core.testOut(s, sk.words.map((w) => w.lemma), [], sk, 1);
+  assert.equal(core.currentGate(s, deck).id, "gate3");
+});
+
+test("placement level skips gates of stages below it", () => {
+  const words = Array.from({ length: 30 }, (_, i) => ({ lemma: `w${i}`, rank: i + 1, he: `ע${i}`, pos: "noun", clozes: [] }));
+  const lessons = [0, 1, 2].map((k) => ({ id: `L${k}`, stage: k + 1, title: `L${k}`, words: words.slice(k * 10, k * 10 + 10).map((w) => w.lemma) }));
+  const deck = { words, lessons, coverage: [] };
+  const s = core.emptyState(); s.level = 21;
+  assert.equal(core.currentGate(s, deck).id, "gate3");
+  assert.equal(core.nextNewWord(s, deck).lemma, "w20");
+});

@@ -142,15 +142,92 @@ export function nextItem(state, deck, now = new Date()) {
   const newToday = state.newLog.date === today(now) ? state.newLog.count : 0;
   if (newToday >= state.settings.newPerDay) return strip(check) || { kind: "limit" };
   const w = nextNewWord(state, deck);
-  if (!w) return strip(check) || { kind: "end", coverage: Math.max(0, ...deck.coverage) };
+  if (!w) {
+    if (check) return strip(check);
+    const g = currentGate(state, deck);
+    if (g && nextNewWord(state, deck, true)) return { kind: "gate", gate: g };
+    return { kind: "end", coverage: Math.max(0, ...deck.coverage) };
+  }
   return { kind: "new", id: `${w.lemma}|r`, word: w };
 }
 
 // New words come lesson by lesson (small themed groups, see units()), so the
 // words you meet on one day belong together.
-export function nextNewWord(state, deck) {
+export function nextNewWord(state, deck, ignoreGate = false) {
   const seen = new Set(state.introduced);
-  return studyOrder(deck).find((w) => w.rank >= state.level && !seen.has(w.lemma) && !state.known[w.lemma]) || null;
+  const gate = ignoreGate ? null : currentGate(state, deck);
+  const st = gate ? stageMap(deck) : null;
+  return studyOrder(deck).find((w) => w.rank >= state.level && !seen.has(w.lemma) && !state.known[w.lemma]
+    && (!gate || st.get(w.lemma) <= gate.afterStage)) || null;
+}
+
+// ---------------------------------------------------------------- gates
+// A threshold test closes every stage; a bigger summary test closes every
+// SUMMARY_EVERY stages. Words of later stages stay locked until it is passed.
+export const GATE_PASS = 0.8;
+export const SUMMARY_EVERY = 5;
+const MIN_GATE_WORDS = 5;
+
+const _stageMap = new WeakMap();
+function stageMap(deck) {
+  if (!_stageMap.has(deck)) _stageMap.set(deck, new Map(units(deck).flatMap((u) => u.words.map((w) => [w.lemma, u.stage]))));
+  return _stageMap.get(deck);
+}
+
+const _gates = new WeakMap();
+export function gates(deck) {
+  if (_gates.has(deck)) return _gates.get(deck);
+  const out = [];
+  const sts = stages(deck);
+  sts.forEach((st, i) => {
+    out.push({ id: `gate${st.stage}`, kind: "stage", afterStage: st.stage, stages: [st.stage],
+               title: `מבחן סף · ${st.title}`, words: st.words, n: 20 });
+    if ((i + 1) % SUMMARY_EVERY === 0) {
+      const group = sts.slice(i + 1 - SUMMARY_EVERY, i + 1);
+      out.push({ id: `summary${group[0].stage}-${st.stage}`, kind: "summary", afterStage: st.stage,
+                 stages: group.map((g) => g.stage), title: `מבחן מסכם · שלבים ${group[0].stage}–${st.stage}`,
+                 words: group.flatMap((g) => g.words), n: 30 });
+    }
+  });
+  _gates.set(deck, out);
+  return out;
+}
+
+// Words of a gate the learner actually studies (not below their level, not marked known).
+function gateWords(state, g) {
+  return g.words.filter((w) => w.rank >= (state.level ?? 0) && !state.known[w.lemma]);
+}
+
+export function gateInfo(state, g) {
+  const rel = gateWords(state, g);
+  const learned = rel.filter((w) => state.introduced.includes(w.lemma));
+  const best = state.quizzes?.[g.id]?.best ?? null;
+  const skip = rel.length - learned.length === 0 && learned.length < MIN_GATE_WORDS;  // too little to test
+  return { total: rel.length, learned: learned.length, best, ready: learned.length === rel.length,
+           passed: skip || (learned.length === rel.length && (best ?? 0) >= GATE_PASS), words: learned };
+}
+
+// The first gate not passed: it blocks every stage after its afterStage.
+export function currentGate(state, deck) {
+  for (const g of gates(deck)) if (!gateInfo(state, g).passed) return g;
+  return null;
+}
+
+// The quiz for a gate: over the words learned; before they are learned, a
+// "skip ahead" test over all of them (pass with 90% to mark them known).
+export function gateQuiz(state, g) {
+  const info = gateInfo(state, g);
+  const words = info.ready ? info.words : gateWords(state, g);
+  // a skip-ahead attempt is stored apart, so it can never count as the real pass
+  return { id: info.ready ? g.id : `${g.id}-skip`, gateId: g.id, skip: !info.ready, title: g.title,
+           stage: g.afterStage, words, n: Math.min(g.n, words.length) };
+}
+
+// The general final test: a sample of everything learned so far.
+export function finalQuiz(state, deck) {
+  const set = new Set(state.introduced);
+  const words = deck.words.filter((w) => set.has(w.lemma));
+  return { id: "final", title: "מבחן מסכם כללי", words, n: Math.min(30, words.length) };
 }
 
 const _order = new WeakMap();
@@ -383,7 +460,7 @@ const first = (he) => he.split(/[,;]/)[0].replace(/\s*\([^)]*\)/g, "").trim();
 export const normalize = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 
 // Mixed quiz: ES→HE and HE→ES multiple choice, cloze multiple choice, typed answers.
-export function buildQuiz(unit, deck, n = Math.min(12, unit.words.length), rng = Math.random) {
+export function buildQuiz(unit, deck, n = unit.n ?? Math.min(12, unit.words.length), rng = Math.random) {
   const pool = deck.words;
   const words = shuffle([...unit.words], rng).slice(0, n);
   const kinds = ["es2he", "he2es", "cloze", "type"];
@@ -435,6 +512,8 @@ export function finishQuiz(state, unit, results, now = new Date()) {
   return { score, missed, canTestOut: score >= 0.9 && fresh.length > 0, fresh: fresh.map((w) => w.lemma) };
 }
 
-export function testOut(state, lemmas, missed) {
+export function testOut(state, lemmas, missed, unit = null, score = 0) {
   for (const l of lemmas) if (!missed.includes(l)) state.known[l] = true;
+  // skipping a whole stage by test: the missed words still have to be learned, then the real gate test
+  if (unit?.skip && !missed.length) state.quizzes[unit.gateId] = { best: score, last: score, at: new Date().toISOString(), attempts: 1 };
 }

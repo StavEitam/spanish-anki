@@ -193,6 +193,7 @@ function study() {
   renderStats();
   if (current.kind === "limit") return doneForToday();
   if (current.kind === "end") return endOfContent(current.coverage);
+  if (current.kind === "gate") return gateScreen(current.gate);
   revealed = false;
   showCard();
 }
@@ -398,6 +399,23 @@ function learnNow(word) {
   showCard();
 }
 
+function gateScreen(g) {
+  const info = core.gateInfo(state, g);
+  const q = core.gateQuiz(state, g);
+  const summary = g.kind === "summary";
+  const best = info.best != null ? `<p class="muted">הניסיון הקודם: ${Math.round(info.best * 100)}%</p>` : "";
+  h(`<div class="card center gate-card"><div class="emoji-big">${summary ? "🏆" : "🔒"}</div>
+      <div class="kind">${summary ? "מבחן מסכם" : "מבחן סף"}</div>
+      <h1>${esc(g.title)}</h1>
+      <p>${summary ? `סיימת ${g.stages.length} שלבים! מבחן גדול על כל המילים שלהם` : `למדת את כל ${info.learned} המילים של השלב`}.
+        כדי לפתוח את <b>שלב ${g.afterStage + 1}</b> צריך <b>${Math.round(core.GATE_PASS * 100)}%</b> ב-${q.n} שאלות.</p>${best}
+    </div>
+    <div class="actions"><button class="btn primary go" id="takegate">${summary ? "🏆" : "🔓"} למבחן</button>
+      <button class="btn ghost" id="dash">אחר כך</button></div>`);
+  $("#takegate").onclick = () => startQuiz(q);
+  $("#dash").onclick = dashboard;
+}
+
 function showAdvice(a) {
   const text = a.type === "jump"
     ? `<h2>נראה שהמילים האלה קלות לך 😎</h2><p>רוב המילים החדשות האחרונות כבר היו מוכרות. לקפוץ קדימה מדרגה ${a.from} לדרגה ~${a.to}?</p>`
@@ -514,8 +532,11 @@ function dashboard() {
   const headline = !plan.left ? "סיימת את היעד של היום 🎉" : studiedToday ? "עוד קצת ובא היעד" : st ? `${st} ${st === 1 ? "יום" : "ימים"} ברצף. לא לשבור!` : "מוכן לסיבוב?";
   const rev = plan.due + plan.checks;
   const what = [rev && (rev === 1 ? "חזרה אחת" : `${rev} חזרות`), plan.fresh && (plan.fresh === 1 ? "מילה חדשה אחת" : `${plan.fresh} מילים חדשות`)].filter(Boolean).join(" + ");
-  const quizBanner = focus.quizDue ? `<div class="banner">סיימת את השיעור "${esc(focus.quizDue.title)}". מבחן קצר יקבע את המילים בזיכרון.
-      <div class="actions"><button class="btn primary" id="lessonquiz">למבחן (${Math.min(12, focus.quizDue.words.length)} שאלות)</button></div></div>` : "";
+  const gate = core.currentGate(state, deck);
+  const gi = gate && core.gateInfo(state, gate);
+  const gateBanner = gate && gi.ready ? `<div class="banner gate-banner">${gate.kind === "summary" ? "🏆" : "🔒"} <b>${esc(gate.title)}</b> מחכה לך. צריך 80% כדי לפתוח את שלב ${gate.afterStage + 1}.
+      <div class="actions"><button class="btn primary" id="gatenow">למבחן</button></div></div>`
+    : gate ? `<p class="muted small center">🔒 עוד ${gi.total - gi.learned} מילים עד ${esc(gate.title)}</p>` : "";
   h(`<div class="hero">
       <div class="ring" style="--p:${pct}"><div><b>${plan.done}</b><span>/${total}</span></div></div>
       <div class="hero-text"><h1>${headline}</h1>
@@ -523,7 +544,7 @@ function dashboard() {
         <div class="streak ${st ? "lit" : ""}">🔥 ${st} ${st === 1 ? "יום" : "ימים"} ברצף</div></div>
     </div>
     <button class="btn primary go" id="study">${plan.left ? `▶ להתחיל<small>${what}</small>` : "▶ עוד סיבוב<small>מילים נוספות</small>"}</button>
-    ${quizBanner}${storageBanner()}
+    ${gateBanner}${storageBanner()}
     <div class="card stand">
       <div class="kind">איפה אתה עומד</div>
       <div class="big">${p.vocabulary.toLocaleString("he")} <small>מילים · ${p.cefr}</small></div>
@@ -540,27 +561,48 @@ function dashboard() {
   $("#dict").onclick = () => dictionary();
   $("#backupnow")?.addEventListener("click", settings);
   $("#closebanner")?.addEventListener("click", () => { state.bannerHiddenAt = Date.now(); save(); dashboard(); });
-  $("#lessonquiz")?.addEventListener("click", () => startQuiz(focus.quizDue));
+  $("#gatenow")?.addEventListener("click", () => startQuiz(core.gateQuiz(state, gate)));
   $("#quizzes").onclick = unitList;
 }
 
 function unitList() {
   const sts = core.stages(deck);
-  const all = [...sts, ...sts.flatMap((s) => s.lessons)];
-  const row = (u, label) => { const st = core.unitStatus(u, state);
-    return `<div class="row"><div><b>${label}</b>
+  const gs = core.gates(deck);
+  const cur = core.currentGate(state, deck);
+  const lessonRow = (u) => { const st = core.unitStatus(u, state);
+    return `<div class="row lesson"><div><b>${esc(u.title)}</b>
       <div class="progress" style="margin-top:6px;width:140px"><div style="width:${st.introduced / st.total * 100}%"></div></div>
-      <small class="muted">${st.introduced}/${st.total} נלמדו${st.best != null ? ` · שיא במבחן ${Math.round(st.best * 100)}%` : ""}</small></div>
-      <button class="btn" data-u="${u.id}" style="padding:10px 16px">מבחן</button></div>`; };
-  h(`<div class="card" style="text-align:start"><h2>שיעורים</h2>
-      <p class="muted">המילים מסודרות לפי שכיחות בשלבים של 100, ובתוך כל שלב בשיעורים קטנים של כ-8 מילים שקשורות זו לזו. מילים שקל להתבלבל ביניהן (ser/estar, por/para…) לא באות באותו שיעור. במבחן יש תרגום לשני הכיוונים, השלמת משפט והקלדה. אם תקבל 90% ומעלה על שיעור שעוד לא למדת, אפשר לסמן את המילים כידועות ולדלג.</p>
-      ${sts.map((s) => `<details ${s.lessons.some((u) => !core.unitStatus(u, state).done) && s === sts.find((x) => x.lessons.some((u) => !core.unitStatus(u, state).done)) ? "open" : ""}>
-        <summary><b>${s.title}</b> <span class="muted">· ${s.lessons.length} שיעורים · ${s.words.length} מילים</span></summary>
-        ${s.lessons.map((u) => row(u, esc(u.title))).join("")}
-        ${row(s, `מבחן מסכם – ${s.title}`)}
-      </details>`).join("")}
+      <small class="muted">${st.introduced}/${st.total}${st.best != null ? ` · שיא ${Math.round(st.best * 100)}%` : ""}</small></div>
+      <button class="btn small-btn" data-u="${u.id}">תרגול</button></div>`; };
+  const gateRow = (g) => {
+    const info = core.gateInfo(state, g);
+    const isCur = cur && cur.id === g.id;
+    const icon = info.passed ? "✅" : isCur ? (g.kind === "summary" ? "🏆" : "🔒") : "🔒";
+    const sub = info.passed ? (info.best != null ? `עברת · ${Math.round(info.best * 100)}%` : "עברת")
+      : isCur ? (info.ready ? "מוכן! צריך 80% כדי להמשיך" : `עוד ${info.total - info.learned} מילים עד המבחן`) : "נעול";
+    const btn = isCur ? `<button class="btn ${info.ready ? "primary" : ""} small-btn" data-g="${g.id}">${info.ready ? "למבחן" : "לדלג במבחן"}</button>` : "";
+    return `<div class="row gate ${g.kind} ${info.passed ? "passed" : isCur ? "current" : "locked"}">
+      <div><b>${icon} ${esc(g.title)}</b><small class="muted">${sub}</small></div>${btn}</div>`;
+  };
+  const curStage = cur ? cur.afterStage : Infinity;
+  const fin = core.finalQuiz(state, deck);
+  h(`<div class="card" style="text-align:start"><h2>המסלול שלך</h2>
+      <p class="muted small">כל שלב נגמר במבחן סף (80%), וכל ${core.SUMMARY_EVERY} שלבים במבחן מסכם. אפשר גם לדלג על שלב אם עוברים מבחן דילוג ב-90%.</p>
+      ${fin.words.length >= 20 ? `<button class="btn" id="final">🏁 מבחן מסכם כללי · ${fin.n} שאלות על כל מה שלמדת</button>` : ""}
+      ${sts.map((st) => {
+        const locked = st.stage > curStage;
+        const stageGates = gs.filter((g) => g.afterStage === st.stage);
+        const passed = stageGates.every((g) => core.gateInfo(state, g).passed);
+        return `<details class="stage ${locked ? "locked" : ""}" ${st.stage === curStage ? "open" : ""}>
+          <summary><b>${locked ? "🔒" : passed ? "✅" : "📍"} ${st.title}</b> <span class="muted">· ${st.words.length} מילים</span></summary>
+          ${locked ? `<p class="muted small">נפתח אחרי מבחן הסף של שלב ${st.stage - 1}.</p>` : st.lessons.map(lessonRow).join("")}
+          ${stageGates.map(gateRow).join("")}
+        </details>`; }).join("")}
     </div><div class="actions"><button class="btn ghost" id="back">חזרה</button></div>`);
-  $app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => startQuiz(all.find((u) => u.id === b.dataset.u)));
+  const lessons = sts.flatMap((x) => x.lessons);
+  $app.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => startQuiz(lessons.find((u) => u.id === b.dataset.u)));
+  $app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => startQuiz(core.gateQuiz(state, gs.find((g) => g.id === b.dataset.g))));
+  $("#final")?.addEventListener("click", () => startQuiz(fin));
   $("#back").onclick = dashboard;
 }
 
@@ -621,19 +663,32 @@ function quizAnswer(given, btn) {
 }
 
 function quizEnd() {
-  const r = core.finishQuiz(state, quiz.unit, quiz.results);
-  save();
+  const u = quiz.unit;
+  const r = core.finishQuiz(state, u, quiz.results);
   const pct = Math.round(r.score * 100);
+  const isGate = !!u.gateId && !u.skip;
+  const passed = isGate && r.score >= core.GATE_PASS;
+  save();
   const missed = [...new Set(r.missed)].map((l) => deck.words.find((w) => w.lemma === l))
     .map((w) => `<div class="row"><b dir="ltr">${esc(w.lemma)}</b><span>${esc(w.he)}</span></div>`).join("");
-  h(`<div class="card center"><div class="kind">${esc(quiz.unit.title)}</div>
-      <div class="big">${pct}%</div><p>${pct >= 90 ? "מצוין!" : pct >= 70 ? "יפה, עוד קצת חזרה." : "שווה לחזור על השיעור הזה."}</p>
-      ${missed ? `<div style="text-align:start"><h2>לחזרה</h2>${missed}<p class="muted">מילים שכבר לומדים קופצות עכשיו לראש התור.</p></div>` : ""}</div>
-    ${r.canTestOut ? `<div class="banner">עברת את המבחן בלי ללמוד את המילים. לסמן את ${r.fresh.length - r.missed.filter((m) => r.fresh.includes(m)).length} המילים שידעת כ"ידועות" ולדלג עליהן?
+  const verdict = isGate
+    ? (passed ? `<h1>עברת! 🔓</h1><p><b>שלב ${u.stage + 1}</b> נפתח. מילים חדשות מחכות לך.</p>`
+              : `<h1>עוד לא 💪</h1><p>צריך ${Math.round(core.GATE_PASS * 100)}% כדי לעבור. המילים שטעית בהן קפצו לחזרה. תחזור עליהן ותנסה שוב.</p>`)
+    : `<p>${pct >= 90 ? "מצוין!" : pct >= 70 ? "יפה, עוד קצת חזרה." : "שווה לחזור על המילים האלה."}</p>`;
+  h(`<div class="card center"><div class="kind">${esc(u.title)}</div>
+      <div class="big ${isGate ? (passed ? "pass" : "fail") : ""}">${pct}%</div>${verdict}
+      ${missed ? `<div style="text-align:start"><h2>לחזרה</h2>${missed}</div>` : ""}</div>
+    ${r.canTestOut ? `<div class="banner">${u.skip ? "עברת את מבחן הדילוג!" : "עברת את המבחן בלי ללמוד את המילים."} לסמן את המילים שידעת כ"ידועות" ולדלג עליהן?
       <div class="actions"><button class="btn primary" id="testout">כן, לדלג</button></div></div>` : ""}
-    <div class="actions"><button class="btn" id="again">מבחן נוסף</button><button class="btn ghost" id="home">לדף הבית</button></div>`);
-  $("#testout")?.addEventListener("click", () => { core.testOut(state, r.fresh, r.missed); save(); dashboard(); });
-  $("#again").onclick = () => startQuiz(quiz.unit);
+    <div class="actions">
+      ${isGate && !passed ? `<button class="btn primary" id="review">לחזור על המילים</button>` : ""}
+      ${passed ? `<button class="btn primary go" id="go">▶ להמשיך ללמוד</button>` : `<button class="btn" id="again">לנסות שוב</button>`}
+      <button class="btn ghost" id="home">לדף הבית</button></div>`);
+  if (passed) confetti();
+  $("#testout")?.addEventListener("click", () => { core.testOut(state, r.fresh, r.missed, u, r.score); save(); dashboard(); });
+  $("#again")?.addEventListener("click", () => startQuiz(u.gateId ? core.gateQuiz(state, core.gates(deck).find((g) => g.id === u.gateId)) : u));
+  $("#review")?.addEventListener("click", () => { newSession(); study(); });
+  $("#go")?.addEventListener("click", () => { newSession(); study(); });
   $("#home").onclick = dashboard;
 }
 

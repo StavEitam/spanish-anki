@@ -176,3 +176,16 @@ details.more-info > *:not(summary) { margin-top: 10px; }
 .banner .x { position: absolute; left: 8px; top: 8px; background: none; border: 0; color: var(--muted); font-size: 14px; }
 .banner .link { background: none; border: 0; color: var(--accent); font-weight: 600; padding: 0; }
 @media (prefers-reduced-motion: reduce) { .swipe-card, .toast, .confetti i, .combo { animation: none !important; transition: none !important; } }
+/* ---------- path & gates ---------- */
+.small-btn { padding: 9px 14px; font-size: 15px; flex: none; }
+.row > div { display: flex; flex-direction: column; gap: 2px; }
+.row.gate { padding: 14px 12px; margin: 8px 0; border: 0; border-radius: 14px; background: var(--bg); }
+.row.gate.current { background: color-mix(in srgb, var(--accent) 12%, var(--card)); outline: 2px solid var(--accent); }
+.row.gate.summary.current { background: color-mix(in srgb, #ffb400 18%, var(--card)); outline-color: #ffb400; }
+.row.gate.passed { background: color-mix(in srgb, var(--good) 12%, var(--card)); }
+.row.gate.locked { opacity: .55; }
+details.stage.locked > summary { color: var(--muted); }
+.big.pass { color: var(--good); } .big.fail { color: var(--hard); }
+.gate-banner { border: 2px solid var(--accent); }
+.gate-card h1 { margin: 0; }
+#final { width: 100%; margin: 6px 0 10px; }
