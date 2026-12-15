@@ -422,6 +422,18 @@
     "ACOSTUMBRADO ~ ACCUSTOMED (costumbre = custom)"
    ]
   },
+  "acostumbrar": {
+   "pos": "verb",
+   "he": "להרגיל; (acostumbrarse) להתרגל",
+   "he_note": "acostumbrarse a = להתרגל ל- · no acostumbro a... = אני לא נוהג ל- · la costumbre = ההרגל, המנהג · estar acostumbrado = להיות רגיל",
+   "en": "to accustom; to get used to",
+   "example_id": 951404,
+   "theme": "life",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ACOSTUMBRAR ~ ACCUSTOM (costumbre = custom)"
+   ]
+  },
   "actitud": {
    "pos": "noun",
    "he": "גישה, יחס",
@@ -691,6 +703,18 @@
     "A DIOS = 'to God' (like 'adieu' / good-bye = God be with ye)"
    ]
   },
+  "administración": {
+   "pos": "noun",
+   "he": "מנהלה, ניהול; ממשל",
+   "he_note": "la administración de la empresa = הנהלת החברה · administración pública = מינהל ציבורי · administrar = לנהל",
+   "en": "administration",
+   "example_id": 760119,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ADMINISTRACIÓN = ADMINISTRATION"
+   ]
+  },
   "admirar": {
    "pos": "verb",
    "he": "להעריץ, להתפעל",
@@ -824,6 +848,18 @@
    ],
    "mnemonics_en": [
     "AERO-PUERTO = AIR-PORT"
+   ]
+  },
+  "afectado": {
+   "pos": "adj",
+   "he": "מושפע, נפגע; מעושה",
+   "he_note": "los afectados = הנפגעים · estar muy afectado = להיות מושפע/פגוע מאוד · afectar = להשפיע על · un tono afectado = טון מעושה",
+   "en": "affected",
+   "example_id": 1138771,
+   "theme": "feelings",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "AFECTADO = AFFECTED"
    ]
   },
   "afectar": {
@@ -980,6 +1016,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "A-GRADEC-IDO ~ GRATEFUL (GRACIAS)"
+   ]
+  },
+  "agresivo": {
+   "pos": "adj",
+   "he": "אגרסיבי, תוקפני",
+   "he_note": "un perro agresivo = כלב תוקפני · la agresión = התקיפה",
+   "en": "aggressive",
+   "example_id": 1069650,
+   "theme": "feelings",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "AGRESIVO = AGGRESSIVE"
    ]
   },
   "agua": {
@@ -1294,6 +1342,14 @@
    "mnemonics_en": [
     "ALGOrithm: does SOMETHING with your data"
    ]
+  },
+  "alguacil": {
+   "pos": "noun",
+   "he": "שריף; פקיד הוצאה לפועל (בית משפט)",
+   "he_note": "el alguacil = השריף (במערבונים) / מוציא לפועל · ממקור ערבי: الوزير (הווזיר)",
+   "en": "bailiff, sheriff",
+   "theme": "crime",
+   "mnemonics": []
   },
   "alguien": {
    "pos": "pron",
@@ -2727,6 +2783,18 @@
    "theme": "feelings",
    "mnemonics": []
   },
+  "astuto": {
+   "pos": "adj",
+   "he": "ערמומי, פיקח, ממולח",
+   "he_note": "astuto como un zorro = ערמומי כמו שועל · la astucia = התחכום",
+   "en": "cunning, shrewd",
+   "example_id": 1222182,
+   "theme": "people",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ASTUTO = ASTUTE"
+   ]
+  },
   "asumir": {
    "pos": "verb",
    "he": "לקחת על עצמו; להניח",
@@ -2858,6 +2926,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "ATENDER ~ ATTEND TO (not 'attend')"
+   ]
+  },
+  "atento": {
+   "pos": "adj",
+   "he": "קשוב, ערני; מתחשב, אדיב",
+   "he_note": "estar atento = לשים לב, להיות ערני · ser atento = להיות אדיב · atentamente = בכבוד רב (חתימת מכתב) · la atención = תשומת הלב",
+   "en": "attentive; considerate",
+   "example_id": 1643037,
+   "theme": "people",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ATENTO ~ ATTENTIVE"
    ]
   },
   "aterrizar": {
@@ -3076,6 +3156,18 @@
     "AUTORIDAD ~ AUTHORITY"
    ]
   },
+  "autorización": {
+   "pos": "noun",
+   "he": "אישור, היתר",
+   "he_note": "sin autorización = ללא אישור · autorizar = לאשר · autorizado = מורשה",
+   "en": "authorization, permit",
+   "example_id": 2413565,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "AUTORIZACIÓN = AUTHORIZATION"
+   ]
+  },
   "auténtico": {
    "pos": "adj",
    "he": "אמיתי, אותנטי",
@@ -3261,6 +3353,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "AYUDA ≈ AID"
+   ]
+  },
+  "azar": {
+   "pos": "noun",
+   "he": "מקרה, מזל",
+   "he_note": "al azar = באקראי · juegos de azar = משחקי מזל · por azar = במקרה · ממקור ערבי: الزهر (קובייה)",
+   "en": "chance, randomness",
+   "example_id": 1285310,
+   "theme": "life",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "AZAR ~ HAZARD (from the same Arabic word)"
    ]
   },
   "azul": {
@@ -4216,6 +4320,15 @@
    "mnemonics_en": [
     "BRILLAR ~ BRILLIANT"
    ]
+  },
+  "brindar": {
+   "pos": "verb",
+   "he": "להרים כוסית; להעניק, להציע",
+   "he_note": "¡brindemos por...! = לחיי...! · brindar una oportunidad = להעניק הזדמנות · brindar apoyo = לתת תמיכה · el brindis = הרמת הכוסית",
+   "en": "to toast; to offer",
+   "example_id": 2259027,
+   "theme": "fun",
+   "mnemonics": []
   },
   "brindis": {
    "pos": "noun",
@@ -5819,6 +5932,18 @@
     "צָרַר – צרר הכל בצרור וסגר"
    ]
   },
+  "certificado": {
+   "pos": "noun",
+   "he": "תעודה, אישור; (adj) רשום (דואר)",
+   "he_note": "certificado médico = אישור רפואי · certificado de nacimiento = תעודת לידה · correo certificado = דואר רשום",
+   "en": "certificate; (adj) registered",
+   "example_id": 2258163,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CERTIFICADO = CERTIFICATE"
+   ]
+  },
   "cerveza": {
    "pos": "noun",
    "he": "בירה",
@@ -5953,6 +6078,15 @@
    "mnemonics": [
     "צִ'יק־צָ'ק – הילד עושה הכל צ'יק צ'ק"
    ]
+  },
+  "chiflado": {
+   "pos": "adj",
+   "he": "מטורף, משוגע (בחיבה)",
+   "he_note": "estar chiflado = להיות מטורף · estar chiflado por = להיות משוגע על · chiflar = לשרוק",
+   "en": "nuts, crazy",
+   "example_id": 8689924,
+   "theme": "people",
+   "mnemonics": []
   },
   "chino": {
    "pos": "adj",
@@ -6795,6 +6929,18 @@
     "COMBATE = COMBAT"
    ]
   },
+  "combinación": {
+   "pos": "noun",
+   "he": "שילוב, צירוף; קומבינציה",
+   "he_note": "combinación de colores = שילוב צבעים · la combinación de la caja fuerte = הקוד של הכספת · combinar = לשלב",
+   "en": "combination",
+   "example_id": 5607203,
+   "theme": "amounts",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "COMBINACIÓN = COMBINATION"
+   ]
+  },
   "combustible": {
    "pos": "noun",
    "he": "דלק",
@@ -7442,6 +7588,18 @@
    ],
    "mnemonics_en": [
     "CONECTADO = CONNECTED"
+   ]
+  },
+  "conectar": {
+   "pos": "verb",
+   "he": "לחבר; להתחבר",
+   "he_note": "conectar a internet = להתחבר לאינטרנט · conectarse = להתחבר (אונליין) · conectar con alguien = להתחבר למישהו · la conexión = החיבור",
+   "en": "to connect",
+   "example_id": 11551559,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CONECTAR = CONNECT"
    ]
   },
   "conejo": {
@@ -8300,6 +8458,18 @@
     "COSTILLA ~ COSTAL (relating to ribs)"
    ]
   },
+  "costo": {
+   "pos": "noun",
+   "he": "עלות, מחיר",
+   "he_note": "sin costo = בחינם · el costo de vida = יוקר המחיה · costo (אמריקה) / coste (ספרד) · costar = לעלות",
+   "en": "cost",
+   "example_id": 1170613,
+   "theme": "amounts",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "COSTO = COST"
+   ]
+  },
   "costumbre": {
    "pos": "noun",
    "he": "הרגל; מנהג",
@@ -8940,6 +9110,18 @@
    ],
    "mnemonics_en": [
     "CURSO = COURSE"
+   ]
+  },
+  "curva": {
+   "pos": "noun",
+   "he": "עקומה; עיקול (בכביש)",
+   "he_note": "una curva peligrosa = עיקול מסוכן · tomar la curva = לקחת את הפנייה · curvo = מעוקל",
+   "en": "curve, bend",
+   "example_id": 6592115,
+   "theme": "travel",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "CURVA = CURVE"
    ]
   },
   "custodia": {
@@ -9684,6 +9866,15 @@
     "DERECHO ~ DIRECT / RIGHT (Latin directus)"
    ]
   },
+  "derrotar": {
+   "pos": "verb",
+   "he": "להביס, לנצח",
+   "he_note": "derrotar al enemigo = להביס את האויב · la derrota = התבוסה · ⇔ ganar (לנצח), perder",
+   "en": "to defeat",
+   "example_id": 1312436,
+   "theme": "fun",
+   "mnemonics": []
+  },
   "desafortunadamente": {
    "pos": "adv",
    "he": "לצערי, למרבה הצער",
@@ -10239,6 +10430,15 @@
     "DIARIO ~ DIARY (DÍA = day)"
    ]
   },
+  "dibujar": {
+   "pos": "verb",
+   "he": "לצייר (בעיפרון), לשרטט",
+   "he_note": "dibujar un círculo = לצייר עיגול · el dibujo = הציור, השרטוט · dibujos animados = סרטים מצוירים · pintar = לצבוע/לצייר בצבע",
+   "en": "to draw",
+   "example_id": 1778468,
+   "theme": "fun",
+   "mnemonics": []
+  },
   "dibujo": {
    "pos": "noun",
    "he": "ציור, רישום",
@@ -10334,6 +10534,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "DIGITAL = DIGITAL (huella digital = fingerprint)"
+   ]
+  },
+  "dignidad": {
+   "pos": "noun",
+   "he": "כבוד (עצמי), הדרת כבוד",
+   "he_note": "con dignidad = בכבוד · perder la dignidad = לאבד את הכבוד · digno = ראוי, מכובד",
+   "en": "dignity",
+   "example_id": 1731903,
+   "theme": "feelings",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "DIGNIDAD = DIGNITY"
    ]
   },
   "digno": {
@@ -11180,6 +11392,18 @@
    "theme": "doing",
    "mnemonics": []
   },
+  "economía": {
+   "pos": "noun",
+   "he": "כלכלה",
+   "he_note": "la economía mundial = הכלכלה העולמית · económico = כלכלי; זול · el economista = הכלכלן",
+   "en": "economy; economics",
+   "example_id": 1556043,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ECONOMÍA = ECONOMY"
+   ]
+  },
   "edad": {
    "pos": "noun",
    "he": "גיל",
@@ -11199,6 +11423,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "EDIFICIO ~ EDIFICE"
+   ]
+  },
+  "editor": {
+   "pos": "noun",
+   "he": "עורך; מוציא לאור",
+   "he_note": "editor de texto = עורך טקסט · la editorial = ההוצאה לאור · editar = לערוך; להוציא לאור",
+   "en": "editor; publisher",
+   "example_id": 6988860,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "EDITOR = EDITOR (also publisher)"
    ]
   },
   "educación": {
@@ -11275,6 +11511,18 @@
    "example_id": 1392431,
    "mnemonics": [
     "אֶה! – כמו בעברית"
+   ]
+  },
+  "ejecutivo": {
+   "pos": "noun",
+   "he": "מנהל בכיר, איש עסקים; (adj) מבצע",
+   "he_note": "director ejecutivo = מנכ\"ל · el poder ejecutivo = הרשות המבצעת · ejecutar = לבצע; להוציא להורג",
+   "en": "executive",
+   "example_id": 5024049,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "EJECUTIVO = EXECUTIVE"
    ]
   },
   "ejemplo": {
@@ -11676,6 +11924,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "EN-AMOR-AR ~ ENAMORED"
+   ]
+  },
+  "enano": {
+   "pos": "noun",
+   "he": "גמד, ננס",
+   "he_note": "Blancanieves y los siete enanitos = שלגיה ושבעת הגמדים · ⚠️ לאדם נמוך: מעליב · trabajar como un enano = לעבוד כמו חמור (ספרד)",
+   "en": "dwarf",
+   "example_id": 1745325,
+   "theme": "people",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ENANO ~ NANO (tiny, from the Greek for dwarf)"
    ]
   },
   "encajar": {
@@ -12432,6 +12692,18 @@
     "ESCRITORIO: place to ESCRIBIR — like SCRIPTORIUM"
    ]
   },
+  "escritura": {
+   "pos": "noun",
+   "he": "כתיבה; כתב; שטר (קניין); כתבי הקודש",
+   "he_note": "la escritura = הכתיבה / הכתב · escritura pública = שטר רשמי (נוטריון) · las Sagradas Escrituras = כתבי הקודש · escribir = לכתוב",
+   "en": "writing; deed; scripture",
+   "example_id": 6600591,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ESCRITURA ~ SCRIPTURE / SCRIPT"
+   ]
+  },
   "escuadrón": {
    "pos": "noun",
    "he": "טייסת; יחידה (צבאית)",
@@ -12560,6 +12832,15 @@
     "ESPALDA ~ SHOULDER (Latin spatula, EPAULET)"
    ]
   },
+  "espantoso": {
+   "pos": "adj",
+   "he": "נורא, מבעית, מזעזע",
+   "he_note": "un sueño espantoso = חלום בלהות · ¡qué espantoso! = איזה זוועה! · espantar = להבהיל, להבריח · el espantapájaros = הדחליל",
+   "en": "dreadful, frightful",
+   "example_id": 1102895,
+   "theme": "feelings",
+   "mnemonics": []
+  },
   "español": {
    "pos": "adj",
    "he": "ספרדי; ספרדית",
@@ -12586,6 +12867,18 @@
    ],
    "mnemonics_en": [
     "ESPECIAL = SPECIAL"
+   ]
+  },
+  "especialista": {
+   "pos": "noun",
+   "he": "מומחה; פעלולן (קולנוע)",
+   "he_note": "un especialista en = מומחה ל- · el/la especialista (אותה צורה) · especializado = מתמחה",
+   "en": "specialist",
+   "example_id": 347339,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ESPECIALISTA = SPECIALIST"
    ]
   },
   "especialmente": {
@@ -13018,6 +13311,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "ETAPA ~ STAGE ('step' along the way)"
+   ]
+  },
+  "eternidad": {
+   "pos": "noun",
+   "he": "נצח",
+   "he_note": "una eternidad = נצח (גם בהגזמה: חיכיתי נצח) · eterno = נצחי · para toda la eternidad = לנצח נצחים",
+   "en": "eternity",
+   "example_id": 1372088,
+   "theme": "time",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ETERNIDAD = ETERNITY"
    ]
   },
   "eterno": {
@@ -14890,6 +15195,15 @@
     "GASTO ~ waste (gastar = spend/waste)"
    ]
   },
+  "gatillo": {
+   "pos": "noun",
+   "he": "הדק",
+   "he_note": "apretar el gatillo = ללחוץ על ההדק · ser de gatillo fácil = לירות בקלות",
+   "en": "trigger",
+   "example_id": 1174912,
+   "theme": "crime",
+   "mnemonics": []
+  },
   "gatito": {
    "pos": "noun",
    "he": "חתלתול",
@@ -14963,6 +15277,18 @@
    ],
    "mnemonics_en": [
     "GENERAL = GENERAL"
+   ]
+  },
+  "generalmente": {
+   "pos": "adv",
+   "he": "בדרך כלל",
+   "he_note": "generalmente no como carne = בדרך כלל אני לא אוכל בשר · por lo general = בדרך כלל (נפוץ)",
+   "en": "generally, usually",
+   "example_id": 1318214,
+   "theme": "time",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "GENERALMENTE = GENERALLY"
    ]
   },
   "generoso": {
@@ -16059,6 +16385,18 @@
     "HOMICIDIO = HOMICIDE"
    ]
   },
+  "homosexual": {
+   "pos": "adj",
+   "he": "הומוסקסואל",
+   "he_note": "homosexual = הומוסקסואל · gay = נפוץ מאוד בדיבור · el matrimonio homosexual = נישואים חד-מיניים",
+   "en": "homosexual",
+   "example_id": 998237,
+   "theme": "people",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "HOMOSEXUAL = HOMOSEXUAL"
+   ]
+  },
   "honestamente": {
    "pos": "adv",
    "he": "בכנות",
@@ -16294,6 +16632,18 @@
    ],
    "mnemonics_en": [
     "HUMANO = HUMAN"
+   ]
+  },
+  "humilde": {
+   "pos": "adj",
+   "he": "צנוע, עניו; פשוט, עני",
+   "he_note": "una persona humilde = אדם צנוע · de origen humilde = ממוצא צנוע/עני · mi humilde morada = ביתי הצנוע · la humildad = הענווה",
+   "en": "humble",
+   "example_id": 9764456,
+   "theme": "people",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "HUMILDE = HUMBLE"
    ]
   },
   "humo": {
@@ -17603,6 +17953,18 @@
     "INVOLUCRADO ~ INVOLVED"
    ]
   },
+  "involucrar": {
+   "pos": "verb",
+   "he": "לערב, לשתף; (involucrarse) להתערב, להיות מעורב",
+   "he_note": "no quiero involucrarme = אני לא רוצה להתערב · estar involucrado en = להיות מעורב ב-",
+   "en": "to involve",
+   "example_id": 1833976,
+   "theme": "doing",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "INVOLUCRAR ~ INVOLVE"
+   ]
+  },
   "inútil": {
    "pos": "adj",
    "he": "חסר תועלת; לא יוצלח",
@@ -18624,6 +18986,18 @@
     "LICENCIA = LICENCE"
    ]
   },
+  "licor": {
+   "pos": "noun",
+   "he": "ליקר; משקה חריף",
+   "he_note": "licor de café = ליקר קפה · licores = משקאות חריפים · ⚠️ לא 'ליקוריץ' (= regaliz)",
+   "en": "liqueur; spirits",
+   "example_id": 9704188,
+   "theme": "food",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "LICOR = LIQUOR / LIQUEUR"
+   ]
+  },
   "lidiar": {
    "pos": "verb",
    "he": "להתמודד (עם); להיאבק",
@@ -19637,6 +20011,18 @@
     "MARINO = MARINE"
    ]
   },
+  "marrón": {
+   "pos": "adj",
+   "he": "חום (צבע); (ספרד, דיבורי) צרה",
+   "he_note": "zapatos marrones = נעליים חומות · ¡menudo marrón! = איזו צרה! · באמריקה גם café · castaño = חום (שיער)",
+   "en": "brown",
+   "example_id": 2038361,
+   "theme": "point",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "MARRÓN ~ MAROON (a brownish color) / marron glacé (chestnut)"
+   ]
+  },
   "martes": {
    "pos": "noun",
    "he": "יום שלישי",
@@ -19649,6 +20035,18 @@
    ],
    "mnemonics_en": [
     "MARTES ~ MARS (Mars' day), MARTIAL"
+   ]
+  },
+  "marzo": {
+   "pos": "noun",
+   "he": "מרץ",
+   "he_note": "en marzo = במרץ · חודשים באות קטנה",
+   "en": "March",
+   "example_id": 3270575,
+   "theme": "time",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "MARZO = MARCH"
    ]
   },
   "masa": {
@@ -20108,6 +20506,18 @@
     "MERCADO ~ MARKET, MERCHANT"
    ]
   },
+  "merced": {
+   "pos": "noun",
+   "he": "חסד, רחמים",
+   "he_note": "a merced de = נתון לחסדי · merced a = בזכות · vuestra merced = כבודו (ארכאי, ממנו usted)",
+   "en": "mercy",
+   "example_id": 1076533,
+   "theme": "life",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "MERCED ~ MERCY"
+   ]
+  },
   "merecer": {
    "pos": "verb",
    "he": "להגיע ל־, להיות ראוי",
@@ -20354,6 +20764,18 @@
    ],
    "mnemonics_en": [
     "MINA = MINE"
+   ]
+  },
+  "ministerio": {
+   "pos": "noun",
+   "he": "משרד (ממשלתי)",
+   "he_note": "el Ministerio de Hacienda = משרד האוצר · el ministro = השר · ministerio de Educación = משרד החינוך",
+   "en": "ministry",
+   "example_id": 2267350,
+   "theme": "work",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "MINISTERIO = MINISTRY"
    ]
   },
   "ministro": {
@@ -21546,6 +21968,15 @@
    "theme": "family",
    "mnemonics": []
   },
+  "nene": {
+   "pos": "noun",
+   "he": "ילד קטן, תינוק; מותק",
+   "he_note": "el nene / la nena = הילד / הילדה (בעיקר ארגנטינה, ספרד) · ¡ven, nene! = בוא, מותק! · nena = גם 'מותק' (לבחורה)",
+   "en": "little kid; baby (endearment)",
+   "example_id": 5115082,
+   "theme": "family",
+   "mnemonics": []
+  },
   "nervio": {
    "pos": "noun",
    "he": "עצב; (ברבים) עצבים, לחץ",
@@ -21882,6 +22313,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "NOVIA ~ NOVICE, NEW (a NEW love)"
+   ]
+  },
+  "noviembre": {
+   "pos": "noun",
+   "he": "נובמבר",
+   "he_note": "en noviembre = בנובמבר · חודשים באות קטנה",
+   "en": "November",
+   "example_id": 856907,
+   "theme": "time",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "NOVIEMBRE = NOVEMBER"
    ]
   },
   "novio": {
@@ -22811,6 +23254,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "PADRE → PATERnal, PATRIarch, PApa"
+   ]
+  },
+  "padrino": {
+   "pos": "noun",
+   "he": "סנדק; שושבין; פטרון",
+   "he_note": "el padrino = הסנדק (גם 'הסנדק' של המאפיה) · la madrina = הסנדקית · padrino de boda = שושבין · padre = אב",
+   "en": "godfather; best man",
+   "example_id": 5814459,
+   "theme": "family",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "PADRINO ~ 'The Godfather' (El Padrino)"
    ]
   },
   "pagar": {
@@ -26375,6 +26830,18 @@
     "QUÍMICO ~ CHEMICAL"
    ]
   },
+  "radiación": {
+   "pos": "noun",
+   "he": "קרינה",
+   "he_note": "radiación solar = קרינת שמש · la radiactividad = הרדיואקטיביות",
+   "en": "radiation",
+   "example_id": 1148246,
+   "theme": "nature",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "RADIACIÓN = RADIATION"
+   ]
+  },
   "radio": {
    "pos": "noun",
    "he": "רדיו; רדיוס",
@@ -27285,6 +27752,18 @@
     "RESERVA ~ RESERVATION, RESERVE"
    ]
   },
+  "reservado": {
+   "pos": "adj",
+   "he": "שמור (מקום); מסויג, מופנם",
+   "he_note": "mesa reservada = שולחן שמור · una persona reservada = אדם מופנם · reservar = להזמין מקום · la reserva = ההזמנה",
+   "en": "reserved",
+   "example_id": 490919,
+   "theme": "people",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "RESERVADO = RESERVED"
+   ]
+  },
   "residencia": {
    "pos": "noun",
    "he": "מעון; מגורים; בית אבות",
@@ -27810,6 +28289,30 @@
    "mnemonics": [],
    "mnemonics_en": [
     "RITUAL = RITUAL"
+   ]
+  },
+  "rival": {
+   "pos": "noun",
+   "he": "יריב",
+   "he_note": "el equipo rival = הקבוצה היריבה · la rivalidad = היריבות · sin rival = ללא מתחרים",
+   "en": "rival",
+   "example_id": 1207518,
+   "theme": "fun",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "RIVAL = RIVAL"
+   ]
+  },
+  "riñón": {
+   "pos": "noun",
+   "he": "כליה",
+   "he_note": "cuesta un riñón = עולה הון (כמו 'זרוע ורגל') · tener el riñón bien cubierto = להיות מבוסס (כסף)",
+   "en": "kidney",
+   "example_id": 9706741,
+   "theme": "body",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "RIÑÓN ~ RENAL (kidney-related)"
    ]
   },
   "robar": {
@@ -29622,6 +30125,18 @@
     "SOLDADO = SOLDIER"
    ]
   },
+  "soledad": {
+   "pos": "noun",
+   "he": "בדידות; התבודדות",
+   "he_note": "la soledad = הבדידות · en soledad = לבד · solo = לבד · Cien años de soledad = מאה שנים של בדידות",
+   "en": "loneliness; solitude",
+   "example_id": 1538922,
+   "theme": "feelings",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "SOLEDAD ~ SOLITUDE"
+   ]
+  },
   "soler": {
    "pos": "verb",
    "he": "נוהג ל־ (בדרך כלל)",
@@ -29966,6 +30481,18 @@
    "example_id": 1590389,
    "theme": "travel",
    "mnemonics": []
+  },
+  "submarino": {
+   "pos": "noun",
+   "he": "צוללת; (adj) תת-ימי",
+   "he_note": "un submarino = צוללת · buceo submarino = צלילה · sub = מתחת · marino = ימי",
+   "en": "submarine",
+   "example_id": 1477907,
+   "theme": "travel",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "SUBMARINO = SUBMARINE"
+   ]
   },
   "subtítulo": {
    "pos": "noun",
@@ -31287,6 +31814,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "TORTUGA ~ TORTOISE"
+   ]
+  },
+  "tortura": {
+   "pos": "noun",
+   "he": "עינוי, עינויים",
+   "he_note": "bajo tortura = תחת עינויים · ¡esto es una tortura! = זה עינוי! (הגזמה) · torturar = לענות",
+   "en": "torture",
+   "example_id": 945408,
+   "theme": "crime",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "TORTURA = TORTURE"
    ]
   },
   "total": {
@@ -33040,6 +33579,18 @@
     "VODKA = VODKA"
    ]
   },
+  "volante": {
+   "pos": "noun",
+   "he": "הגה; עלון; (adj) מעופף",
+   "he_note": "al volante = מאחורי ההגה · un volante = עלון פרסום · platillo volante = צלחת מעופפת · volar = לעוף",
+   "en": "steering wheel; flyer",
+   "example_id": 10669960,
+   "theme": "travel",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "VOLANTE ~ VOLATILE (flying) / 'flyer'"
+   ]
+  },
   "volar": {
    "pos": "verb",
    "he": "לעוף; לטוס",
@@ -33194,6 +33745,18 @@
    "theme": "people",
    "mnemonics": []
   },
+  "vulnerable": {
+   "pos": "adj",
+   "he": "פגיע",
+   "he_note": "es vulnerable = הוא פגיע · los más vulnerables = החלשים ביותר · la vulnerabilidad = הפגיעות",
+   "en": "vulnerable",
+   "example_id": 8418982,
+   "theme": "feelings",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "VULNERABLE = VULNERABLE"
+   ]
+  },
   "vía": {
    "pos": "noun",
    "he": "דרך, נתיב; מסילה",
@@ -33313,6 +33876,18 @@
    "mnemonics": [],
    "mnemonics_en": [
     "ZONA = ZONE"
+   ]
+  },
+  "águila": {
+   "pos": "noun",
+   "he": "עיט, נשר",
+   "he_note": "el águila (נקבה, אבל el לפני á מוטעמת: las águilas) · ser un águila = להיות חריף · águila o sol = עץ או פלי (מקסיקו)",
+   "en": "eagle",
+   "example_id": 602666,
+   "theme": "nature",
+   "mnemonics": [],
+   "mnemonics_en": [
+    "ÁGUILA ~ AQUILINE (eagle-like)"
    ]
   },
   "ángel": {
