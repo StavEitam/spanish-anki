@@ -505,7 +505,13 @@ function settings() {
     <div class="actions">
       <button class="btn" id="retake">לעשות מבחן רמה מחדש</button>
       <button class="btn" id="export">גיבוי התקדמות (קובץ)</button>
+      <button class="btn" id="copy-backup">העתקת גיבוי (טקסט)</button>
       <label class="btn">שחזור מגיבוי<input id="import" type="file" accept="application/json" hidden></label>
+      <details class="paste-restore"><summary class="btn ghost">שחזור מטקסט שהועתק</summary>
+        <textarea id="paste-backup" rows="4" dir="ltr" placeholder="הדבק כאן את טקסט הגיבוי"></textarea>
+        <button class="btn" id="paste-restore">שחזר</button>
+      </details>
+      <p class="muted center" id="backup-msg" role="status"></p>
       <button class="btn ghost" id="back">חזרה</button>
     </div>
     <p class="muted center" style="font-size:12px">ההתקדמות נשמרת רק במכשיר הזה. נתונים: FrequencyWords (OpenSubtitles), Tatoeba (CC-BY 2.0 FR), Wiktionary (CC-BY-SA). תזמון: ts-fsrs.</p>`);
@@ -520,10 +526,25 @@ function settings() {
     a.download = `palabras-backup-${core.today()}.json`; a.click();
     state.lastBackup = new Date().toISOString(); save();
   };
+  const msg = (t) => { $("#backup-msg").textContent = t; };
+  const restore = (text) => {
+    const data = JSON.parse(text);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("bad backup");
+    state = { ...core.emptyState(), ...data }; save(); study();
+  };
+  $("#copy-backup").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(state));
+      state.lastBackup = new Date().toISOString(); save();
+      msg("הגיבוי הועתק. הדבק אותו בפתקים כדי לשמור.");
+    } catch { msg("ההעתקה נכשלה בדפדפן הזה."); }
+  };
   $("#import").onchange = async (e) => {
     const file = e.target.files[0]; if (!file) return;
-    try { state = { ...core.emptyState(), ...JSON.parse(await file.text()) }; save(); study(); }
-    catch { alert("הקובץ לא תקין"); }
+    try { restore(await file.text()); } catch { msg("הקובץ לא תקין"); }
+  };
+  $("#paste-restore").onclick = () => {
+    try { restore($("#paste-backup").value.trim()); } catch { msg("הטקסט לא תקין – צריך להדביק את כל הגיבוי."); }
   };
   $("#back").onclick = home;
 }

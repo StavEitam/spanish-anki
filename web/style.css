@@ -193,3 +193,6 @@ details.stage.locked > summary { color: var(--muted); }
 #final { width: 100%; margin: 6px 0 10px; }
 .coach { background: color-mix(in srgb, #ffb400 20%, var(--card)); border-radius: 14px; padding: 8px 12px; font-size: 14px; line-height: 1.45; animation: fadein .4s ease; flex: none; }
 @keyframes fadein { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.paste-restore{display:grid;gap:8px}
+.paste-restore textarea{width:100%;font:16px/1.4 ui-monospace,monospace;padding:10px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit}
