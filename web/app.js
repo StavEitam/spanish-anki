@@ -901,6 +901,7 @@ async function boot() {
     if (document.visibilityState === "hidden") syncNow(); else scheduleSync(500);
   });
   addEventListener("online", () => scheduleSync(500));
+  setInterval(() => { if (document.visibilityState === "visible") syncNow(); }, 5 * 60 * 1000);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   navigator.storage?.persist?.().catch(() => {});  // ask the browser not to evict our data
 }
