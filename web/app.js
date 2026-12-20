@@ -13,7 +13,7 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
-const APP_VERSION = 13;   // keep in step with the cache name in sw.js
+const APP_VERSION = 14;   // keep in step with the cache name in sw.js
 function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function save() { state.updatedAt = Date.now(); writeLocal(); renderStats(); scheduleSync(); }
 
@@ -60,10 +60,9 @@ const loadVoices = () => { voices = speechSynthesis.getVoices(); };
 if ("speechSynthesis" in window) {
   loadVoices();
   speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
-  addEventListener("pointerdown", () => {               // unlock speech on the first touch
-    const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u);
-  }, { once: true, capture: true });
 }
+// iOS 17+: play sound even when the silent switch is on (like a video does)
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
 const esVoice = () => voices.find((v) => v.lang === "es-ES") || voices.find((v) => v.lang.startsWith("es"));
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -71,7 +70,18 @@ function speak(text) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "es-ES"; u.rate = 0.9;
     const v = esVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+    let started = false;
+    u.onstart = () => { started = true; };
+    u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") toast(`🔇 ההשמעה נכשלה (${e.error})`); };
     speechSynthesis.speak(u);
+    // a stuck speech queue on iOS: clear it so the next tap works, and say what to check
+    setTimeout(() => {
+      if (started) return;
+      speechSynthesis.cancel();
+      if (!voices.length) loadVoices();
+      toast(voices.length && !esVoice() ? "🔇 אין קול ספרדי במכשיר: הגדרות ← נגישות ← תוכן מדובר ← קולות ← ספרדית"
+        : "🔇 לא שומע? בדוק את מתג השקט בצד הטלפון ואת עוצמת הקול, ונסה שוב");
+    }, 2500);
   };
   speechSynthesis.resume();
   if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 120); } else go();
@@ -334,8 +344,9 @@ function showCard() {
        <button class="round star" id="easy" aria-label="יודע בטוח – לא לשאול שוב">★</button>
        <button class="round like" id="yes" aria-label="${yes}">✓</button>`
     : `<button class="round undo" id="undo" ${lastUndo ? "" : "disabled"} aria-label="בטל">↶</button>
-       <button class="btn primary flipbtn" id="flip">הפוך</button>`;
-  const hint = intro ? "ימינה = ללמוד · שמאלה / ★ = כבר יודע" : canSwipe ? "ימינה = זכרתי · שמאלה = שוב · ★ למעלה = יודע בטוח, לא לשאול שוב" : "";
+       <button class="btn primary flipbtn" id="flip">הפוך</button>
+       <button class="round star" id="easy" aria-label="יודע בטוח – לא לשאול שוב">★</button>`;
+  const hint = intro ? "ימינה = ללמוד · שמאלה = כבר יודע · ★ = יודע בטוח" : canSwipe ? "ימינה = זכרתי · שמאלה = שוב · ★ / למעלה = יודע בטוח, לא לשאול שוב" : "★ = יודע בטוח, לא צריך לשאול שוב";
   // first time only: a short coach line for each kind of card
   const tipKey = intro ? "intro" : canSwipe ? "rate" : "flip";
   const TIPS = {
@@ -363,6 +374,7 @@ function showCard() {
   if (!intro && !revealed && cardKind(current.id) === "r") speakAuto(current.word.lemma);
   if (intro) speakAuto(current.word.lemma);
   $("#undo").onclick = undo;
+  $("#easy").onclick = () => fly(sc, "up");
   if (!canSwipe) {
     const flip = () => { state.tips = { ...state.tips, flip: true }; revealed = true; sc.classList.add("flipping"); setTimeout(showCard, 160); };
     $("#flip").onclick = flip;
@@ -371,7 +383,6 @@ function showCard() {
   }
   $("#yes").onclick = () => fly(sc, "right");
   $("#no").onclick = () => fly(sc, "left");
-  $("#easy")?.addEventListener("click", () => fly(sc, "up"));
   dragToSwipe(sc);
 }
 
@@ -906,7 +917,7 @@ const KIND_LABEL = { es2he: "מה התרגום?", he2es: "איך אומרים ב
 function quizQuestion() {
   const q = quiz.qs[quiz.i];
   const prompt = q.kind === "cloze"
-    ? `<div class="es-sentence">${esc(q.prompt)}</div><div class="tr">${esc(q.hint)}</div>`
+    ? `<div class="es-sentence">${esc(q.prompt)}</div>`
     : q.kind === "es2he" ? `<div class="es">${esc(q.prompt)}</div>` : `<div class="he">${esc(q.prompt)}</div>`;
   const answers = q.options
     ? `<div class="actions">${q.options.map((o, k) => `<button class="btn opt" data-k="${k}" ${q.kind === "es2he" ? "" : 'dir="ltr"'}>${esc(o)}</button>`).join("")}</div>`
@@ -947,7 +958,8 @@ function quizAnswer(given, btn) {
   const msg = verdict === "exact" ? "נכון! ✓" : verdict === "accent" ? `נכון, רק שים לב לניקוד: <b dir="ltr">${esc(q.answer)}</b>`
     : verdict === "synonym" ? `נכון גם! ✓ כאן חיפשנו את <b dir="ltr">${esc(q.answer)}</b>`
     : `התשובה: <b dir="ltr">${esc(q.answer)}</b>`;
-  $app.insertAdjacentHTML("beforeend", `<div class="banner ${ok ? "ok" : "bad"}">${msg}</div>
+  const tr = q.kind === "cloze" && q.hint ? `<div class="tr">${esc(q.hint)}</div>` : "";
+  $app.insertAdjacentHTML("beforeend", `<div class="banner ${ok ? "ok" : "bad"}">${msg}${tr}</div>
     <div class="actions"><button class="btn primary" id="nextq">${quiz.i + 1 < quiz.qs.length ? "הבא" : "לתוצאות"}</button></div>`);
   $("#typed")?.querySelectorAll("input,button").forEach((x) => x.disabled = true);
   $("#nextq").onclick = () => { quiz.i++; quiz.i < quiz.qs.length ? quizQuestion() : quizEnd(); };
