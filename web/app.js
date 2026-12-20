@@ -13,7 +13,7 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
-const APP_VERSION = 14;   // keep in step with the cache name in sw.js
+const APP_VERSION = 15;   // keep in step with the cache name in sw.js
 function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function save() { state.updatedAt = Date.now(); writeLocal(); renderStats(); scheduleSync(); }
 
@@ -69,7 +69,9 @@ function speak(text) {
   const go = () => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "es-ES"; u.rate = 0.9;
-    const v = esVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+    // only the language, not a voice: the phone then uses the voice chosen in its
+    // settings for Spanish (Spain); any Spanish voice when there is none for Spain
+    if (!voices.some((v) => v.lang === "es-ES")) { const v = esVoice(); if (v) u.lang = v.lang; }
     let started = false;
     u.onstart = () => { started = true; };
     u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled") toast(`🔇 ההשמעה נכשלה (${e.error})`); };
