@@ -527,3 +527,38 @@ export function testOut(state, lemmas, missed, unit = null, score = 0) {
   // skipping a whole stage by test: the missed words still have to be learned, then the real gate test
   if (unit?.skip && !missed.length) state.quizzes[unit.gateId] = { best: score, last: score, at: new Date().toISOString(), attempts: 1 };
 }
+
+// ---------------------------------------------------------------- cloud sync merge
+// Combine two progress states (this phone and the cloud) without losing work:
+// every card keeps its most recent review, sets are unioned, counters take the max.
+// Fields with no history (level, settings...) come from the state saved last.
+const cardTime = (c) => (c?.last_review ? new Date(c.last_review).getTime() : 0);
+export function mergeStates(a, b) {
+  if (!a) return b; if (!b) return a;
+  const [newer, older] = (b.updatedAt || 0) > (a.updatedAt || 0) ? [b, a] : [a, b];
+  const out = { ...older, ...newer };
+  const cards = { ...older.cards };
+  for (const [id, c] of Object.entries(newer.cards || {})) {
+    const o = cards[id];
+    if (!o || cardTime(c) > cardTime(o) || (cardTime(c) === cardTime(o) && (c.reps || 0) >= (o.reps || 0))) cards[id] = c;
+  }
+  out.cards = cards;
+  out.introduced = [...new Set([...(newer.introduced || []), ...(older.introduced || [])])];
+  out.known = { ...older.known, ...newer.known };
+  out.tips = { ...older.tips, ...newer.tips };
+  const maxMap = (x = {}, y = {}) => { const m = { ...x }; for (const [k, v] of Object.entries(y)) m[k] = Math.max(m[k] ?? -Infinity, v); return m; };
+  out.days = maxMap(older.days, newer.days);
+  out.seenAt = maxMap(older.seenAt, newer.seenAt);
+  out.quizzes = { ...older.quizzes };
+  for (const [id, q] of Object.entries(newer.quizzes || {})) {
+    const o = out.quizzes[id];
+    out.quizzes[id] = !o ? q : { ...o, ...q, best: Math.max(o.best ?? 0, q.best ?? 0) };
+  }
+  out.reviews = Math.max(older.reviews || 0, newer.reviews || 0);
+  if ((older.firstExposures || []).length > (newer.firstExposures || []).length) out.firstExposures = older.firstExposures;
+  const nl = [newer.newLog, older.newLog].filter(Boolean).sort((x, y) => (y.date || "").localeCompare(x.date || "") || (y.count || 0) - (x.count || 0));
+  if (nl.length) out.newLog = nl[0];
+  out.level = newer.level ?? older.level;
+  out.updatedAt = Math.max(older.updatedAt || 0, newer.updatedAt || 0);
+  return out;
+}

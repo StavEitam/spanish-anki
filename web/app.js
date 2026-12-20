@@ -1,4 +1,5 @@
 import * as core from "./core.js";
+import * as sync from "./sync.js";
 const { Rating, State } = core;
 
 const KEY = "palabras:v1";
@@ -11,7 +12,37 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} renderStats(); }
+function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+function save() { state.updatedAt = Date.now(); writeLocal(); renderStats(); scheduleSync(); }
+
+// ---------------------------------------------------------------- cloud sync
+const LAST_SYNC = "palabras:lastSync";
+let syncTimer = null, syncing = null, syncError = null;
+function scheduleSync(ms = 4000) {
+  if (!sync.user()) return;
+  clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(), ms);
+}
+// Pull the cloud copy, merge it into this phone's progress, push the result back.
+function syncNow() {
+  if (!sync.user()) return Promise.resolve(false);
+  if (syncing) return syncing;
+  clearTimeout(syncTimer);
+  syncing = (async () => {
+    try {
+      const remote = await sync.pull();
+      const before = JSON.stringify(state);
+      if (remote) Object.assign(state, core.mergeStates(state, { ...core.emptyState(), ...remote }));
+      writeLocal();
+      await sync.push(state);
+      syncError = null;
+      try { localStorage.setItem(LAST_SYNC, String(Date.now())); } catch {}
+      return JSON.stringify(state) !== before;
+    } catch (e) { syncError = e; return false; }
+    finally { syncing = null; renderStats(); }
+  })();
+  return syncing;
+}
+const lastSync = () => Number(localStorage.getItem(LAST_SYNC)) || 0;
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -491,7 +522,8 @@ function endOfContent(covered) {
 // ---------------------------------------------------------------- settings
 function settings() {
   const s = state.settings;
-  h(`<div class="card" style="text-align:start">
+  h(`${accountCard()}
+    <div class="card" style="text-align:start">
       <h2>הגדרות</h2>
       <div class="row"><label for="npd">מילים חדשות ביום</label><input id="npd" type="number" min="1" max="100" value="${s.newPerDay}"></div>
       <div class="row"><label for="ret">כמה חזרות</label><select id="ret">
@@ -547,6 +579,79 @@ function settings() {
     try { restore($("#paste-backup").value.trim()); } catch { msg("הטקסט לא תקין – צריך להדביק את כל הגיבוי."); }
   };
   $("#back").onclick = home;
+  bindAccount();
+}
+
+// ---------------------------------------------------------------- account
+function accountCard() {
+  const u = sync.user();
+  if (u) {
+    const t = lastSync();
+    const when = t ? new Date(t).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) : "עוד לא";
+    return `<div class="card account" style="text-align:start">
+      <h2>חשבון וגיבוי</h2>
+      <p>מחובר בתור <b dir="ltr">${esc(u.email)}</b>. ההתקדמות נשמרת בענן אוטומטית.</p>
+      <div class="row"><span>סנכרון אחרון</span><b>${esc(when)}</b></div>
+      ${syncError ? `<p class="muted" role="alert">${esc(syncError.he || syncError.message)}</p>` : ""}
+      <div class="actions"><button class="btn" id="syncnow">לסנכרן עכשיו</button>
+        <button class="btn ghost" id="logout">התנתקות</button></div>
+      <p class="muted" id="acct-msg" role="status"></p>
+    </div>`;
+  }
+  return `<div class="card account" style="text-align:start">
+    <h2>חשבון וגיבוי</h2>
+    <p>התחבר כדי שההתקדמות תישמר בענן ותחזור בכל טלפון. ההתקדמות שכבר יש כאן תעלה לחשבון.</p>
+    <form id="authform" class="authform">
+      <label for="auth-email">מייל</label>
+      <input id="auth-email" type="email" autocomplete="username" inputmode="email" dir="ltr" required>
+      <label for="auth-pass">סיסמה</label>
+      <input id="auth-pass" type="password" autocomplete="current-password" dir="ltr" minlength="6" required>
+      <div class="actions"><button class="btn" id="login" type="submit">התחברות</button>
+        <button class="btn ghost" id="signup" type="button">הרשמה – משתמש חדש</button></div>
+    </form>
+    <p class="muted" id="acct-msg" role="status"></p>
+    <p class="muted" style="font-size:13px">שומרים רק את המייל ואת התקדמות הלימוד. שכחת סיסמה? אפשר לשחזר מגיבוי ידני, או לפנות למנהל האפליקציה.</p>
+  </div>`;
+}
+
+function bindAccount() {
+  const msg = (t) => { const m = $("#acct-msg"); if (m) m.textContent = t; };
+  const form = $("#authform");
+  if (form) {
+    const go = async (mode) => {
+      const email = $("#auth-email").value.trim(), pass = $("#auth-pass").value;
+      if (!email || !pass) return msg("צריך מייל וסיסמה.");
+      if (mode === "signup" && pass.length < 8) return msg("בחר סיסמה של 8 תווים לפחות.");
+      msg(mode === "signup" ? "יוצר חשבון…" : "מתחבר…");
+      form.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      try {
+        await (mode === "signup" ? sync.signUp(email, pass) : sync.signIn(email, pass));
+        await syncNow();
+        f = core.scheduler(state.settings.retention);
+        settings();
+        $("#acct-msg").textContent = syncError ? syncError.he : "מחובר! ההתקדמות מגובה בענן.";
+      } catch (e) {
+        msg(e.he || e.message);
+        form.querySelectorAll("button").forEach((b) => (b.disabled = false));
+      }
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); go("login"); });
+    $("#signup").onclick = () => { $("#auth-pass").autocomplete = "new-password"; go("signup"); };
+    return;
+  }
+  $("#syncnow").onclick = async () => { msg("מסנכרן…"); await syncNow(); settings(); $("#acct-msg").textContent = syncError ? syncError.he : "מסונכרן ✓"; };
+  let armed = false;
+  $("#logout").onclick = async () => {
+    if (!armed) { armed = true; $("#logout").textContent = "בטוח? לחץ שוב"; msg("ההתקדמות תישמר בענן ותימחק מהטלפון הזה עד ההתחברות הבאה."); return; }
+    msg("שומר ומתנתק…");
+    await syncNow();
+    if (syncError) { armed = false; $("#logout").textContent = "התנתקות"; return msg(`${syncError.he} – לא התנתקתי כדי לא לאבד התקדמות.`); }
+    await sync.signOut();
+    state = core.emptyState(); writeLocal();
+    try { localStorage.removeItem(LAST_SYNC); } catch {}
+    f = core.scheduler(state.settings.retention);
+    home();
+  };
 }
 
 function home() { state.level ? dashboard() : startPlacement(); }
@@ -559,7 +664,7 @@ function storageBanner() {
   const hidden = state.bannerHiddenAt && Date.now() - state.bannerHiddenAt < 3 * 864e5;
   const parts = [];
   if (isIOS && !installed() && !hidden) parts.push(`📲 שתף ← <b>"הוסף למסך הבית"</b>, כדי שספארי לא ימחק את ההתקדמות.`);
-  if (core.backupDue(state)) parts.push(`💾 ${state.lastBackup ? "עבר שבוע מהגיבוי האחרון." : "ההתקדמות שמורה רק בטלפון הזה."} <button class="link" id="backupnow">לגיבוי</button>`);
+  if (!sync.user() && core.backupDue(state)) parts.push(`💾 ${state.lastBackup ? "עבר שבוע מהגיבוי האחרון." : "ההתקדמות שמורה רק בטלפון הזה."} <button class="link" id="backupnow">להתחבר לגיבוי אוטומטי</button>`);
   if (!parts.length) return "";
   return `<div class="banner slim"><button class="x" id="closebanner" aria-label="סגור">✕</button>${parts.join("<br>")}</div>`;
 }
@@ -789,7 +894,13 @@ async function boot() {
   document.getElementById("nav-home").onclick = home;
   document.getElementById("nav-settings").onclick = settings;
   document.getElementById("nav-search").onclick = () => dictionary();
+  if (sync.user()) await Promise.race([syncNow(), new Promise((r) => setTimeout(r, 4000))]);
+  f = core.scheduler(state.settings.retention);
   home();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") syncNow(); else scheduleSync(500);
+  });
+  addEventListener("online", () => scheduleSync(500));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   navigator.storage?.persist?.().catch(() => {});  // ask the browser not to evict our data
 }
