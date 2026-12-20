@@ -199,3 +199,46 @@ details.stage.locked > summary { color: var(--muted); }
 .authform{display:grid;gap:6px}
 .authform input{font-size:16px;padding:12px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;width:100%}
 .authform .actions{margin-top:8px}
+/* ---------- motivation: XP, quests, week, badges ---------- */
+.stats .ice { color: #3aa0ff; }
+.stats .cloud { font-size: 15px; }
+.stats .cloud.err { color: #e5484d; filter: none; }
+.stats .xpdone { color: var(--good); }
+.ring.full { background: conic-gradient(#ffb300 100%, var(--line) 0); box-shadow: 0 0 0 4px color-mix(in srgb, #ffb300 25%, transparent); }
+.ring span { font-size: 11px; }
+.xp-pop { position: fixed; top: 22%; left: 50%; transform: translateX(-50%); font-weight: 800; font-size: 22px; color: #ffb300;
+  text-shadow: 0 2px 8px rgb(0 0 0 / .15); pointer-events: none; z-index: 11; animation: xpup .9s ease-out forwards; }
+@keyframes xpup { from { opacity: 0; transform: translate(-50%, 16px) scale(.8); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.15); } to { opacity: 0; transform: translate(-50%, -40px) scale(1); } }
+.toast.big { top: 12%; max-width: 90vw; text-align: center; font-size: 16px; padding: 12px 18px; border-radius: 18px; animation-duration: 2.6s; }
+.xp-earned { font-size: 44px; font-weight: 800; color: #ffb300; margin: 6px 0; }
+.xp-earned small { font-size: 18px; }
+.quests .quest { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.quests .quest:first-of-type { border-top: 0; }
+.quests .qi { font-size: 24px; flex: none; }
+.quests .qb { flex: 1; display: grid; gap: 4px; text-align: start; }
+.quests .qt { font-weight: 600; font-size: 15px; }
+.quests .quest.done .progress > div { background: var(--good); }
+.chest { flex: none; font-size: 26px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; border: 0; background: var(--bg); }
+.chest.locked { filter: grayscale(1); opacity: .45; }
+.chest.ready { background: color-mix(in srgb, #ffb300 25%, var(--bg)); animation: wiggle 1.2s ease-in-out infinite; cursor: pointer; }
+.chest.open { font-size: 14px; font-weight: 700; color: var(--good); width: auto; padding: 0 8px; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-12deg) scale(1.08); } 30% { transform: rotate(10deg) scale(1.08); } 45% { transform: rotate(0); } }
+.chest-pop { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; z-index: 12; pointer-events: none;
+  animation: pop 1.8s ease forwards; }
+.chest-pop div { font-size: 96px; } .chest-pop b { font-size: 40px; color: #ffb300; } .chest-pop small { font-size: 18px; color: var(--muted); }
+@keyframes pop { 0% { opacity: 0; transform: scale(.4); } 20% { opacity: 1; transform: scale(1.1); } 35% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+.week .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.week .day { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 12px; background: var(--bg); }
+.week .day .dot { height: 22px; font-size: 18px; }
+.week .day small { color: var(--muted); font-size: 13px; }
+.week .day em { font-style: normal; font-size: 11px; color: #ffb300; font-weight: 700; }
+.week .day.on { background: color-mix(in srgb, #ff7a00 16%, var(--bg)); }
+.week .day.ice { background: color-mix(in srgb, #3aa0ff 16%, var(--bg)); }
+.week .day.today { outline: 2px solid var(--accent); }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 6px 0 14px; }
+.badge { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border-radius: 14px; background: var(--bg); text-align: center; opacity: .55; }
+.badge span { font-size: 28px; } .badge small { font-size: 13px; }
+.badge.got { opacity: 1; background: color-mix(in srgb, #ffb300 18%, var(--bg)); }
+.badges-btn { width: 100%; margin-top: 8px; }
+.note.syn { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .xp-pop, .chest.ready, .chest-pop { animation: none !important; } }

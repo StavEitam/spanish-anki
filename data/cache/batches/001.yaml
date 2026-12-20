@@ -335,7 +335,7 @@ mi:
   candidates_en:
     - [4, "mi ≈ my: mi casa = my house"]
   pos: det
-  he: "שלי"
+  he: "שלי (לפני שם עצם: mi casa)"
   he_note: "mi casa = הבית שלי · בלי ניקוד! mí עם ניקוד = אותי/לי (para mí)"
   candidates:
     - [3, "מִי? – 'של מי זה?' – 'mi!' שלי!"]
@@ -412,7 +412,7 @@ sí:
 si:
   en: "if, whether"
   pos: conj
-  he: "אם"
+  he: "אם (תנאי)"
   he_note: "בלי ניקוד = אם (si quieres = אם אתה רוצה) · sí עם ניקוד = כן"
   candidates:
     - [3, "סִיכּוּי – אם יש סיכוי, ננסה"]
@@ -502,7 +502,7 @@ yo:
 tu:
   en: "your"
   pos: det
-  he: "שלך"
+  he: "שלך (לפני שם עצם: tu casa)"
   he_note: "tu casa = הבית שלך · בלי ניקוד! tú עם ניקוד = אתה"
   candidates:
     - [3, "תּוּת – הנה תות, זה שלך"]

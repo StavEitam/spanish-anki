@@ -102,14 +102,22 @@ export function introduceWord(state, lemma, now = new Date()) {
   state.newLog = state.newLog.date === t ? { date: t, count: state.newLog.count + 1 } : { date: t, count: 1 };
 }
 
+// "Super like": the learner is sure they know the word. Mark it known and drop all
+// its cards, so it is never asked again.
+export function superKnow(state, lemma) {
+  state.known[lemma] = true;
+  for (const k of Object.keys(state.cards)) if (k.startsWith(`${lemma}|`)) delete state.cards[k];
+}
+
 // Today's progress: cards done today and what is left (due now + checks + new words).
 export function todayPlan(state, now = new Date()) {
   const done = state.days?.[today(now)] || 0;
   const due = Object.values(state.cards).filter((c) => new Date(c.due) <= now).length;
-  const checks = state.introduced.filter((l) => !state.cards[`${l}|r`] && state.seenAt?.[l]).length;
+  const checks = state.introduced.filter((l) => !state.known[l] && !state.cards[`${l}|r`] && state.seenAt?.[l]).length;
   const newToday = state.newLog.date === today(now) ? state.newLog.count : 0;
   const fresh = Math.max(0, state.settings.newPerDay - newToday);
-  return { done, left: due + checks + fresh, due, checks, fresh };
+  // each new word is two steps today: the intro and its first check
+  return { done, left: due + checks + 2 * fresh, due, checks, fresh };
 }
 
 export function nextItem(state, deck, now = new Date()) {
@@ -125,7 +133,7 @@ export function nextItem(state, deck, now = new Date()) {
   let check = null;
   for (const lemma of state.introduced) {
     const w = byLemma.get(lemma);
-    if (!w) continue;
+    if (!w || state.known[lemma]) continue;
     for (const id of unlockedCardIds(w, state.cards)) {
       if (state.cards[id]) continue;
       if (id.endsWith("|r")) {
@@ -299,11 +307,16 @@ export function recordStudy(state, now = new Date()) {
 // Consecutive days with at least one review, ending today (or yesterday, so the
 // streak isn't shown as broken before today's session).
 export function streak(state, now = new Date()) {
-  const days = state.days || {};
+  const days = state.days || {}, frozen = state.frozen || {};
   const d = new Date(now);
   if (!days[today(d)]) d.setDate(d.getDate() - 1);
   let n = 0;
-  while (days[today(d)]) { n++; d.setDate(d.getDate() - 1); }
+  // a frozen day (streak freeze) keeps the streak alive without adding to it
+  for (;;) {
+    const t = today(d);
+    if (days[t]) n++; else if (!frozen[t]) break;
+    d.setDate(d.getDate() - 1);
+  }
   return n;
 }
 
@@ -499,9 +512,13 @@ export function check(q, given) {
 }
 
 // Other words of the deck whose main Hebrew meaning is the same (ir / andar / caminar).
+// Words with the same Hebrew meaning ("ללכת" ir ~ "ללכת (ברגל)" caminar). When
+// both carry a different note in parentheses, the note tells homographs apart
+// ("שמן (נוזל)" aceite vs "שמן (גוף)" gordo), so those are not synonyms.
+const paren = (he) => (he.split(/[,;]/)[0].match(/\(([^)]*)\)/) || [])[1] || "";
 export function synonyms(deck, word) {
-  const f = first(word.he);
-  return deck.words.filter((o) => o !== word && first(o.he) === f).map((o) => o.lemma);
+  const f = first(word.he), p = paren(word.he);
+  return deck.words.filter((o) => o !== word && first(o.he) === f && !(p && paren(o.he) && paren(o.he) !== p)).map((o) => o.lemma);
 }
 
 // Record a finished quiz. Missed words that you are already studying come due
@@ -542,9 +559,10 @@ export function mergeStates(a, b) {
     const o = cards[id];
     if (!o || cardTime(c) > cardTime(o) || (cardTime(c) === cardTime(o) && (c.reps || 0) >= (o.reps || 0))) cards[id] = c;
   }
+  out.known = { ...older.known, ...newer.known };
+  for (const id of Object.keys(cards)) if (out.known[id.split("|")[0]]) delete cards[id];   // super-liked elsewhere
   out.cards = cards;
   out.introduced = [...new Set([...(newer.introduced || []), ...(older.introduced || [])])];
-  out.known = { ...older.known, ...newer.known };
   out.tips = { ...older.tips, ...newer.tips };
   const maxMap = (x = {}, y = {}) => { const m = { ...x }; for (const [k, v] of Object.entries(y)) m[k] = Math.max(m[k] ?? -Infinity, v); return m; };
   out.days = maxMap(older.days, newer.days);
@@ -555,6 +573,13 @@ export function mergeStates(a, b) {
     out.quizzes[id] = !o ? q : { ...o, ...q, best: Math.max(o.best ?? 0, q.best ?? 0) };
   }
   out.reviews = Math.max(older.reviews || 0, newer.reviews || 0);
+  out.xp = maxMap(older.xp, newer.xp);
+  out.frozen = { ...older.frozen, ...newer.frozen };
+  out.badges = { ...older.badges, ...newer.badges };
+  out.claims = { ...older.claims };
+  for (const [t, c] of Object.entries(newer.claims || {})) out.claims[t] = { ...out.claims[t], ...c };
+  if (older.daily && newer.daily && older.daily.date === newer.daily.date) out.daily = { ...maxMap(older.daily, newer.daily), date: newer.daily.date };
+  else out.daily = [older.daily, newer.daily].filter(Boolean).sort((x, y) => (y.date || "").localeCompare(x.date || ""))[0];
   if ((older.firstExposures || []).length > (newer.firstExposures || []).length) out.firstExposures = older.firstExposures;
   const nl = [newer.newLog, older.newLog].filter(Boolean).sort((x, y) => (y.date || "").localeCompare(x.date || "") || (y.count || 0) - (x.count || 0));
   if (nl.length) out.newLog = nl[0];

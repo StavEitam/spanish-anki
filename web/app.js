@@ -1,5 +1,6 @@
 import * as core from "./core.js";
 import * as sync from "./sync.js";
+import * as game from "./game.js";
 const { Rating, State } = core;
 
 const KEY = "palabras:v1";
@@ -50,14 +51,29 @@ const h = (html) => { $app.innerHTML = html; window.scrollTo(0, 0); };
 const POS_HE = { noun: "שם עצם", verb: "פועל", adj: "תואר", adv: "תואר הפועל", pron: "כינוי", prep: "מילת יחס",
   conj: "מילת חיבור", intj: "מילת קריאה", det: "מיידע / כמת", num: "מספר", contraction: "צירוף" };
 
+// Pronunciation with the phone's own Spanish voice. iOS quirks handled here:
+// voices load late, speech must first start from a tap, and cancel() right
+// before speak() can swallow the new utterance.
+let voices = [];
+const loadVoices = () => { voices = speechSynthesis.getVoices(); };
+if ("speechSynthesis" in window) {
+  loadVoices();
+  speechSynthesis.addEventListener?.("voiceschanged", loadVoices);
+  addEventListener("pointerdown", () => {               // unlock speech on the first touch
+    const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u);
+  }, { once: true, capture: true });
+}
+const esVoice = () => voices.find((v) => v.lang === "es-ES") || voices.find((v) => v.lang.startsWith("es"));
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "es-ES"; u.rate = 0.9;
-  const v = speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
-  if (v) u.voice = v;
-  speechSynthesis.speak(u);
+  const go = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "es-ES"; u.rate = 0.9;
+    const v = esVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+    speechSynthesis.speak(u);
+  };
+  speechSynthesis.resume();
+  if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 120); } else go();
 }
 
 // Highlight the word in a sentence, irregular forms included (puedo, has, fue).
@@ -161,8 +177,10 @@ function interval(card) {
 
 function renderStats() {
   if (!deck || !state.level) { $stats.innerHTML = ""; return; }
-  const p = core.todayPlan(state), st = core.streak(state);
-  $stats.innerHTML = `<span class="${st ? "lit" : ""}">🔥 <b>${st}</b></span><span>היום <b>${p.done}</b>/${p.done + p.left}</span>`;
+  const st = core.streak(state), xp = game.xpToday(state), g = game.goal(state);
+  const fr = state.freezes ? `<span class="lit ice" title="הקפאות רצף">❄️ <b>${state.freezes}</b></span>` : "";
+  const cloud = sync.user() ? `<span class="cloud ${syncError ? "err" : "lit"}" title="גיבוי בענן">${syncError ? "☁️!" : "☁️"}</span>` : "";
+  $stats.innerHTML = `<span class="${st ? "lit" : ""}">🔥 <b>${st}</b></span>${fr}<span class="${xp >= g ? "lit xpdone" : ""}">⚡ <b>${xp}</b>/${g}</span>${cloud}`;
 }
 
 // ---------------------------------------------------------------- placement
@@ -226,7 +244,10 @@ function finishPlacement(level) {
 // Any test  → tap to flip, then swipe right "זכרתי" (Good), left "שוב" (Again), ★ = Easy.
 let current, session = null, lastUndo = null, revealed = false;
 
-function newSession() { session = { done: 0, fresh: 0, again: 0, combo: 0, best: 0, start: Date.now() }; lastUndo = null; }
+function newSession() {
+  session = { done: 0, fresh: 0, again: 0, combo: 0, best: 0, start: Date.now(), xp0: game.xpToday(state), total: core.todayPlan(state).left };
+  lastUndo = null;
+}
 
 function study() {
   if (!session) newSession();
@@ -257,7 +278,7 @@ function frontFace() {
   }
   if (k === "c") {
     const c = clozeOf(word, id);
-    return `<div class="es-sentence">${esc(c.text)}</div><div class="note">(${esc(word.he.split(/[,;]/)[0])})</div>`;
+    return `<div class="es-sentence">${esc(c.text)}</div><div class="ask">איזו מילה חסרה?</div>`;
   }
   return `${headword(word)}${posLine(word)}<button class="speak" data-say="${esc(word.lemma)}">🔊</button><div class="ask">מה זה אומר?</div>`;
 }
@@ -277,7 +298,9 @@ function backFace(skipClozeId) {
     showEn && word.mnemonics_en?.length && `<div class="mnemonics en" lang="en"><span class="flag">EN</span> ${word.mnemonics_en.map(esc).join(" · ")}</div>`,
     conjBox(word), moreExamples(word, skipClozeId),
   ].filter(Boolean).join("");
-  return `${headword(word)}${posLine(word)}<div class="he xl">${esc(word.he)}</div>
+  const syn = core.synonyms(deck, word);
+  const synLine = syn.length ? `<div class="note syn">מילה נרדפת: ${syn.map((l) => `<b dir="ltr">${esc(l)}</b>`).join(", ")}</div>` : "";
+  return `${headword(word)}${posLine(word)}<div class="he xl">${esc(word.he)}</div>${synLine}
     <button class="speak" data-say="${esc(word.lemma)}">🔊</button>${ex}${mn}
     ${rest ? `<details class="more-info"><summary>עוד על המילה</summary>${rest}</details>` : ""}`;
 }
@@ -301,27 +324,28 @@ function showCard() {
   const canSwipe = intro || revealed;
   const [yes, no] = intro ? ["ללמוד ✓", "כבר יודע"] : ["זכרתי ✓", "שוב ✗"];
   const plan = core.todayPlan(state);
-  const total = plan.done + plan.left;
+  session.total = Math.max(session.total || 0, session.done + plan.left);
+  const total = session.total, doneN = session.done;
   const combo = session.combo >= 3 ? `<span class="combo">🔥 ${session.combo} ברצף</span>` : "";
   const buttons = canSwipe
     ? `<button class="round undo" id="undo" ${lastUndo ? "" : "disabled"} aria-label="בטל">↶</button>
        <button class="round nope" id="no" aria-label="${no}">✗</button>
-       ${intro ? "" : `<button class="round star" id="easy" aria-label="קל מאוד">★</button>`}
+       <button class="round star" id="easy" aria-label="יודע בטוח – לא לשאול שוב">★</button>
        <button class="round like" id="yes" aria-label="${yes}">✓</button>`
     : `<button class="round undo" id="undo" ${lastUndo ? "" : "disabled"} aria-label="בטל">↶</button>
        <button class="btn primary flipbtn" id="flip">הפוך</button>`;
-  const hint = intro ? "ימינה = ללמוד · שמאלה = כבר יודע" : canSwipe ? "ימינה = זכרתי · שמאלה = שוב · ★ = קל מאוד" : "";
+  const hint = intro ? "ימינה = ללמוד · שמאלה / ★ = כבר יודע" : canSwipe ? "ימינה = זכרתי · שמאלה = שוב · ★ למעלה = יודע בטוח, לא לשאול שוב" : "";
   // first time only: a short coach line for each kind of card
   const tipKey = intro ? "intro" : canSwipe ? "rate" : "flip";
   const TIPS = {
     intro: "👋 זו מילה חדשה: קרא, הקשב ותסתכל על הדוגמה. אחר כך החלק <b>ימינה</b> כדי ללמוד אותה, או <b>שמאלה</b> אם אתה כבר מכיר אותה.",
     flip: "🧠 עכשיו נסה להיזכר מה זה אומר, ורק אז הקש על הכרטיס כדי לבדוק.",
-    rate: "היית צודק? החלק <b>ימינה</b> אם זכרת, <b>שמאלה</b> אם לא (הוא יחזור בקרוב). ★ אם זה היה קל מאוד.",
+    rate: "היית צודק? החלק <b>ימינה</b> אם זכרת, <b>שמאלה</b> אם לא (הוא יחזור בקרוב). ⭐ <b>סופר לייק</b> (★ או החלקה למעלה) = יודע בטוח, והמילה לא תחזור.",
   };
   const tip = !state.tips?.[tipKey] ? `<div class="coach">${TIPS[tipKey]}</div>` : "";
   h(`<div class="study">
-      <div class="topline"><div class="progress"><div style="width:${total ? plan.done / total * 100 : 0}%"></div></div>
-        <span class="count">${plan.done}/${total}</span>${combo}</div>
+      <div class="topline"><div class="progress"><div style="width:${total ? doneN / total * 100 : 0}%"></div></div>
+        <span class="count">${doneN}/${total}</span>${combo}</div>
       ${tip}<div class="stack">
         <div class="swipe-card ghost-card"></div>
         <div class="swipe-card ${intro ? "intro" : ""}" id="sc">
@@ -353,17 +377,17 @@ function showCard() {
 function speakAuto(text) { if (state.settings.autoSpeak !== false) speak(text); }
 
 function dragToSwipe(el) {
-  let x0 = null, y0 = 0, dx = 0, id = null;
+  let x0 = null, y0 = 0, dx = 0, dy = 0, id = null;
   const like = el.querySelector(".stamp.like"), nope = el.querySelector(".stamp.nope");
   el.addEventListener("pointerdown", (e) => {
     if (e.target.closest("summary,input,table")) return;
-    x0 = e.clientX; y0 = e.clientY; dx = 0; id = e.pointerId;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; dy = 0; id = e.pointerId;
     el.style.transition = "none";
   });
   el.addEventListener("pointermove", (e) => {
     if (x0 === null || e.pointerId !== id) return;
     dx = e.clientX - x0;
-    const dy = e.clientY - y0;
+    dy = e.clientY - y0;
     if (Math.abs(dx) < 8 && Math.abs(dy) > 8) return;   // let vertical scroll be
     el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
     like.style.opacity = Math.max(0, Math.min(1, dx / 90));
@@ -374,6 +398,7 @@ function dragToSwipe(el) {
     x0 = null;
     if (dx > 90) return fly(el, "right");
     if (dx < -90) return fly(el, "left");
+    if (dy < -110 && Math.abs(dx) < 60) return fly(el, "up");
     el.style.transition = "transform .25s cubic-bezier(.2,.8,.3,1.2)";
     el.style.transform = "";
     like.style.opacity = nope.style.opacity = 0;
@@ -399,7 +424,9 @@ function getCard(id) {
 }
 
 function remember() {
-  lastUndo = { snap: core.snapshot(state, current.id), item: current, session: { ...session } };
+  lastUndo = { snap: core.snapshot(state, current.id), item: current, session: { ...session },
+               game: JSON.stringify({ xp: state.xp, daily: state.daily, known: state.known, firstExposures: state.firstExposures,
+                 cards: Object.fromEntries(Object.entries(state.cards).filter(([k]) => k.startsWith(`${current.word.lemma}|`))) }) };
 }
 
 function answer(dir) {
@@ -408,7 +435,7 @@ function answer(dir) {
   remember();
   session.done++;
   if (kind === "new") {
-    if (dir === "left") {               // already known: skip it for good
+    if (dir === "left" || dir === "up") {               // already known: skip it for good
       state.known[word.lemma] = true;
       core.recordFirstExposure(state, word.lemma, "known");
     } else {
@@ -416,15 +443,24 @@ function answer(dir) {
       session.fresh++;
     }
   } else {
+    if (dir === "up") {                 // super like: sure I know it, never ask again
+      core.superKnow(state, word.lemma);
+      core.recordFirstExposure(state, word.lemma, "known");
+      toast(`⭐ ${word.lemma} – יודע בטוח, לא נשאל שוב`);
+    }
     const rating = dir === "left" ? Rating.Again : dir === "up" ? Rating.Easy : Rating.Good;
-    state.cards[id] = f.next(getCard(id), new Date(), rating).card;
+    if (dir !== "up") state.cards[id] = f.next(getCard(id), new Date(), rating).card;
     state.reviews++;
-    if (kind === "check") core.recordFirstExposure(state, word.lemma, { [Rating.Again]: "again", [Rating.Good]: "good", [Rating.Easy]: "easy" }[rating]);
+    if (kind === "check" && dir !== "up") core.recordFirstExposure(state, word.lemma, { [Rating.Again]: "again", [Rating.Good]: "good", [Rating.Easy]: "easy" }[rating]);
     if (rating === Rating.Again) { session.again++; session.combo = 0; }
     else { session.combo++; session.best = Math.max(session.best, session.combo); }
   }
-  if (!(kind === "new" && dir === "left")) core.recordStudy(state);
+  if (!(kind === "new" && dir !== "right")) { core.recordStudy(state); if (game.earnFreeze(state)) setTimeout(() => toast("❄️ הרווחת הקפאת רצף! יום שתפספס לא ישבור את הרצף", "big"), 1200); }
+  const rated = kind === "new" ? (dir !== "right" ? "known" : "learn") : dir === "left" ? "again" : dir === "up" ? "easy" : "good";
+  const res = game.award(state, { kind: kind === "new" ? "new" : "review", rating: rated, combo: session.combo });
+  if (kind !== "new") sound(rated);
   save();
+  celebrate(res);
   if (session.done % 10 === 0) toast(`${session.done} כרטיסים! 💪`);
   else if ([5, 10, 20].includes(session.combo) && dir !== "left") toast(`🔥 ${session.combo} ברצף!`);
   study();
@@ -433,6 +469,9 @@ function answer(dir) {
 function undo() {
   if (!lastUndo) return;
   core.restore(state, lastUndo.snap);
+  const g = JSON.parse(lastUndo.game);
+  Object.assign(state.cards, g.cards); delete g.cards;
+  Object.assign(state, g);
   current = lastUndo.item;
   session = lastUndo.session;
   lastUndo = null;
@@ -441,11 +480,49 @@ function undo() {
   showCard();
 }
 
-function toast(text) {
+function toast(text, cls = "") {
   const t = document.createElement("div");
-  t.className = "toast"; t.textContent = text;
+  t.className = `toast ${cls}`; t.textContent = text;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 1600);
+  setTimeout(() => t.remove(), cls ? 2600 : 1600);
+}
+
+// Short synthesized sounds (no files). Off in settings with "צלילים".
+let actx = null;
+function sound(kind) {
+  if (state.settings.sounds === false) return;
+  try {
+    actx ??= new (window.AudioContext || window.webkitAudioContext)();
+    const notes = { good: [660, 880], easy: [660, 880, 1100], again: [240], goal: [523, 659, 784, 1047], chest: [784, 988, 1175, 1568], badge: [880, 1175, 1568] }[kind];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.09;
+      o.type = kind === "again" ? "triangle" : "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.25);
+    });
+  } catch {}
+}
+
+function xpPop(n) {
+  const el = document.createElement("div");
+  el.className = "xp-pop"; el.textContent = `+${n} XP`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+// After an answer: XP, the daily goal, quests and badges.
+function celebrate(res) {
+  if (!res) return;
+  xpPop(res.xp);
+  if (res.goalReached) { sound("goal"); toast("🎯 השלמת את היעד היומי!", "big"); confetti(); }
+  for (const q of res.quests) setTimeout(() => toast(`✅ משימה הושלמה: ${q.text} – יש תיבה בדף הבית 🎁`, "big"), 900);
+  checkBadges();
+}
+function checkBadges() {
+  const p = core.progress(state, deck, placementData);
+  const fresh = game.newBadges(state, { words: state.introduced.length + Object.keys(state.known).length, cefr: p.cefr });
+  fresh.forEach((b, i) => setTimeout(() => { sound("badge"); toast(`🏅 תג חדש: ${b.icon} ${b.text}`, "big"); }, 1400 + i * 1800));
+  if (fresh.length) save();
 }
 
 // wordPage → "learn now"
@@ -487,7 +564,9 @@ function sessionSummary() {
   const min = Math.max(1, Math.round((Date.now() - session.start) / 60000));
   const tests = session.done - session.fresh;
   const acc = tests ? Math.round((1 - session.again / tests) * 100) : 100;
-  return `<div class="tiles four">${[[session.done, "כרטיסים"], [session.fresh, "מילים חדשות"], [`${acc}%`, "זכרת"], [session.best, "רצף שיא"]]
+  const xp = Math.max(0, game.xpToday(state) - (session.xp0 || 0));
+  return `<div class="xp-earned">+${xp} <small>XP</small></div>
+    <div class="tiles four">${[[session.done, "כרטיסים"], [session.fresh, "מילים חדשות"], [`${acc}%`, "זכרת"], [session.best, "רצף שיא"]]
     .map(([n, l]) => `<div class="tile"><b>${n}</b><span>${l}</span></div>`).join("")}</div>
     <p class="muted">${min} דקות</p>`;
 }
@@ -529,6 +608,9 @@ function settings() {
       <div class="row"><label for="ret">כמה חזרות</label><select id="ret">
         ${[[0.8, "מעט (זוכר פחות)"], [0.85, "פחות"], [0.9, "רגיל"], [0.95, "הרבה (זוכר יותר)"]].map(([r, l]) => `<option value="${r}" ${r === s.retention ? "selected" : ""}>${l}</option>`).join("")}</select></div>
       <div class="row"><label for="en">להציג גם אנגלית</label><input id="en" type="checkbox" ${s.showEnglish !== false ? "checked" : ""}></div>
+      <div class="row"><label for="goal">יעד יומי</label><select id="goal">
+        ${game.GOALS.map(([n, l]) => `<option value="${n}" ${n === game.goal(state) ? "selected" : ""}>${l} · ${n} XP</option>`).join("")}</select></div>
+      <div class="row"><label for="snd">צלילים</label><input id="snd" type="checkbox" ${s.sounds !== false ? "checked" : ""}></div>
       <div class="row"><label for="say">השמעה אוטומטית</label><input id="say" type="checkbox" ${s.autoSpeak !== false ? "checked" : ""}></div>
       <div class="row"><span>רמה נוכחית</span><b>${state.level ?? "-"}</b></div>
       <div class="row"><span>מילים שסימנת "כבר יודע"</span><b>${Object.keys(state.known).length}</b></div>
@@ -551,6 +633,8 @@ function settings() {
   $("#ret").onchange = (e) => { s.retention = Number(e.target.value); f = core.scheduler(s.retention); save(); };
   $("#en").onchange = (e) => { s.showEnglish = e.target.checked; save(); };
   $("#say").onchange = (e) => { s.autoSpeak = e.target.checked; save(); };
+  $("#goal").onchange = (e) => { s.dailyXp = Number(e.target.value); save(); };
+  $("#snd").onchange = (e) => { s.sounds = e.target.checked; save(); if (s.sounds) sound("good"); };
   $("#retake").onclick = startPlacement;
   $("#export").onclick = () => {
     const a = document.createElement("a");
@@ -674,13 +758,13 @@ function dashboard() {
   renderStats();
   const p = core.progress(state, deck, placementData);
   const plan = core.todayPlan(state);
-  const total = plan.done + plan.left;
-  const pct = total ? Math.round(plan.done / total * 100) : 100;
+  const xp = game.xpToday(state), goal = game.goal(state);
+  const pct = Math.min(100, Math.round(xp / goal * 100));
   const st = core.streak(state);
   const focus = core.lessonFocus(state, deck);
   const cur = focus.current, cs = focus.currentStatus;
   const studiedToday = (state.days?.[core.today()] || 0) > 0;
-  const headline = !plan.left ? "סיימת את היעד של היום 🎉" : studiedToday ? "עוד קצת ובא היעד" : st ? `${st} ${st === 1 ? "יום" : "ימים"} ברצף. לא לשבור!` : "מוכן לסיבוב?";
+  const headline = xp >= goal ? "השלמת את היעד היומי 🎉" : studiedToday ? `עוד ${goal - xp} XP ליעד` : st ? `${st} ${st === 1 ? "יום" : "ימים"} ברצף. לא לשבור!` : "מוכן לסיבוב?";
   const rev = plan.due + plan.checks;
   const what = [rev && (rev === 1 ? "חזרה אחת" : `${rev} חזרות`), plan.fresh && (plan.fresh === 1 ? "מילה חדשה אחת" : `${plan.fresh} מילים חדשות`)].filter(Boolean).join(" + ");
   const gate = core.currentGate(state, deck);
@@ -689,13 +773,15 @@ function dashboard() {
       <div class="actions"><button class="btn primary" id="gatenow">למבחן</button></div></div>`
     : gate ? `<p class="muted small center">🔒 עוד ${gi.total - gi.learned} מילים עד ${esc(gate.title)}</p>` : "";
   h(`<div class="hero">
-      <div class="ring" style="--p:${pct}"><div><b>${plan.done}</b><span>/${total}</span></div></div>
+      <div class="ring ${xp >= goal ? "full" : ""}" style="--p:${pct}"><div><b>${xp}</b><span dir="ltr">/ ${goal} XP</span></div></div>
       <div class="hero-text"><h1>${headline}</h1>
         ${cur ? `<p class="muted">שיעור: <b>${esc(cur.title)}</b> · ${cs.introduced}/${cs.total} מילים</p>` : ""}
-        <div class="streak ${st ? "lit" : ""}">🔥 ${st} ${st === 1 ? "יום" : "ימים"} ברצף</div></div>
+        <div class="streak ${st ? "lit" : ""}">🔥 ${st} ${st === 1 ? "יום" : "ימים"} ברצף${state.freezes ? ` · ❄️ ${state.freezes}` : ""}</div></div>
     </div>
     <button class="btn primary go" id="study">${plan.left ? `▶ להתחיל<small>${what}</small>` : "▶ עוד סיבוב<small>מילים נוספות</small>"}</button>
     ${gateBanner}${storageBanner()}
+    ${questsCard()}
+    ${weekStrip()}
     <div class="card stand">
       <div class="kind">איפה אתה עומד</div>
       <div class="big">${p.vocabulary.toLocaleString("he")} <small>מילים · ${p.cefr}</small></div>
@@ -707,13 +793,62 @@ function dashboard() {
     <div class="actions two">
       <button class="btn" id="quizzes">📚 שיעורים ומבחנים</button>
       <button class="btn" id="dict">🔍 מילון</button>
-    </div>`);
+    </div>
+    <button class="btn ghost badges-btn" id="badges">🏅 התגים שלי · ${Object.keys(state.badges || {}).length}/${game.BADGES.length}</button>`);
+  $app.querySelectorAll("[data-claim]").forEach((b) => b.onclick = () => openChest(b.dataset.claim));
+  $("#badges").onclick = badgesPage;
   $("#study").onclick = () => { newSession(); plan.left ? study() : (state.newLog.count -= 5, save(), study()); };
   $("#dict").onclick = () => dictionary();
   $("#backupnow")?.addEventListener("click", settings);
   $("#closebanner")?.addEventListener("click", () => { state.bannerHiddenAt = Date.now(); save(); dashboard(); });
   $("#gatenow")?.addEventListener("click", () => startQuiz(core.gateQuiz(state, gate)));
   $("#quizzes").onclick = unitList;
+}
+
+function questsCard() {
+  const qs = game.quests(state);
+  return `<div class="card quests"><div class="kind">משימות היום</div>
+    ${qs.map((q) => `<div class="quest ${q.done ? "done" : ""}">
+      <span class="qi">${q.icon}</span>
+      <div class="qb"><div class="qt">${esc(q.text)}</div>
+        <div class="progress"><div style="width:${q.value / q.target * 100}%"></div></div>
+        <small class="muted">${q.value}/${q.target}</small></div>
+      ${q.claimed ? `<span class="chest open" aria-label="נפתחה">✓ +${state.claims[core.today()][q.id]}</span>`
+        : q.done ? `<button class="chest ready" data-claim="${q.id}" aria-label="לפתוח את התיבה">🎁</button>`
+        : `<span class="chest locked" aria-hidden="true">🎁</span>`}
+    </div>`).join("")}</div>`;
+}
+
+function openChest(id) {
+  const prize = game.claim(state, id);
+  if (!prize) return;
+  save(); sound("chest"); confetti();
+  const el = document.createElement("div");
+  el.className = "chest-pop"; el.innerHTML = `<div>🎁</div><b>+${prize} XP</b><small>${prize >= 25 ? "בונוס ענק!" : prize >= 20 ? "יפה!" : "בונוס"}</small>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1800);
+  checkBadges();
+  dashboard();
+}
+
+const DOW = ["א", "ב", "ג", "ד", "ה", "ו", "ש"];
+function weekStrip() {
+  const w = game.week(state);
+  return `<div class="card week"><div class="kind">השבוע שלך</div><div class="days">
+    ${w.map((d) => `<div class="day ${d.studied ? "on" : d.frozen ? "ice" : ""} ${d.isToday ? "today" : ""}">
+      <span class="dot">${d.studied ? "🔥" : d.frozen ? "❄️" : ""}</span><small>${DOW[d.dow]}</small>${d.xp ? `<em>${d.xp}</em>` : ""}</div>`).join("")}
+  </div><p class="muted small center">סה"כ ${game.xpTotal(state).toLocaleString("he")} XP · כל 7 ימים ברצף מקבלים הקפאה ❄️</p></div>`;
+}
+
+function badgesPage() {
+  const have = state.badges || {};
+  const groups = [["words", "מילים"], ["streak", "רצף"], ["xp", "XP"], ["cefr", "רמה"]];
+  h(`<div class="card" style="text-align:start"><h2>🏅 התגים שלי</h2>
+    ${groups.map(([k, title]) => `<div class="kind">${title}</div><div class="badges">
+      ${game.BADGES.filter((b) => b.kind === k).map((b) => `<div class="badge ${have[b.id] ? "got" : ""}">
+        <span>${have[b.id] ? b.icon : "🔒"}</span><small>${esc(b.text)}</small></div>`).join("")}</div>`).join("")}
+    </div><div class="actions"><button class="btn ghost" id="back">חזרה</button></div>`);
+  $("#back").onclick = dashboard;
 }
 
 function unitList() {
@@ -800,6 +935,9 @@ function quizAnswer(given, btn) {
   const verdict = core.check(q, given);
   const ok = verdict !== "wrong";
   quiz.results.push({ lemma: q.lemma, ok, given });
+  quiz.combo = ok ? (quiz.combo || 0) + 1 : 0;
+  const res = game.award(state, { kind: "quiz", rating: ok ? "ok" : "miss", combo: quiz.combo });
+  sound(ok ? "good" : "again"); save(); celebrate(res);
   $app.querySelectorAll(".opt").forEach((b) => {
     b.disabled = true;
     if (q.options[b.dataset.k] === q.answer) b.classList.add("right");
@@ -896,7 +1034,10 @@ async function boot() {
   document.getElementById("nav-search").onclick = () => dictionary();
   if (sync.user()) await Promise.race([syncNow(), new Promise((r) => setTimeout(r, 4000))]);
   f = core.scheduler(state.settings.retention);
+  const used = game.applyFreezes(state);
+  if (used) save();
   home();
+  if (used) setTimeout(() => toast(`❄️ ${used === 1 ? "הקפאה הצילה" : `${used} הקפאות הצילו`} את הרצף שלך!`, "big"), 600);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") syncNow(); else scheduleSync(500);
   });

@@ -285,7 +285,7 @@
   },
   "aceite": {
    "pos": "noun",
-   "he": "שמן",
+   "he": "שמן (נוזל)",
    "he_note": "aceite de oliva = שמן זית · la aceituna = הזית (מערבית: az-zait) · cambiar el aceite = להחליף שמן (רכב)",
    "en": "oil",
    "example_id": 1713362,
@@ -2944,7 +2944,7 @@
   },
   "atado": {
    "pos": "adj",
-   "he": "קשור",
+   "he": "קשור (בחבל)",
    "he_note": "tengo las manos atadas = הידיים שלי קשורות · atar = לקשור · un atado = צרור",
    "en": "tied (up)",
    "example_id": 1683064,
@@ -16498,7 +16498,7 @@
   },
   "gordo": {
    "pos": "adj",
-   "he": "שמן",
+   "he": "שמן (גוף)",
    "he_note": "gordo = שמן · ¡gordo! = מותק (חיבה, אמ\"ל) · el Gordo = הפרס הגדול בלוטו · delgado = רזה",
    "en": "fat",
    "example_id": 1317302,
@@ -17095,7 +17095,7 @@
   },
   "hambre": {
    "pos": "noun",
-   "he": "רעב",
+   "he": "רעב (שם עצם: tengo hambre)",
    "he_note": "tengo hambre = אני רעב (tener!) · ⚠ el hambre (נקבה) · morirse de hambre = למות מרעב",
    "en": "hunger",
    "example_id": 825041,
@@ -17109,7 +17109,7 @@
   },
   "hambriento": {
    "pos": "adj",
-   "he": "רעב",
+   "he": "רעב (תואר: estoy hambriento)",
    "he_note": "estar hambriento = להיות רעב מאוד · בשיחה בדרך כלל tengo hambre · el hambre = הרעב",
    "en": "hungry, starving",
    "example_id": 1193478,
@@ -20731,7 +20731,7 @@
   },
   "madre": {
    "pos": "noun",
-   "he": "אם",
+   "he": "אמא, אם",
    "he_note": "mi madre = אמא שלי · ¡madre mía! = אמא'לה!",
    "en": "mother",
    "mnemonics": [
@@ -21909,7 +21909,7 @@
   },
   "mi": {
    "pos": "det",
-   "he": "שלי",
+   "he": "שלי (לפני שם עצם: mi casa)",
    "he_note": "mi casa = הבית שלי · בלי ניקוד! mí עם ניקוד = אותי/לי (para mí)",
    "en": "my",
    "mnemonics": [
@@ -22955,7 +22955,7 @@
   },
   "mío": {
    "pos": "pron",
-   "he": "שלי",
+   "he": "שלי (אחרי שם עצם / לבד: es mío)",
    "he_note": "es mío = זה שלי · un amigo mío = חבר שלי · ¡Dios mío! = אלוהים!",
    "en": "mine",
    "mnemonics": [
@@ -28370,7 +28370,7 @@
   },
   "quien": {
    "pos": "pron",
-   "he": "ש־, אשר (מי ש־)",
+   "he": "מי ש־, אשר (על אנשים)",
    "he_note": "בלי ניקוד, באמצע משפט: el chico con quien hablo = הבחור שאני מדבר איתו · ¿quién? = מי?",
    "en": "who (relative)",
    "example_id": 3088,
@@ -29221,7 +29221,7 @@
   },
   "relacionado": {
    "pos": "adj",
-   "he": "קשור",
+   "he": "קשור ל־, שייך ל־",
    "he_note": "relacionado con = קשור ל־ · no están relacionados = הם לא קשורים · la relación = הקשר, היחסים",
    "en": "related",
    "example_id": 7934547,
@@ -30792,7 +30792,7 @@
   },
   "sargento": {
    "pos": "noun",
-   "he": "סמל",
+   "he": "סמל (דרגה בצבא)",
    "he_note": "sargento = סמל · teniente = סגן · capitán = סרן",
    "en": "sergeant",
    "example_id": 3204269,
@@ -31516,7 +31516,7 @@
   },
   "si": {
    "pos": "conj",
-   "he": "אם",
+   "he": "אם (תנאי)",
    "he_note": "בלי ניקוד = אם (si quieres = אם אתה רוצה) · sí עם ניקוד = כן",
    "en": "if, whether",
    "mnemonics": [
@@ -32748,7 +32748,7 @@
   },
   "símbolo": {
    "pos": "noun",
-   "he": "סמל",
+   "he": "סמל (סימן)",
    "he_note": "un símbolo de paz = סמל לשלום · simbólico = סמלי",
    "en": "symbol",
    "example_id": 717091,
@@ -34410,7 +34410,7 @@
   },
   "tu": {
    "pos": "det",
-   "he": "שלך",
+   "he": "שלך (לפני שם עצם: tu casa)",
    "he_note": "tu casa = הבית שלך · בלי ניקוד! tú עם ניקוד = אתה",
    "en": "your",
    "mnemonics": [
@@ -34470,7 +34470,7 @@
   },
   "tuyo": {
    "pos": "pron",
-   "he": "שלך",
+   "he": "שלך (אחרי שם עצם / לבד: es tuyo)",
    "he_note": "es tuyo = זה שלך · el tuyo = שלך (הזה) · mío = שלי · ⚠ tu libro = הספר שלך (לפני שם עצם)",
    "en": "yours",
    "example_id": 4286539,
