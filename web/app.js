@@ -13,6 +13,7 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
+const APP_VERSION = 13;   // keep in step with the cache name in sw.js
 function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function save() { state.updatedAt = Date.now(); writeLocal(); renderStats(); scheduleSync(); }
 
@@ -628,7 +629,7 @@ function settings() {
       <p class="muted center" id="backup-msg" role="status"></p>
       <button class="btn ghost" id="back">חזרה</button>
     </div>
-    <p class="muted center" style="font-size:12px">ההתקדמות נשמרת רק במכשיר הזה. נתונים: FrequencyWords (OpenSubtitles), Tatoeba (CC-BY 2.0 FR), Wiktionary (CC-BY-SA). תזמון: ts-fsrs.</p>`);
+    <p class="muted center" style="font-size:12px">גרסה ${APP_VERSION} · ${sync.user() ? "ההתקדמות מגובה בענן." : "ההתקדמות נשמרת רק במכשיר הזה (התחבר למעלה כדי לגבות)."} נתונים: FrequencyWords (OpenSubtitles), Tatoeba (CC-BY 2.0 FR), Wiktionary (CC-BY-SA). תזמון: ts-fsrs.</p>`);
   $("#npd").onchange = (e) => { s.newPerDay = Math.max(1, Number(e.target.value) || 10); save(); };
   $("#ret").onchange = (e) => { s.retention = Number(e.target.value); f = core.scheduler(s.retention); save(); };
   $("#en").onchange = (e) => { s.showEnglish = e.target.checked; save(); };
@@ -1043,7 +1044,22 @@ async function boot() {
   });
   addEventListener("online", () => scheduleSync(500));
   setInterval(() => { if (document.visibilityState === "visible") syncNow(); }, 5 * 60 * 1000);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    // An app opened from the home screen can stay in memory for days: look for a new
+    // version each time it comes back, and reload once the new one takes over.
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+      reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => {});
+    let reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      writeLocal();
+      location.reload();
+    });
+  }
   navigator.storage?.persist?.().catch(() => {});  // ask the browser not to evict our data
 }
 
