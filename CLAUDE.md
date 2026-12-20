@@ -38,18 +38,16 @@ Sentence-level fixes go in `data/cache/sentences.yaml` (applies to every word):
 translations of sentences Tatoeba has only in English. After a build, every example
 and cloze in `web/data/deck.json` should have a Hebrew translation (`lang != "en"`).
 
-## Open items with the owner (raise them, in Hebrew)
+## Status with the owner
 
-- **Per-user backup:** the owner asked to be reminded, once the current work is done
-  (deck at `deck_size`, or when they say we are done), to stop and design how each
-  user's progress is backed up. Today progress lives only in the phone's localStorage,
-  with a manual export file in Settings. Bring options (e.g. export/import as now,
-  a sync code, a free backend) and let them choose. Until then, mention it at the end
-  of each session's report.
-- **Going live:** the repo is private; GitHub Pages needs it public (Settings → Change
-  visibility) plus Settings → Pages → Source: GitHub Actions. The owner decides when;
-  the workflow deploys by itself once Pages is on. Offer to verify
-  https://staveitam.github.io/spanish-anki/ after.
+- **Live:** the repo is public and GitHub Pages deploys from the workflow:
+  https://staveitam.github.io/spanish-anki/
+- **Per-user backup (done):** Supabase project `mhbqwuwllrbqjlpbbgmb` (free plan), email +
+  password sign-in with "Confirm email" off (the default Supabase mailer only reaches the
+  project's team, and templates can't be edited without custom SMTP). One row per user in
+  `public.progress` under row-level security; `web/sync.js` talks to it with plain fetch and
+  `core.mergeStates` merges phone and cloud. Possible later step, only if the owner asks:
+  custom SMTP (e.g. Brevo) for password reset and email-code login.
 
 ## Layout
 
