@@ -497,6 +497,29 @@ export function buildQuiz(unit, deck, n = unit.n ?? Math.min(12, unit.words.leng
   });
 }
 
+// Four choices for a fill-in-the-blank card: the right form and three other words of
+// the same kind and a similar level, each with its Hebrew meaning. Words that mean
+// the same (synonyms) are left out, since they could also be right.
+export function clozeChoices(deck, word, cloze, rng = Math.random) {
+  const syn = new Set(synonyms(deck, word));
+  const ok = normalize(cloze.answer);
+  const fits = (o) => o !== word && !syn.has(o.lemma) && first(o.he) !== first(word.he) && o.clozes.length
+    && normalize(o.clozes[0].answer) !== ok;
+  const near = (o) => Math.abs(o.rank - word.rank);
+  const pool = deck.words.filter(fits);
+  const same = shuffle(pool.filter((o) => o.pos === word.pos).sort((a, b) => near(a) - near(b)).slice(0, 12), rng);
+  const rest = shuffle(pool.filter((o) => o.pos !== word.pos).sort((a, b) => near(a) - near(b)).slice(0, 12), rng);
+  const picked = [];
+  for (const o of [...same, ...rest]) {
+    const f = normalize(o.clozes[0].answer);
+    if (picked.length < 3 && !picked.some((p) => normalize(p.es) === f)) picked.push({ es: o.clozes[0].answer, he: first(o.he), ok: false });
+  }
+  // same capital letter as the answer (sentence start), so the case gives nothing away
+  const up = cloze.answer[0] !== cloze.answer[0].toLowerCase();
+  for (const p of picked) p.es = up ? p.es[0].toUpperCase() + p.es.slice(1) : p.es[0].toLowerCase() + p.es.slice(1);
+  return shuffle([{ es: cloze.answer, he: first(word.he), ok: true }, ...picked], rng);
+}
+
 // "exact" | "accent" (right word, missing/wrong accent: counts as correct) | "wrong"
 // "exact" | "accent" (right word, accent off) | "synonym" (another word with the
 // same meaning: counts as right) | "wrong". A leading article is ignored.

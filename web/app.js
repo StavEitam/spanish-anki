@@ -13,7 +13,7 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
-const APP_VERSION = 15;   // keep in step with the cache name in sw.js
+const APP_VERSION = 16;   // keep in step with the cache name in sw.js
 function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function save() { state.updatedAt = Date.now(); writeLocal(); renderStats(); scheduleSync(); }
 
@@ -291,7 +291,14 @@ function frontFace() {
   }
   if (k === "c") {
     const c = clozeOf(word, id);
-    return `<div class="es-sentence">${esc(c.text)}</div><div class="ask">איזו מילה חסרה?</div>`;
+    const hint = current.hint ? `<div class="cloze-hint">💡 ${esc(word.he.split(/[,;]/)[0])}</div>` : "";
+    const choices = current.choices ? `<div class="choices">${current.choices.map((o, k) =>
+        `<button class="choice${current.picked != null ? (o.ok ? " right" : k === current.picked ? " wrong" : "") : ""}" data-choice="${k}"
+          ${current.picked != null ? "disabled" : ""}><b dir="ltr">${esc(o.es)}</b><span>${esc(o.he)}</span></button>`).join("")}</div>` : "";
+    const tools = current.choices ? "" : `<div class="cloze-tools">
+        ${current.hint ? "" : `<button class="btn ghost small" id="hint">💡 רמז</button>`}
+        <button class="btn ghost small" id="choose">🔤 4 אפשרויות</button></div>`;
+    return `<div class="es-sentence">${esc(c.text)}</div><div class="ask">איזו מילה חסרה?</div>${hint}${tools}${choices}`;
   }
   return `${headword(word)}${posLine(word)}<button class="speak" data-say="${esc(word.lemma)}">🔊</button><div class="ask">מה זה אומר?</div>`;
 }
@@ -325,7 +332,9 @@ function cardBody() {
   if (cardKind(id) === "c") {
     const c = clozeOf(word, id);
     const full = c.text.replace("＿＿＿", c.answer);
-    return `<div class="es-sentence">${esc(c.text).replace("＿＿＿", `<span class="answer">${esc(c.answer)}</span>`)}
+    const res = current.picked == null ? "" : current.choices[current.picked].ok
+      ? `<div class="banner ok">נכון! ✓</div>` : `<div class="banner bad">בחרת <b dir="ltr">${esc(current.choices[current.picked].es)}</b> · התשובה: <b dir="ltr">${esc(c.answer)}</b></div>`;
+    return `${res}<div class="es-sentence">${esc(c.text).replace("＿＿＿", `<span class="answer">${esc(c.answer)}</span>`)}
         <button class="speak mini" data-say="${esc(full)}">🔊</button></div>
       <div class="tr" lang="${c.lang === "en" ? "en" : "he"}">${esc(c.tr)}</div><hr>${backFace(c.id)}`;
   }
@@ -340,7 +349,9 @@ function showCard() {
   session.total = Math.max(session.total || 0, session.done + plan.left);
   const total = session.total, doneN = session.done;
   const combo = session.combo >= 3 ? `<span class="combo">🔥 ${session.combo} ברצף</span>` : "";
-  const buttons = canSwipe
+  const buttons = current.forced
+    ? `<button class="btn primary flipbtn" id="go-on">המשך · נחזור על זה בקרוב</button>`
+    : canSwipe
     ? `<button class="round undo" id="undo" ${lastUndo ? "" : "disabled"} aria-label="בטל">↶</button>
        <button class="round nope" id="no" aria-label="${no}">✗</button>
        <button class="round star" id="easy" aria-label="יודע בטוח – לא לשאול שוב">★</button>
@@ -348,7 +359,7 @@ function showCard() {
     : `<button class="round undo" id="undo" ${lastUndo ? "" : "disabled"} aria-label="בטל">↶</button>
        <button class="btn primary flipbtn" id="flip">הפוך</button>
        <button class="round star" id="easy" aria-label="יודע בטוח – לא לשאול שוב">★</button>`;
-  const hint = intro ? "ימינה = ללמוד · שמאלה = כבר יודע · ★ = יודע בטוח" : canSwipe ? "ימינה = זכרתי · שמאלה = שוב · ★ / למעלה = יודע בטוח, לא לשאול שוב" : "★ = יודע בטוח, לא צריך לשאול שוב";
+  const hint = current.forced ? "" : intro ? "ימינה = ללמוד · שמאלה = כבר יודע · ★ = יודע בטוח" : canSwipe ? "ימינה = זכרתי · שמאלה = שוב · ★ / למעלה = יודע בטוח, לא לשאול שוב" : "★ = יודע בטוח, לא צריך לשאול שוב";
   // first time only: a short coach line for each kind of card
   const tipKey = intro ? "intro" : canSwipe ? "rate" : "flip";
   const TIPS = {
@@ -375,11 +386,24 @@ function showCard() {
   const sc = $("#sc");
   if (!intro && !revealed && cardKind(current.id) === "r") speakAuto(current.word.lemma);
   if (intro) speakAuto(current.word.lemma);
+  if (current.forced) { $("#go-on").onclick = () => fly(sc, current.forced); return; }
   $("#undo").onclick = undo;
   $("#easy").onclick = () => fly(sc, "up");
   if (!canSwipe) {
     const flip = () => { state.tips = { ...state.tips, flip: true }; revealed = true; sc.classList.add("flipping"); setTimeout(showCard, 160); };
     $("#flip").onclick = flip;
+    const hintBtn = $("#hint"), chooseBtn = $("#choose");
+    if (hintBtn) hintBtn.onclick = () => { current.hint = true; showCard(); };
+    if (chooseBtn) chooseBtn.onclick = () => { current.choices = core.clozeChoices(deck, current.word, clozeOf(current.word, current.id)); showCard(); };
+    $app.querySelectorAll("[data-choice]").forEach((b) => b.onclick = () => {
+      current.picked = Number(b.dataset.choice);
+      const ok = current.choices[current.picked].ok;
+      sound(ok ? "good" : "again"); navigator.vibrate?.(ok ? 12 : [20, 40, 20]);
+      showCard();
+      // right: counts as "remembered" by itself; wrong: show the answer, then it counts as "again"
+      if (ok) setTimeout(() => fly($("#sc"), "right"), 750);
+      else setTimeout(() => { revealed = true; current.forced = "left"; showCard(); }, 900);
+    });
     sc.addEventListener("click", (e) => { if (!e.target.closest("button,details,summary")) flip(); });
     return;
   }
@@ -487,6 +511,7 @@ function undo() {
   Object.assign(state.cards, g.cards); delete g.cards;
   Object.assign(state, g);
   current = lastUndo.item;
+  for (const k of ["hint", "choices", "picked", "forced"]) delete current[k];
   session = lastUndo.session;
   lastUndo = null;
   revealed = current.kind !== "new";

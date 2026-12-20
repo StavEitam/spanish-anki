@@ -85,3 +85,19 @@ test("super like: word known, its cards gone, not asked again, stays gone after 
   const m = core.mergeStates(cloud, s);
   assert.deepEqual(Object.keys(m.cards), ["ser|r"]);
 });
+
+test("fill-in-the-blank choices: four different forms, one right, no synonyms", () => {
+  const W = (lemma, he, pos, rank, ans) => ({ lemma, he, pos, rank, clozes: [{ id: rank, text: "x ＿＿＿", answer: ans }] });
+  const deck = { words: [W("volver", "לחזור", "verb", 1, "vuelve"), W("regresar", "לחזור", "verb", 2, "regresa"),
+    W("comer", "לאכול", "verb", 3, "come"), W("beber", "לשתות", "verb", 4, "bebe"), W("dormir", "לישון", "verb", 5, "duerme"),
+    W("casa", "בית", "noun", 6, "casa"), W("salir", "לצאת", "verb", 7, "vuelve")] };
+  const w = deck.words[0];
+  for (let i = 0; i < 20; i++) {
+    const ch = core.clozeChoices(deck, w, w.clozes[0]);
+    assert.equal(ch.length, 4);
+    assert.equal(ch.filter((c) => c.ok).length, 1);
+    assert.equal(new Set(ch.map((c) => c.es)).size, 4);
+    assert.ok(!ch.some((c) => c.es === "regresa"));
+    assert.ok(ch.find((c) => c.ok).he === "לחזור");
+  }
+});

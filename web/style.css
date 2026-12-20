@@ -242,3 +242,16 @@ details.stage.locked > summary { color: var(--muted); }
 .badges-btn { width: 100%; margin-top: 8px; }
 .note.syn { margin-top: 4px; }
 @media (prefers-reduced-motion: reduce) { .xp-pop, .chest.ready, .chest-pop { animation: none !important; } }
+
+/* fill-in-the-blank: hint and four choices */
+.cloze-tools { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+.btn.small { padding: 8px 14px; font-size: 15px; width: auto; }
+.cloze-hint { margin-top: 12px; font-size: 18px; color: var(--accent); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.choice { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px;
+  border-radius: 14px; border: 2px solid transparent; background: var(--bg); color: inherit; font: inherit; cursor: pointer; }
+.choice b { font-size: 18px; }
+.choice span { font-size: 13px; opacity: .7; }
+.choice.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--card)); }
+.choice.wrong { border-color: var(--again); background: color-mix(in srgb, var(--again) 15%, var(--card)); }
+.choice:disabled { cursor: default; }
