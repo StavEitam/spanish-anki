@@ -12,6 +12,7 @@ export function xpFor(kind, rating, combo = 0) {
   const bonus = Math.min(5, Math.floor(combo / 5));
   if (kind === "new") return rating === "known" ? 2 : 10;
   if (kind === "quiz") return rating === "ok" ? 5 + bonus : 1;
+  if (kind === "song") return rating === "verse" ? 20 : rating === "ok" ? 5 : 1;   // a verse learned / a song question
   return { again: 1, good: 5, easy: 6 }[rating] + (rating === "again" ? 0 : bonus);
 }
 

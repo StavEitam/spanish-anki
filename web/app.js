@@ -1,6 +1,7 @@
 import * as core from "./core.js";
 import * as sync from "./sync.js";
 import * as game from "./game.js";
+import * as songs from "./songs-ui.js";
 const { Rating, State } = core;
 
 const KEY = "palabras:v1";
@@ -13,7 +14,7 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
-const APP_VERSION = 16;   // keep in step with the cache name in sw.js
+const APP_VERSION = 17;   // keep in step with the cache name in sw.js
 function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function save() { state.updatedAt = Date.now(); writeLocal(); renderStats(); scheduleSync(); }
 
@@ -48,7 +49,7 @@ const lastSync = () => Number(localStorage.getItem(LAST_SYNC)) || 0;
 
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const h = (html) => { $app.innerHTML = html; window.scrollTo(0, 0); };
+const h = (html) => { if (!html.includes("data-song-page")) songs.hide(); $app.innerHTML = html; window.scrollTo(0, 0); };
 const POS_HE = { noun: "שם עצם", verb: "פועל", adj: "תואר", adv: "תואר הפועל", pron: "כינוי", prep: "מילת יחס",
   conj: "מילת חיבור", intj: "מילת קריאה", det: "מיידע / כמת", num: "מספר", contraction: "צירוף" };
 
@@ -833,6 +834,7 @@ function dashboard() {
       <button class="btn" id="quizzes">📚 שיעורים ומבחנים</button>
       <button class="btn" id="dict">🔍 מילון</button>
     </div>
+    <button class="btn songs-btn" id="songs">🎵 ללמוד שיר</button>
     <button class="btn ghost badges-btn" id="badges">🏅 התגים שלי · ${Object.keys(state.badges || {}).length}/${game.BADGES.length}</button>`);
   $app.querySelectorAll("[data-claim]").forEach((b) => b.onclick = () => openChest(b.dataset.claim));
   $("#badges").onclick = badgesPage;
@@ -842,6 +844,7 @@ function dashboard() {
   $("#closebanner")?.addEventListener("click", () => { state.bannerHiddenAt = Date.now(); save(); dashboard(); });
   $("#gatenow")?.addEventListener("click", () => startQuiz(core.gateQuiz(state, gate)));
   $("#quizzes").onclick = unitList;
+  $("#songs").onclick = songs.list;
 }
 
 function questsCard() {
@@ -1060,6 +1063,12 @@ function wordPage(word) {
 
 // ---------------------------------------------------------------- boot
 function $(sel) { return $app.querySelector(sel); }
+
+songs.init({
+  get state() { return state; }, save, h, $: (s) => $(s), esc, toast, sound, confetti, home: () => home(), $app,
+  recordStudy: () => { core.recordStudy(state); },
+  award: (a) => celebrate(game.award(state, a)),
+});
 
 async function boot() {
   state = load();

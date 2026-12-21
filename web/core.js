@@ -606,6 +606,13 @@ export function mergeStates(a, b) {
   if ((older.firstExposures || []).length > (newer.firstExposures || []).length) out.firstExposures = older.firstExposures;
   const nl = [newer.newLog, older.newLog].filter(Boolean).sort((x, y) => (y.date || "").localeCompare(x.date || "") || (y.count || 0) - (x.count || 0));
   if (nl.length) out.newLog = nl[0];
+  out.songPacks = { ...older.songPacks, ...newer.songPacks };
+  out.songs = { ...older.songs };
+  for (const [id, n] of Object.entries(newer.songs || {})) {
+    const o = out.songs[id];
+    out.songs[id] = !o ? n : { ...o, ...n, done: { ...o.done, ...n.done }, practiced: !!(o.practiced || n.practiced),
+      best: o.best == null ? n.best : n.best == null ? o.best : Math.max(o.best, n.best), yt: n.yt || o.yt };
+  }
   out.level = newer.level ?? older.level;
   out.updatedAt = Math.max(older.updatedAt || 0, newer.updatedAt || 0);
   return out;
