@@ -1,7 +1,7 @@
 // Offline cache: app shell is cache-first, data is network-first (so new
 // releases arrive as soon as you're online, and the app still works offline).
-const CACHE = "palabras-v18";
-const SHELL = ["./", "index.html", "style.css", "app.js", "core.js", "sync.js", "game.js", "songs.js", "songs-ui.js", "vendor/ts-fsrs.mjs",
+const CACHE = "palabras-v19";
+const SHELL = ["./", "index.html", "style.css", "app.js", "core.js", "sync.js", "game.js", "songs.js", "songs-ui.js", "inflate.js", "vendor/ts-fsrs.mjs",
                "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

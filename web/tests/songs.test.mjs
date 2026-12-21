@@ -92,3 +92,13 @@ test("song code survives iPhone smart dashes", async () => {
   const mangled = code.replace(/--/g, "\u2014");
   assert.ok((await S.decodePack(mangled)).id === "test");
 });
+
+test("own inflate matches zlib (stored, fixed and dynamic blocks)", async () => {
+  const zlib = await import("node:zlib");
+  const { inflateRaw } = await import("../inflate.js");
+  for (const n of [0, 1, 100, 5000, 70000]) {
+    const b = Buffer.alloc(n);
+    for (let k = 0; k < n; k++) b[k] = k % 3 ? 97 + (k % 11) : (k * 7919) & 255;
+    for (const level of [0, 1, 9]) assert.deepEqual(Buffer.from(inflateRaw(new Uint8Array(zlib.deflateRawSync(b, { level })))), b);
+  }
+});

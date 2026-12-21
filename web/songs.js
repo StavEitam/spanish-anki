@@ -6,6 +6,8 @@
 // open, line-timed lyrics), so this public repository carries no song text. A pack
 // reaches the app as a pasted code and is kept in the learner's own progress.
 
+import { inflateRaw } from "./inflate.js";
+
 export const PACK_PREFIX = "PALABRAS-SONG1:";
 export const LRCLIB = "https://lrclib.net/api/get/";
 
@@ -147,7 +149,10 @@ function b64(bytes) {
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+function unb64(s) {
+  const t = s.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(t + "=".repeat((4 - t.length % 4) % 4)), (c) => c.charCodeAt(0));
+}
 
 export async function encodePack(pack) {
   const data = new TextEncoder().encode(JSON.stringify(pack));
@@ -159,9 +164,16 @@ export async function decodePack(code) {
   // iPhone "smart punctuation" turns -- into an em dash and - into an en dash
   const s = code.replace(/\s+/g, "").replace(/\u2014/g, "--").replace(/[\u2013\u2010\u2011\u2212]/g, "-");
   if (!s.startsWith(PACK_PREFIX)) throw new Error("not a song code");
-  const bytes = unb64(s.slice(PACK_PREFIX.length));
-  const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
-  const pack = JSON.parse(text);
+  let step = "base64", pack;
+  try {
+    const bytes = unb64(s.slice(PACK_PREFIX.length));
+    step = "inflate";
+    const raw = inflateRaw(bytes);
+    step = "utf8";
+    const text = new TextDecoder().decode(raw);
+    step = "json";
+    pack = JSON.parse(text);
+  } catch (e) { throw new Error(`${step}: ${e.message}`); }
   if (!pack.id || !pack.lrclib || !Array.isArray(pack.lines) || !Array.isArray(pack.verses)) throw new Error("bad song code");
   return pack;
 }

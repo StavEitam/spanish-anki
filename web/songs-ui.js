@@ -152,9 +152,9 @@ export function list() {
       C.save();
       C.toast(`🎵 ${pack.title} נוסף`);
       open(pack.id);
-    } catch {
+    } catch (e) {
       const n = C.$("#song-code").value.replace(/\s+/g, "").length;
-      C.toast(n < 100 ? "הקוד לא הודבק. העתק אותו שוב" : `הקוד לא תקין (הודבקו ${n} תווים). העתק אותו שוב בשלמותו`, "big");
+      C.toast(n < 100 ? "הקוד לא הודבק. העתק אותו שוב" : `הקוד לא נפתח (${n} תווים · ${e.message})`, "big");
     }
   };
 }
