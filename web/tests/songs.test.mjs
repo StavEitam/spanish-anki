@@ -85,3 +85,10 @@ test("progress: next verse, all done, merge across devices", () => {
   assert.equal(m.songs.test.yt, "x");
   assert.ok(m.songPacks.test);
 });
+
+test("song code survives iPhone smart dashes", async () => {
+  let code = await S.encodePack({ ...pack, title: "x".repeat(300) + "--" });
+  for (let i = 0; i < 50 && !code.includes("--"); i++) code = await S.encodePack({ ...pack, title: "y".repeat(i) });
+  const mangled = code.replace(/--/g, "\u2014");
+  assert.ok((await S.decodePack(mangled)).id === "test");
+});

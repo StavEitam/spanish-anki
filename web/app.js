@@ -14,7 +14,7 @@ function load() {
   try { return { ...core.emptyState(), ...JSON.parse(localStorage.getItem(KEY)) }; }
   catch { return core.emptyState(); }
 }
-const APP_VERSION = 17;   // keep in step with the cache name in sw.js
+const APP_VERSION = 18;   // keep in step with the cache name in sw.js
 function writeLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function save() { state.updatedAt = Date.now(); writeLocal(); renderStats(); scheduleSync(); }
 

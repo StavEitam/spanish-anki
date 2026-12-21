@@ -156,7 +156,8 @@ export async function encodePack(pack) {
 }
 
 export async function decodePack(code) {
-  const s = code.replace(/\s+/g, "");
+  // iPhone "smart punctuation" turns -- into an em dash and - into an en dash
+  const s = code.replace(/\s+/g, "").replace(/\u2014/g, "--").replace(/[\u2013\u2010\u2011\u2212]/g, "-");
   if (!s.startsWith(PACK_PREFIX)) throw new Error("not a song code");
   const bytes = unb64(s.slice(PACK_PREFIX.length));
   const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();

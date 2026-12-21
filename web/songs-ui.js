@@ -139,7 +139,7 @@ export function list() {
       }).join("") : `<p>עוד אין שירים. בחר שיר ותבקש ממני בצ'אט קוד שיר.</p>`}
     </div>
     <details class="card paste-restore" data-song-page><summary class="btn ghost">➕ הוספת שיר עם קוד</summary>
-      <textarea id="song-code" rows="4" dir="ltr" placeholder="PALABRAS-SONG1:..."></textarea>
+      <textarea id="song-code" rows="4" dir="ltr" placeholder="PALABRAS-SONG1:..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
       <button class="btn primary" id="add-song">הוסף</button></details>
     <div class="actions"><button class="btn ghost" id="back">חזרה</button></div>`);
   C.$app.querySelectorAll("[data-song]").forEach((b) => b.onclick = () => open(b.dataset.song));
@@ -152,7 +152,10 @@ export function list() {
       C.save();
       C.toast(`🎵 ${pack.title} נוסף`);
       open(pack.id);
-    } catch { C.toast("הקוד לא תקין. העתק אותו שוב בשלמותו"); }
+    } catch {
+      const n = C.$("#song-code").value.replace(/\s+/g, "").length;
+      C.toast(n < 100 ? "הקוד לא הודבק. העתק אותו שוב" : `הקוד לא תקין (הודבקו ${n} תווים). העתק אותו שוב בשלמותו`, "big");
+    }
   };
 }
 
