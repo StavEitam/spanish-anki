@@ -293,3 +293,6 @@ details.stage.locked > summary { color: var(--muted); }
   box-shadow: 0 6px 24px rgba(0,0,0,.18); border-radius: 14px; padding: 12px 14px; font-size: 17px; transform: translateY(160%); transition: transform .2s; }
 #gloss-bar.on { transform: none; }
 #gloss-bar small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.key-box { background: var(--bg); border-radius: 14px; padding: 12px; margin: 8px 0; }
+.key-box .type-in { margin: 6px 0; }
+.song-row:disabled { opacity: .5; }

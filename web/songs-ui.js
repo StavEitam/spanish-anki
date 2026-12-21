@@ -127,22 +127,58 @@ function highlighter(lines) {
 }
 
 // ---------------------------------------------------------------- list & import
-export function list() {
+let library = null;
+async function loadLibrary() {
+  try { const r = await fetch("data/songs/index.json", { cache: "no-cache" }); library = r.ok ? await r.json() : []; }
+  catch { library ??= []; }
+}
+
+async function addFromLibrary(entry) {
+  const word = C.state.songKey;
+  try {
+    const r = await fetch(`data/songs/${entry.file}`);
+    if (!r.ok) throw new Error("fetch");
+    const pack = await S.open(new Uint8Array(await r.arrayBuffer()), word);
+    packs()[pack.id] = pack;
+    S.songState(C.state, pack.id);
+    C.save();
+    open(pack.id);
+  } catch (e) {
+    if (e.message === "wrong key") { delete C.state.songKey; C.save(); C.toast("מילת הגישה לא נכונה. נסה שוב", "big"); list(); }
+    else C.toast("לא הצלחתי להוריד את השיר. בדוק חיבור לאינטרנט");
+  }
+}
+
+export async function list() {
   hide();
+  if (!library) { C.h(`<div class="card" data-song-page><p class="muted">טוען שירים…</p></div>`); await loadLibrary(); }
   const ps = Object.values(packs());
+  const more = (library || []).filter((e) => !packs()[e.id]);
+  const keyBox = more.length && !C.state.songKey ? `<div class="key-box"><p>כדי לפתוח את השירים, הקלד פעם אחת את <b>מילת הגישה</b> שקיבלת ממני בצ'אט:</p>
+      <input id="song-key" class="type-in" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="מילת גישה">
+      <button class="btn primary" id="key-save">שמור</button></div>` : "";
   C.h(`<div class="card" data-song-page style="text-align:start"><h2>🎵 שירים</h2>
       <p class="muted">לומדים שיר שלם, בית אחרי בית, ואז תרגול ומבחן. המילים בדרך.</p>
       ${ps.length ? ps.map((p) => {
         const ss = S.songState(C.state, p.id), n = S.nextVerse(ss, p.verses.length);
         const status = ss.best != null ? `🏁 מבחן: ${ss.best}%` : n >= p.verses.length ? "📝 מוכן לתרגול" : `בית ${n + 1} מתוך ${p.verses.length}`;
         return `<button class="btn song-row" data-song="${C.esc(p.id)}"><b>${C.esc(p.title)}</b><small>${C.esc(p.artist)} · ${status}</small></button>`;
-      }).join("") : `<p>עוד אין שירים. בחר שיר ותבקש ממני בצ'אט קוד שיר.</p>`}
+      }).join("") : more.length ? "" : `<p>עוד אין שירים. בחר שיר ותבקש ממני בצ'אט.</p>`}
+      ${more.length ? `<div class="kind">${ps.length ? "עוד שירים" : "שירים שמחכים לך"}</div>${keyBox}
+        ${more.map((e) => `<button class="btn song-row" data-lib="${C.esc(e.id)}" ${C.state.songKey ? "" : "disabled"}><b>${C.esc(e.title)}</b>
+          <small>${C.esc(e.artist)} · ${e.verses} בתים · ▶ להתחיל</small></button>`).join("")}` : ""}
     </div>
     <details class="card paste-restore" data-song-page><summary class="btn ghost">➕ הוספת שיר עם קוד</summary>
       <textarea id="song-code" rows="4" dir="ltr" placeholder="PALABRAS-SONG1:..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
       <button class="btn primary" id="add-song">הוסף</button></details>
     <div class="actions"><button class="btn ghost" id="back">חזרה</button></div>`);
   C.$app.querySelectorAll("[data-song]").forEach((b) => b.onclick = () => open(b.dataset.song));
+  C.$app.querySelectorAll("[data-lib]").forEach((b) => b.onclick = () => addFromLibrary(library.find((e) => e.id === b.dataset.lib)));
+  C.$("#key-save")?.addEventListener("click", () => {
+    const k = S.normKey(C.$("#song-key").value);
+    if (!k) return;
+    C.state.songKey = k; C.save(); list();
+  });
   C.$("#back").onclick = C.home;
   C.$("#add-song").onclick = async () => {
     try {

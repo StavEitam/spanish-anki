@@ -161,12 +161,46 @@ export async function encodePack(pack) {
 }
 
 export async function decodePack(code) {
-  // iPhone "smart punctuation" turns -- into an em dash and - into an en dash
-  const s = code.replace(/\s+/g, "").replace(/\u2014/g, "--").replace(/[\u2013\u2010\u2011\u2212]/g, "-");
-  if (!s.startsWith(PACK_PREFIX)) throw new Error("not a song code");
+  // iPhone "smart punctuation" turns -- into an em dash and - into an en dash; text
+  // copied from a right-to-left message carries invisible direction marks. Keep only
+  // the characters a code is made of.
+  const s = code.replace(/\u2014/g, "--").replace(/[\u2013\u2010\u2011\u2212]/g, "-").replace(/[^A-Za-z0-9_:-]/g, "");
+  const at = s.indexOf("SONG1:");
+  if (at < 0) throw new Error("not a song code");
+  return unpack(s.slice(at + "SONG1:".length));
+}
+
+// ---------------------------------------------------------------- song library
+// Songs Claude adds ship in web/data/songs/, encrypted (AES-GCM, key from a short
+// access word the learner types once), so the public repository carries no
+// readable lyrics or translations.
+const SALT = new TextEncoder().encode("palabras-songs-v1");
+export const normKey = (k) => String(k || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+async function aesKey(word) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(normKey(word)), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: SALT, iterations: 100000, hash: "SHA-256" }, base,
+    { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+export async function seal(pack, word) {
+  const raw = new TextEncoder().encode(JSON.stringify(pack));
+  const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aesKey(word), z));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+  return out;
+}
+export async function open(bytes, word) {
+  let z;
+  try { z = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.subarray(0, 12) }, await aesKey(word), bytes.subarray(12))); }
+  catch { throw new Error("wrong key"); }
+  return JSON.parse(new TextDecoder().decode(inflateRaw(z)));
+}
+
+function unpack(body) {
+  const s = body;
   let step = "base64", pack;
   try {
-    const bytes = unb64(s.slice(PACK_PREFIX.length));
+    const bytes = unb64(s);
     step = "inflate";
     const raw = inflateRaw(bytes);
     step = "utf8";

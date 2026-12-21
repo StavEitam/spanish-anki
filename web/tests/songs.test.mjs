@@ -102,3 +102,14 @@ test("own inflate matches zlib (stored, fixed and dynamic blocks)", async () => 
     for (const level of [0, 1, 9]) assert.deepEqual(Buffer.from(inflateRaw(new Uint8Array(zlib.deflateRawSync(b, { level })))), b);
   }
 });
+
+test("song library: sealed with the access word, any case or spacing; wrong word refused", async () => {
+  const bytes = await S.seal(pack, "LunaRoja");
+  assert.deepEqual(await S.open(bytes, " luna roja "), pack);
+  await assert.rejects(S.open(bytes, "solazul"), /wrong key/);
+});
+
+test("pasted code with invisible direction marks still opens", async () => {
+  const code = await S.encodePack(pack);
+  assert.equal((await S.decodePack("\u200f\u202b" + code + "\u200e")).id, "test");
+});

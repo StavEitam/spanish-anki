@@ -49,6 +49,17 @@ and cloze in `web/data/deck.json` should have a Hebrew translation (`lang != "en
   `core.mergeStates` merges phone and cloud. Possible later step, only if the owner asks:
   custom SMTP (e.g. Brevo) for password reset and email-code login.
 
+## Songs (learn a song verse by verse)
+
+The owner picks a song; Claude writes a pack for it: `lrclib` id (lyrics and line
+timings come from lrclib.net at run time, never stored here), a translation per line
+(`he`, `en`, `k` = first 14 normalized chars of the line), `verses` (line ranges and
+4–7 key words), `gloss` for every word in the lyrics, and a few `questions`. Keep the
+pack JSON outside the repo, then `SONG_KEY=<access word> node scripts/seal_song.mjs
+pack.json` writes the encrypted `web/data/songs/<id>.bin` and the index entry. The
+access word is not in the repo: ask the owner for it (they typed it into the app).
+lrclib.net must be an allowed host in the session to read the lyrics.
+
 ## Layout
 
 - `src/vocab/` pipeline (sources, lemmatize, sentences, cache, lessons, deck, build,
