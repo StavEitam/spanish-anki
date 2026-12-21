@@ -94,28 +94,29 @@ async function lyrics(pack) {
   return { lines, matches, verses: S.versesOf(pack, lines) };
 }
 
-// a Spanish line as tappable words
-const wordsHtml = (text) => S.tokens(text).map((t) => t.space ?? `<span class="sw" data-w="${C.esc(t.w)}">${C.esc(t.w)}</span>`).join("");
-
-function bindWords(pack) {
-  C.$app.querySelectorAll(".sw").forEach((el) => el.onclick = (e) => {
-    e.stopPropagation();
-    const g = S.gloss(pack, el.dataset.w, lang());
-    showGloss(el.dataset.w, g);
-  });
+// Word by word: each Spanish word with its meaning right under it.
+function wordByWord(pack, text) {
+  return `<div class="wbw" dir="ltr">${S.tokens(text).filter((t) => t.w).map((t) => {
+    const g = S.gloss(pack, t.w, lang());
+    const meaning = g && !g.text.startsWith("(") ? g.text : "";
+    return `<span class="ch"><b>${C.esc(t.w.replace(/^[¿¡(]+|[?!,.)]+$/g, ""))}</b>${meaning ? `<small dir="auto">${C.esc(meaning)}</small>` : ""}</span>`;
+  }).join("")}</div>`;
 }
-let glossTimer;
-function showGloss(word, g) {
-  let bar = document.getElementById("gloss-bar");
-  if (!bar) { bar = document.createElement("div"); bar.id = "gloss-bar"; document.body.append(bar); bar.onclick = () => bar.classList.remove("on"); }
-  bar.innerHTML = `<b dir="ltr">${C.esc(word.replace(/[¿?¡!,.()]/g, ""))}</b> · ${g ? C.esc(g.text) : "?"}${g?.note ? `<small>${C.esc(g.note)}</small>` : ""}`;
-  bar.classList.add("on");
-  clearTimeout(glossTimer); glossTimer = setTimeout(() => bar.classList.remove("on"), 5000);
-}
+const lineDetail = (pack, l, withTr) => `${withTr ? "" : `<div class="tr">${C.esc(tr(l))}</div>`}${wordByWord(pack, l.text)}`;
 
+// lyrics list; tap a line to open its translation and the meaning of each word
 function karaoke(lines, withTr) {
-  return `<div class="karaoke">${lines.map((l) => `<div class="kl" data-i="${l.i}"><div class="es" dir="ltr">${wordsHtml(l.text)}</div>
-    ${withTr ? `<div class="tr">${C.esc(tr(l))}</div>` : ""}</div>`).join("")}</div>`;
+  return `<p class="muted small tap-hint">👆 לחיצה על שורה פותחת תרגום ומילה־מילה</p>
+    <div class="karaoke">${lines.map((l) => `<div class="kl" data-i="${l.i}"><div class="es" dir="ltr">${C.esc(l.text)}</div>
+    ${withTr ? `<div class="tr">${C.esc(tr(l))}</div>` : ""}<div class="kl-more"></div></div>`).join("")}</div>`;
+}
+function bindLines(pack, withTr) {
+  C.$app.querySelectorAll(".kl").forEach((el) => el.onclick = () => {
+    const more = el.querySelector(".kl-more");
+    const open = !el.classList.contains("open");
+    el.classList.toggle("open", open);
+    more.innerHTML = open ? lineDetail(pack, cur.lines[Number(el.dataset.i)], withTr) : "";
+  });
 }
 function highlighter(lines) {
   return (t) => {
@@ -305,16 +306,16 @@ function verse(n, step = null) {
     const pv = verses[n - 1];
     C.h(`<div class="card" data-song-page>${top("חימום")}<h2>נזכרים בבית הקודם</h2>${karaoke(pv.lines, true)}</div>
       <div class="actions"><button class="btn primary" id="play">▶ לשמוע ולשיר</button><button class="btn ghost" id="next">דלג ←</button></div>`);
-    bindWords(pack);
+    bindLines(pack, true);
     C.$("#play").onclick = () => playRange(ss, pv.start, pv.end, { tick: highlighter(pv.lines) });
     C.$("#next").onclick = next("listen");
     return;
   }
   if (step === "listen") {
     C.h(`<div class="card" data-song-page>${top("האזנה")}<h2>קודם רק מקשיבים 🎧</h2>
-        <p class="muted">עקוב אחרי המילים בספרדית. לא צריך להבין הכול. לחיצה על מילה מראה תרגום.</p>${karaoke(v.lines, false)}</div>
+        <p class="muted">עקוב אחרי המילים בספרדית. לא צריך להבין הכול.</p>${karaoke(v.lines, false)}</div>
       <div class="actions"><button class="btn primary" id="play">▶ לשמוע את הבית</button><button class="btn" id="next">המשך ←</button></div>`);
-    bindWords(pack);
+    bindLines(pack, false);
     C.$("#play").onclick = () => playRange(ss, v.start, v.end, { tick: highlighter(v.lines) });
     C.$("#next").onclick = next(v.review ? "sing" : v.words.length ? "words" : "line0");
     return;
@@ -334,14 +335,14 @@ function verse(n, step = null) {
     const last = i === v.lines.length - 1;
     C.h(`<div class="card" data-song-page>${top(`שורה ${i + 1}/${v.lines.length}`)}
         <div class="progress"><div style="width:${(i + (shown ? 1 : 0.5)) / v.lines.length * 100}%"></div></div>
-        <div class="es-sentence song-line" dir="ltr">${wordsHtml(l.text)}</div>
-        ${shown || vocal ? `<div class="tr big-tr">${C.esc(tr(l))}</div><p class="muted">🎤 עכשיו תשמע שוב ותחזור אחריה בקול, או תשיר איתה.</p>`
-          : `<p class="muted">מה הבנת? נסה לבד, ואז תבדוק.</p>`}</div>
+        <div class="es-sentence song-line" dir="ltr" id="sline">${C.esc(l.text)}</div>
+        ${shown || vocal ? `<div class="tr big-tr">${C.esc(tr(l))}</div>${vocal ? "" : wordByWord(pack, l.text)}<p class="muted">🎤 עכשיו תשמע שוב ותחזור אחריה בקול, או תשיר איתה.</p>`
+          : `<p class="muted">מה הבנת? נסה לבד, ואז תבדוק (או לחץ על השורה).</p>`}</div>
       <div class="actions two"><button class="btn" id="again">🔁 שוב</button><button class="btn" id="slow">🐢 לאט</button></div>
       <div class="actions">${shown || vocal
         ? `<button class="btn primary" id="next">${last ? "לשיר את כל הבית ←" : "השורה הבאה ←"}</button>`
         : `<button class="btn primary" id="show">הצג תרגום</button>`}</div>`);
-    bindWords(pack);
+    if (!shown && !vocal) C.$("#sline").onclick = () => verse(n, `line${i}t`);
     const play = (rate = 1) => playRange(ss, l.t, l.end, { rate });
     C.$("#again").onclick = () => play();
     C.$("#slow").onclick = () => play(0.75);
@@ -353,7 +354,7 @@ function verse(n, step = null) {
   if (step === "sing") {
     C.h(`<div class="card" data-song-page>${top("שרים")}<h2>עכשיו כל הבית, ושרים יחד 🎤</h2>${karaoke(v.lines, true)}</div>
       <div class="actions"><button class="btn primary" id="play">▶ שרים יחד</button><button class="btn good" id="done">סיימתי את הבית ✓</button></div>`);
-    bindWords(pack);
+    bindLines(pack, true);
     C.$("#play").onclick = () => playRange(ss, v.start, v.end, { tick: highlighter(v.lines) });
     C.$("#done").onclick = () => {
       stop();
@@ -383,7 +384,7 @@ function question() {
   const q = Q.qs[Q.i];
   const line = q.line != null ? lines[q.line] : null;
   const prompt = q.kind === "cloze" ? `<div class="es-sentence" dir="ltr">${C.esc(q.prompt)}</div>`
-    : q.kind === "line" ? `<div class="es-sentence" dir="ltr">${wordsHtml(q.prompt)}</div>`
+    : q.kind === "line" ? `<div class="es-sentence" dir="ltr">${C.esc(q.prompt)}</div>`
     : q.kind === "word" ? `<div class="es xl" dir="ltr">${C.esc(q.prompt)}</div>` : `<div class="he">${C.esc(q.prompt)}</div>`;
   const ltr = q.kind === "cloze";
   C.h(`<div class="progress"><div style="width:${Q.i / Q.qs.length * 100}%"></div></div>
@@ -392,7 +393,6 @@ function question() {
       <div class="actions two">${line ? `<button class="btn ghost small" id="hear">▶ לשמוע</button>` : ""}
         ${!Q.test && q.kind === "cloze" ? `<button class="btn ghost small" id="hint">💡 רמז</button>` : ""}</div></div>
     <div class="actions">${q.options.map((o, k) => `<button class="btn opt" data-k="${k}" ${ltr ? 'dir="ltr"' : ""}>${C.esc(o)}</button>`).join("")}</div>`);
-  if (q.kind === "line" && !Q.test) bindWords(pack);
   if (line) ensurePlayer(ss.yt).catch(() => {});
   C.$("#hear")?.addEventListener("click", () => playRange(ss, line.t, line.end));
   C.$("#hint")?.addEventListener("click", (e) => {

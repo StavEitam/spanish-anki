@@ -280,7 +280,6 @@ details.stage.locked > summary { color: var(--muted); }
 .kl .tr { font-size: 14px; color: var(--muted); }
 .kl.now { background: color-mix(in srgb, var(--accent) 15%, var(--card)); }
 .kl.now .es { font-weight: 700; }
-.sw { cursor: pointer; border-bottom: 1px dotted color-mix(in srgb, var(--muted) 60%, transparent); }
 .song-line { font-size: 24px; line-height: 1.5; margin: 18px 0 10px; }
 .big-tr { font-size: 19px; margin-bottom: 8px; }
 .song-words .row small { display: block; color: var(--muted); font-size: 12px; }
@@ -289,10 +288,17 @@ details.stage.locked > summary { color: var(--muted); }
 .steps .btn { display: inline-block; width: auto; text-decoration: none; }
 .hint-slot .tr { margin-top: 8px; }
 .btn.good { background: var(--good); color: #fff; }
-#gloss-bar { position: fixed; inset-inline: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20; background: var(--card);
-  box-shadow: 0 6px 24px rgba(0,0,0,.18); border-radius: 14px; padding: 12px 14px; font-size: 17px; transform: translateY(160%); transition: transform .2s; }
-#gloss-bar.on { transform: none; }
-#gloss-bar small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .key-box { background: var(--bg); border-radius: 14px; padding: 12px; margin: 8px 0; }
 .key-box .type-in { margin: 6px 0; }
 .song-row:disabled { opacity: .5; }
+.kl { cursor: pointer; }
+.kl.open { background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.kl-more:empty { display: none; }
+.kl-more { padding-top: 6px; }
+.kl-more > .tr { font-size: 15px; color: inherit; margin-bottom: 6px; }
+.wbw { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; margin: 8px 0; }
+.wbw .ch { display: inline-flex; flex-direction: column; align-items: center; background: var(--bg); border-radius: 10px; padding: 4px 8px; min-width: 34px; }
+.wbw .ch b { font-size: 16px; }
+.wbw .ch small { font-size: 12px; color: var(--muted); max-width: 120px; text-align: center; line-height: 1.2; }
+.tap-hint { text-align: start; margin: 4px 0 0; }
+#sline { cursor: pointer; }
