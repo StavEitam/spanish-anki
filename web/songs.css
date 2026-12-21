@@ -1,0 +1,33 @@
+/* song page (songs.html), on top of style.css */
+#app { display: flex; flex-direction: column; flex: 1; }
+.lang { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+.frame { position: relative; aspect-ratio: 16 / 9; min-height: 200px; width: 100%; background: #000; border-radius: 14px; overflow: hidden; }
+.frame iframe, .frame > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-tools { display: flex; gap: 8px; justify-content: center; margin: 10px 0 14px; }
+.player-tools .btn { color: var(--accent); text-decoration: none; }
+.steps { display: flex; gap: 6px; margin: 4px 0 14px; }
+.steps span { flex: 1; text-align: center; font-size: 13px; padding-top: 6px; border-top: 4px solid var(--line); color: var(--muted); }
+.steps .on { border-color: var(--accent); color: var(--fg); font-weight: 600; }
+.steps .done { border-color: var(--good); }
+.line { background: var(--card); border-radius: 16px; padding: 18px 16px; text-align: center; display: grid; gap: 10px; }
+.lyric { direction: ltr; font-size: 24px; line-height: 1.5; font-weight: 600; }
+.lyric.small-line { font-size: 18px; font-weight: 500; }
+.w { background: none; border: 0; padding: 0; font: inherit; color: inherit; border-bottom: 2px dotted color-mix(in srgb, var(--accent) 60%, transparent); }
+.w.unknown { border-color: transparent; }
+.tr2 { font-size: 18px; color: var(--muted); unicode-bidi: plaintext; }
+.verse { background: var(--card); border-radius: 16px; padding: 14px 16px; display: grid; gap: 12px; text-align: center; }
+.words { display: grid; gap: 0; }
+.words .row { padding: 10px 2px; }
+.words b { direction: ltr; font-size: 18px; }
+.sheet { position: fixed; inset: auto 0 0; z-index: 20; background: var(--card); border-radius: 22px 22px 0 0; text-align: center;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 40px rgb(0 0 0 / .25); display: grid; gap: 10px; justify-items: center; }
+.sheet[hidden] { display: none; }
+.field { display: grid; gap: 6px; margin: 10px 0; font-weight: 600; }
+.field small { font-weight: 400; color: var(--muted); }
+.field input, .field textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); width: 100%; unicode-bidi: plaintext; }
+.song { width: 100%; text-align: start; align-items: stretch; margin: 6px 0; padding: 16px; }
+.song span { direction: ltr; text-align: right; }
+.path { margin-top: 12px; }
+.choices .choice { background: var(--card); padding: 14px 6px; }
+.choices .choice.right { background: color-mix(in srgb, var(--good) 18%, var(--card)); }
+.choices .choice.wrong { background: color-mix(in srgb, var(--again) 15%, var(--card)); }
