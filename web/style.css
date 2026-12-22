@@ -302,3 +302,6 @@ details.stage.locked > summary { color: var(--muted); }
 .wbw .ch small { font-size: 12px; color: var(--muted); max-width: 120px; text-align: center; line-height: 1.2; }
 .tap-hint { text-align: start; margin: 4px 0 0; }
 #sline { cursor: pointer; }
+.song-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.song-top .kind { margin: 0; text-align: end; }
+.song-menu { background: var(--bg); border: 0; border-radius: 10px; padding: 6px 10px; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; }

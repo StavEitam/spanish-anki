@@ -3,7 +3,18 @@
 import * as S from "./songs.js";
 
 let C;            // helpers from app.js: { state, save, h, $, esc, toast, sound, confetti, home, award, recordStudy }
-export function init(ctx) { C = ctx; }
+export function init(ctx) {
+  C = ctx;
+  // "song menu" button on every learning screen
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-songmenu]");
+    if (!b || !cur) return;
+    if (Q && b.dataset.songmenu === "quiz" && Q.i > 0 && !confirm(Q.test ? "לצאת מהמבחן? הציון לא יישמר" : "לצאת מהתרגול?")) return;
+    Q = null;
+    songHome();
+  });
+}
+const menuBtn = (kind = "") => `<button class="song-menu" data-songmenu="${kind}">☰ תפריט השיר</button>`;
 
 const lang = () => C.state.settings.songLang || "he";
 const tr = (l) => lang() === "en" ? l.en : l.he;
@@ -300,7 +311,7 @@ function verse(n, step = null) {
   const v = verses[n];
   step ??= n > 0 && ss.done[n - 1] && !ss.done[n] ? "warm" : "listen";
   stop();
-  const top = (label) => `<div class="kind">${C.esc(pack.title)} · ${C.esc(v.title)} · ${label}</div>`;
+  const top = (label) => `<div class="song-top">${menuBtn()}<div class="kind">${C.esc(v.title)} · ${label}</div></div>`;
   const next = (s) => () => verse(n, s);
   if (step === "warm") {
     const pv = verses[n - 1];
@@ -388,7 +399,7 @@ function question() {
     : q.kind === "word" ? `<div class="es xl" dir="ltr">${C.esc(q.prompt)}</div>` : `<div class="he">${C.esc(q.prompt)}</div>`;
   const ltr = q.kind === "cloze";
   C.h(`<div class="progress"><div style="width:${Q.i / Q.qs.length * 100}%"></div></div>
-    <div class="card" data-song-page><div class="kind">${Q.test ? "🏁 מבחן" : "📝 תרגול"} · ${Q.i + 1}/${Q.qs.length} · ${KIND[q.kind]}</div>${prompt}
+    <div class="card" data-song-page><div class="song-top">${menuBtn("quiz")}<div class="kind">${Q.test ? "🏁 מבחן" : "📝 תרגול"} · ${Q.i + 1}/${Q.qs.length} · ${KIND[q.kind]}</div></div>${prompt}
       <div class="hint-slot"></div>
       <div class="actions two">${line ? `<button class="btn ghost small" id="hear">▶ לשמוע</button>` : ""}
         ${!Q.test && q.kind === "cloze" ? `<button class="btn ghost small" id="hint">💡 רמז</button>` : ""}</div></div>
