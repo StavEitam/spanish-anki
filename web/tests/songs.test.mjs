@@ -113,3 +113,8 @@ test("pasted code with invisible direction marks still opens", async () => {
   const code = await S.encodePack(pack);
   assert.equal((await S.decodePack("\u200f\u202b" + code + "\u200e")).id, "test");
 });
+
+test("a line stops after 10 s even before a long instrumental", () => {
+  const ls = S.parseLrc("[00:10.00]Uno dos\n[01:00.00]Tres", 70);
+  assert.deepEqual(ls.map((l) => l.end), [20, 70]);
+});

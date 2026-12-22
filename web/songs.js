@@ -16,6 +16,7 @@ export const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").to
 // a word as the glossary keys it: lower case, accents kept, no punctuation
 export const wordKey = (w) => w.toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
 
+const MAX_LINE = 10;
 // "[mm:ss.xx]text" lines -> [{ t, end, text }], blank lines dropped (they mark ends)
 export function parseLrc(lrc, duration = 0) {
   const raw = [];
@@ -27,7 +28,8 @@ export function parseLrc(lrc, duration = 0) {
   raw.forEach((r, i) => {
     if (!r.text) return;
     const next = raw[i + 1];
-    out.push({ t: r.t, end: next ? next.t : Math.max(r.t + 4, duration), text: r.text });
+    // a line never runs past 10 s: a long instrumental before the next line is not part of it
+    out.push({ t: r.t, end: Math.min(next ? next.t : Math.max(r.t + 4, duration), r.t + MAX_LINE), text: r.text });
   });
   return out;
 }
