@@ -305,3 +305,9 @@ details.stage.locked > summary { color: var(--muted); }
 .song-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .song-top .kind { margin: 0; text-align: end; }
 .song-menu { background: var(--bg); border: 0; border-radius: 10px; padding: 6px 10px; color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.line-card { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.line-card.enter-next { animation: in-from-right-side .25s ease-out; }
+.line-card.enter-prev { animation: in-from-left-side .25s ease-out; }
+@keyframes in-from-right-side { from { transform: translateX(45%) rotate(4deg); opacity: 0; } }
+@keyframes in-from-left-side { from { transform: translateX(-45%) rotate(-4deg); opacity: 0; } }
+.swipe-hint { margin-top: 2px; }

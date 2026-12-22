@@ -306,7 +306,39 @@ function timing() {
 // → the whole verse with the words, singing along. A review verse (a chorus heard
 // before) skips the line-by-line part. From the second verse on, the day starts with
 // the previous verse once more.
-function verse(n, step = null) {
+// Drag a card sideways like a swipe card: left = next, right = back.
+function swipeNav(el, { next, prev }) {
+  let x0 = null, y0 = 0, dx = 0, id = null, horiz = null;
+  el.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; id = e.pointerId; horiz = null;
+    el.style.transition = "none";
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (x0 === null || e.pointerId !== id) return;
+    dx = e.clientX - x0;
+    const dy = e.clientY - y0;
+    if (horiz === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) horiz = Math.abs(dx) > Math.abs(dy);
+    if (!horiz) return;
+    el.dataset.dragged = "1";
+    el.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`;
+  });
+  const end = () => {
+    if (x0 === null) return;
+    x0 = null;
+    setTimeout(() => delete el.dataset.dragged, 0);
+    const go = horiz && (dx < -80 ? next : dx > 80 ? prev : null);
+    el.style.transition = "transform .25s ease-out";
+    if (!go) { el.style.transform = ""; return; }
+    el.style.transform = `translateX(${dx < 0 ? -130 : 130}vw) rotate(${dx < 0 ? -12 : 12}deg)`;
+    navigator.vibrate?.(10);
+    setTimeout(go, 180);
+  };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+}
+
+function verse(n, step = null, enter = "") {
   const { pack, ss, verses } = cur;
   const v = verses[n];
   step ??= n > 0 && ss.done[n - 1] && !ss.done[n] ? "warm" : "listen";
@@ -344,7 +376,7 @@ function verse(n, step = null) {
     const l = v.lines[i];
     const vocal = l.he.startsWith("(");
     const last = i === v.lines.length - 1;
-    C.h(`<div class="card" data-song-page>${top(`שורה ${i + 1}/${v.lines.length}`)}
+    C.h(`<div class="card line-card ${enter}" data-song-page id="lcard">${top(`שורה ${i + 1}/${v.lines.length}`)}
         <div class="progress"><div style="width:${(i + (shown ? 1 : 0.5)) / v.lines.length * 100}%"></div></div>
         <div class="es-sentence song-line" dir="ltr" id="sline">${C.esc(l.text)}</div>
         ${shown || vocal ? `<div class="tr big-tr">${C.esc(tr(l))}</div>${vocal ? "" : wordByWord(pack, l.text)}<p class="muted">🎤 עכשיו תשמע שוב ותחזור אחריה בקול, או תשיר איתה.</p>`
@@ -352,13 +384,16 @@ function verse(n, step = null) {
       <div class="actions two"><button class="btn" id="again">🔁 שוב</button><button class="btn" id="slow">🐢 לאט</button></div>
       <div class="actions">${shown || vocal
         ? `<button class="btn primary" id="next">${last ? "לשיר את כל הבית ←" : "השורה הבאה ←"}</button>`
-        : `<button class="btn primary" id="show">הצג תרגום</button>`}</div>`);
-    if (!shown && !vocal) C.$("#sline").onclick = () => verse(n, `line${i}t`);
+        : `<button class="btn primary" id="show">הצג תרגום</button>`}</div>
+      <p class="muted small center swipe-hint">⬅ החלק שמאלה לשורה הבאה · ימינה לחזור ➡</p>`);
+    if (!shown && !vocal) C.$("#sline").onclick = () => { if (!C.$("#lcard").dataset.dragged) verse(n, `line${i}t`); };
+    const goNext = () => verse(n, last ? "sing" : `line${i + 1}`, "enter-next");
+    swipeNav(C.$("#lcard"), { next: goNext, prev: i > 0 ? () => verse(n, `line${i - 1}t`, "enter-prev") : null });
     const play = (rate = 1) => playRange(ss, l.t, l.end, { rate });
     C.$("#again").onclick = () => play();
     C.$("#slow").onclick = () => play(0.75);
     C.$("#show")?.addEventListener("click", () => verse(n, `line${i}t`));
-    C.$("#next")?.addEventListener("click", () => verse(n, last ? "sing" : `line${i + 1}`));
+    C.$("#next")?.addEventListener("click", goNext);
     play();   // each line plays as it appears (always right after a tap, so iOS allows it)
     return;
   }
